@@ -45,6 +45,8 @@ h3{font-size:1.25rem;line-height:1.4;font-weight:800}
 .lid{position:sticky;top:0;z-index:35;background-color:#261A13;background-image:var(--tx-wood);border-bottom:2px solid #DDA84F}
 .lid .wrap{display:grid;grid-template-columns:auto minmax(280px,560px) auto auto;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:8px;padding-right:28px;max-width:none}
 .me{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:4px 18px 4px 12px;background-color:#13201C;color:#F4EFE4;border:2px solid var(--tc,#8C6B35);border-radius:24px;font-weight:800;font-size:1.08rem;line-height:1.25;text-align:left}
+.me.explorer{border-color:#7CE8C4;box-shadow:0 0 12px rgba(92,214,169,.42)}
+.me.tycoon{border-color:#FFE082;background-color:#2C2012;color:#FFF4D6;box-shadow:0 0 18px rgba(255,210,122,.65)}
 .me i{width:22px;height:21px;flex:none;background-color:var(--tc,#8C6B35);clip-path:polygon(28% 0,72% 0,100% 36%,50% 100%,0 36%)}
 .quota{position:relative;padding:6px 14px 22px;background-color:#13201C;border:1px solid #5A4A34;border-radius:8px;line-height:1.3}
 .quota p{display:flex;justify-content:space-between;gap:12px;font-size:1rem;color:#E9DFC9;white-space:nowrap}
@@ -56,8 +58,27 @@ h3{font-size:1.25rem;line-height:1.4;font-weight:800}
 .track u{position:absolute;left:30%;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background-color:#FFD27A}
 .quota small{position:absolute;left:calc(14px + (100% - 28px)*.3);bottom:4px;line-height:1.2;transform:translateX(-50%);font-size:12px;font-weight:800;color:#FFD27A;white-space:nowrap}
 .quota.done{border-color:#FFD27A}.quota.done .track u{box-shadow:0 0 0 3px #FFE9B0,0 0 14px 4px #FFD27A}
+.quota.near{border-color:#FFE082;animation:qNear 1.15s ease-in-out infinite}
+.quota.near .track i::after{content:"";position:absolute;top:-2px;bottom:-2px;left:calc(var(--fill,0)*100% - 7px);width:12px;border-radius:50%;background-color:#FFF8DC;box-shadow:0 0 12px 4px #FFD27A;animation:qTip .85s ease-in-out infinite}
 .quota.full small{left:auto;right:14px;transform:none}
 .quota.full .track i::before{background-color:#FFD27A}
+.quota.unlocked{border-color:#7CE8C4;box-shadow:0 0 12px rgba(92,214,169,.28)}
+.quota.unlocked small{left:auto;right:14px;transform:none;color:#8FF2D0}
+.quota.unlocked .track i::before{background-color:#5CD6A9}
+.quota.unlocked.surge{animation:qOver 1.35s ease-in-out infinite}
+.quota.unlocked.surge .track i::after{content:"";position:absolute;top:-4px;bottom:-4px;left:-22%;width:22%;background-color:rgba(255,255,240,.52);transform:skewX(-24deg);animation:qSweep 1.3s linear infinite}
+.quota.unlocked.surge .track::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background-color:#E6FFF6;box-shadow:0 0 14px 5px #5CD6A9,0 0 24px 7px rgba(124,232,196,.55);animation:qFlare .9s ease-in-out infinite;pointer-events:none}
+.quota.unlocked.tycoon{border-color:#FFE082;box-shadow:0 0 16px rgba(255,210,122,.45)}
+.quota.unlocked.tycoon small{color:#FFE082}
+.quota.unlocked.tycoon .track i::before{background-color:#FFE082}
+.quota.unlocked.tycoon.surge{animation:qTycoon 1.2s ease-in-out infinite}
+.quota.unlocked.tycoon.surge .track::after{background-color:#FFFDF0;box-shadow:0 0 16px 6px #FFE082,0 0 28px 9px rgba(255,210,122,.68)}
+@keyframes qNear{0%,100%{box-shadow:0 0 6px rgba(255,210,122,.28)}50%{box-shadow:0 0 18px rgba(255,210,122,.72)}}
+@keyframes qTip{0%,100%{opacity:.6;transform:scale(.85)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes qOver{0%,100%{box-shadow:0 0 10px rgba(92,214,169,.36)}50%{box-shadow:0 0 22px rgba(124,232,196,.78)}}
+@keyframes qTycoon{0%,100%{box-shadow:0 0 12px rgba(255,210,122,.44)}50%{box-shadow:0 0 26px rgba(255,224,130,.9)}}
+@keyframes qSweep{0%{left:-26%}100%{left:118%}}
+@keyframes qFlare{0%,100%{transform:scale(.88);opacity:.82}50%{transform:scale(1.28);opacity:1}}
 .minis{display:flex;gap:12px}
 .mb{display:grid;justify-items:center;gap:3px}
 .mb i{position:relative;width:32px;height:40px;border:2px solid #C99B4C;border-top-color:#EFFAF7;border-radius:3px 3px 8px 8px;background-color:#0C1512;overflow:hidden}
@@ -65,6 +86,8 @@ h3{font-size:1.25rem;line-height:1.4;font-weight:800}
 .mb i::after{content:"";position:absolute;inset:auto 0 calc(var(--goal,.9)*100%);border-top:2px dashed #FFD27A}
 .mb small{font-size:13px;font-weight:800;line-height:1;color:#E9DFC9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mb.awake i{border-color:#FFD27A;box-shadow:0 0 12px 2px #DDA84F}.mb.awake small{color:#FFD27A}
+.mb.explorer i{border-color:#7CE8C4;box-shadow:0 0 14px 2px rgba(92,214,169,.65)}.mb.explorer small{color:#8FF2D0}
+.mb.tycoon i{border-color:#FFF0B8;box-shadow:0 0 18px 4px rgba(255,210,122,.85)}.mb.tycoon small{color:#FFE699}
 .keys{display:flex;gap:8px}
 .key{display:grid;justify-items:center;align-content:center;gap:2px;min-width:52px;min-height:48px;padding:2px 8px;background-color:#13201C;border:1px solid #8C6B35;border-radius:6px;color:#F4EFE4;font-size:18px;line-height:1.1}
 .key small{font-size:12px;font-weight:700}
@@ -129,9 +152,12 @@ h1{font-size:clamp(2.1rem,1.5rem + 2.2vw,3.3rem);line-height:1.15;color:#F7E3B8}
 .rack ol small{display:block;font-size:.88rem;color:#E9DFC9;font-weight:700}
 .rack ol u{text-decoration:none;font-weight:800;color:#fff}
 .rack ol i{font-style:normal;color:#FFD27A}
-.rack ol em{display:block;margin:4px 6px 0;padding:2px 0;background-color:#FFD27A;color:#261A13;font-style:normal;font-weight:800;font-size:.92rem;border-radius:4px}
+.rack ol em{display:block;margin:4px 6px 0;padding:2px 4px;background-color:#FFD27A;color:#261A13;font-style:normal;font-weight:800;font-size:.88rem;border-radius:4px;line-height:1.3}
 .rack ol li.awake{color:#FFE0A0}
-.rack ol b{font-size:1.5rem;color:var(--tc);font-variant-numeric:tabular-nums}
+.rack ol li.explorer em{background-color:#15362C;color:#8FF2D0;border:1px solid #7CE8C4;box-shadow:0 0 10px rgba(92,214,169,.42)}
+.rack ol li.tycoon{color:#FFF4D6}
+.rack ol li.tycoon em{background-color:#FFE082;color:#261A13;border:1px solid #FFF8DC;box-shadow:inset 0 2px 0 #FFF8DC,0 0 14px rgba(255,210,122,.78)}
+.rack ol b{font-size:1.38rem;color:var(--tc);font-variant-numeric:tabular-nums}
 .rack p{color:#C9BFA9;font-size:.95rem;margin-top:6px;text-align:center}
 
 /* 寶藏網 */
@@ -393,6 +419,13 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
 .tflag:first-of-type{border-top:0}
 .tseat{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .toast{position:fixed;bottom:26px;right:84px;width:max-content;z-index:60;max-width:min(420px,calc(100vw - 48px));padding:12px 18px;background-color:#F7F3E9;color:#221E1A;border:3px solid #DDA84F;border-radius:4px;font-weight:800;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.egg{position:fixed;left:50%;top:88px;transform:translateX(-50%);z-index:62;width:max-content;max-width:min(540px,calc(100% - 28px));padding:18px 22px;background-color:#23170F;background-image:var(--tx-wood);color:#F7F3E9;border:3px solid #7CE8C4;border-radius:12px;box-shadow:0 20px 54px rgba(0,0,0,.72),0 0 28px rgba(92,214,169,.38);text-align:center}
+.egg[hidden]{display:none !important}
+.egg.tycoon{border-color:#FFE082;box-shadow:0 22px 60px rgba(0,0,0,.78),0 0 40px rgba(255,210,122,.58)}
+.egg strong{display:block;font:800 1.4rem/1.3 var(--f-head);color:#8FF2D0;margin-bottom:6px}
+.egg.tycoon strong{color:#FFE699;font-size:1.52rem}
+.egg p{margin:0 0 14px;font-size:1.06rem;line-height:1.55;color:#F7F3E9}
+.egg button{min-height:44px;padding:6px 24px;background-color:#DDA84F;color:#261A13;border:0;border-radius:6px;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:inset 0 -3px 0 #A87428}
 .foot{background-color:#261A13;background-image:var(--tx-wood);border-top:2px solid #DDA84F;color:#C9BFA9;padding-block:20px}
 
 .nebbtn{min-height:46px;padding:4px 18px;background-color:#261A13;color:#FFE0A0;border:2px solid #DDA84F;border-radius:8px;font-weight:800;font-size:1.1rem;white-space:nowrap;cursor:pointer}
@@ -503,7 +536,8 @@ body.neb-open{overflow:hidden}
   .zone[aria-pressed="true"]:not(.all)::after{content:none}
   body{padding-bottom:92px}
   .lid .wrap{padding-inline:10px;padding-block:3px;gap:3px 8px;grid-template-columns:minmax(0,1fr) auto}
-  .me{min-height:40px;padding:2px 12px 2px 9px;gap:7px;font-size:.95rem;min-width:0}
+  .me{min-height:40px;padding:2px 12px 2px 9px;gap:7px;font-size:.95rem;min-width:0;overflow:hidden}
+  .me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .key{min-width:46px;min-height:40px;padding:1px 4px;gap:0}.key small{font-size:11px}
   .quota{padding:1px 10px 16px}.quota p{font-size:.84rem;line-height:1.25}.quota em{display:none}.track{height:9px;margin-top:2px}.track u{top:-3px;bottom:-3px}
   .quota small{left:calc(10px + (100% - 20px)*.3);bottom:2px;font-size:11px}
@@ -604,7 +638,7 @@ body.neb-open{overflow:hidden}
       </form>
       <div class="rack">
         <canvas id="tubes" role="img" aria-label="四組能量玻璃管，每種下一個新單詞就掉一顆寶石，150 顆達標"></canvas>
-        <ol><li style="--tc:#D49EFF"><b id="n1">0</b> / 150 達標<br>紫晶隊<small>達標 <u id="g1">0人</u></small><small><i>★</i>首發 <u id="f1">0</u></small><em id="w1" hidden></em></li><li style="--tc:#F2A649"><b id="n2">0</b> / 150 達標<br>琥珀隊<small>達標 <u id="g2">0人</u></small><small><i>★</i>首發 <u id="f2">0</u></small><em id="w2" hidden></em></li><li style="--tc:#5CD6A9"><b id="n3">0</b> / 150 達標<br>孔雀石隊<small>達標 <u id="g3">0人</u></small><small><i>★</i>首發 <u id="f3">0</u></small><em id="w3" hidden></em></li><li style="--tc:#66CBE0"><b id="n4">0</b> / 150 達標<br>松石隊<small>達標 <u id="g4">0人</u></small><small><i>★</i>首發 <u id="f4">0</u></small><em id="w4" hidden></em></li></ol>
+        <ol><li style="--tc:#D49EFF"><b id="n1">0</b> / 150<br>紫晶隊<small>達標 <u id="g1">0人</u></small><small><i>★</i>首發 <u id="f1">0</u></small><em id="w1" hidden></em></li><li style="--tc:#F2A649"><b id="n2">0</b> / 150<br>琥珀隊<small>達標 <u id="g2">0人</u></small><small><i>★</i>首發 <u id="f2">0</u></small><em id="w2" hidden></em></li><li style="--tc:#5CD6A9"><b id="n3">0</b> / 150<br>孔雀石隊<small>達標 <u id="g3">0人</u></small><small><i>★</i>首發 <u id="f3">0</u></small><em id="w3" hidden></em></li><li style="--tc:#66CBE0"><b id="n4">0</b> / 150<br>松石隊<small>達標 <u id="g4">0人</u></small><small><i>★</i>首發 <u id="f4">0</u></small><em id="w4" hidden></em></li></ol>
         <p>點玻璃管，搖一搖寶石</p>
       </div>
     </div>
@@ -809,6 +843,7 @@ body.neb-open{overflow:hidden}
   <div class="nebfoot" id="nebFoot"><p>點一顆星，看看它長在哪裡。拖曳可以移動，兩指或按放大縮小可以看遠看近。</p></div>
 </div>
 <canvas class="fx" id="fx" aria-hidden="true" hidden></canvas>
+<div class="egg" id="eggBanner" role="status" aria-live="polite" hidden><strong id="eggTitle"></strong><p id="eggBody"></p><button type="button" id="eggOk">收下榮耀</button></div>
 <div class="guard" id="guard" role="status" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -882,7 +917,7 @@ const REALM = {
 
 /* ---------- 記憶 ---------- */
 const KEY = 'nova-treasure-v21';
-const SEATS = DATA.seats, GOAL = 30, FULL = 100, TEAM_GOAL = 150;
+const SEATS = DATA.seats, GOAL = 30, FULL = 100, TEAM_GOAL = 150, EXPLORER_GOAL = 300, TYCOON_GOAL = 1200;
 const st = { team: '', seat: 0, name: '', signedAt: 0, token: '', device: '', words: [], mine: [], seals: [], mute: false, epochCleared2027: false };
 const rnd = (n) => { const b = new Uint8Array(n); try { crypto.getRandomValues(b); } catch (e) { b.forEach((_, i) => { b[i] = Math.random() * 256; }); } return [...b].map((x) => (x % 36).toString(36)).join(''); };
 try {
@@ -957,6 +992,8 @@ const sfx = (() => {
     gem: (combo, at) => ding(SCALE[clamp(combo - 1, 0, 5)], at || 0, 1),
     first: (at) => [1046.5, 1318.5, 1568].forEach((f, i) => ding(f, (at || 0) + .09 + i * .085, .8)),
     win: () => [[659.25, 0, .2], [783.99, .16, .2], [1046.5, .32, .2], [1318.5, .48, .8]].forEach(([f, a, l]) => { tone(f, a, l, .26, 'triangle'); tone(f / 2, a, l, .15, 'sine'); tone(f * 2, a, l * .7, .05, 'sine'); }),
+    explorer: () => [[523.25, 0, .18], [659.25, .12, .18], [783.99, .24, .18], [1046.5, .36, .24], [1318.5, .52, .7]].forEach(([f, a, l]) => { tone(f, a, l, .24, 'triangle'); ding(f, a, .75); }),
+    tycoon: () => [[523.25, 0, .16], [659.25, .1, .16], [783.99, .2, .16], [1046.5, .3, .22], [987.77, .48, .14], [1046.5, .6, .22], [1318.5, .74, .28], [1567.98, .92, .95]].forEach(([f, a, l]) => { tone(f, a, l, .28, 'triangle'); tone(f / 2, a, l, .16, 'sine'); ding(f, a, .9); }),
     tap: (k) => ding(SCALE[(k || 0) % 6] * 1.5, 0, .5),
     stamp: () => { tone(190, 0, .13, .5, 'triangle', 70); tone(900, .01, .05, .1, 'square', 300); },
     glow: (n) => { for (let i = 0; i < n; i++) ding(SCALE[(i * 2) % 6], i * .08, .5); },
@@ -1005,8 +1042,30 @@ const fx = (() => {
     const p = el('div', { class: 'pop ' + (cls || ''), 'aria-hidden': 'true' }, text);
     p.style.left = clamp(x, 60, innerWidth - 70) + 'px'; p.style.top = Math.max(110, y) + 'px'; document.body.append(p); setTimeout(() => p.remove(), 1250);
   }
-  return { fly, pop, burst(x, y, c, n) { if (still.matches) return; spark(x, y, c, n || 30, 200); go(); } };
+  function celebrate(c, grand) {
+    if (still.matches || document.hidden) return;
+    const cols = grand ? ['#FFE082', '#FFF6DC', '#F2A649', '#5CD6A9', '#D49EFF', '#66CBE0'] : [c, '#FFE082', '#7CE8C4', '#FFF6DC'];
+    const waves = grand ? 6 : 3;
+    for (let w = 0; w < waves; w++) setTimeout(() => {
+      if (still.matches || document.hidden) return;
+      const x = innerWidth * (.18 + .64 * ((w * 37 + 13) % 100) / 100), y = innerHeight * (.2 + .32 * (w % 3) / 2);
+      spark(x, y, cols[w % cols.length], grand ? 52 : 34, grand ? 290 : 220);
+      spark(innerWidth - x, y + 20, cols[(w + 2) % cols.length], grand ? 36 : 22, 230);
+      go();
+    }, w * 240);
+  }
+  return { fly, pop, celebrate, burst(x, y, c, n) { if (still.matches) return; spark(x, y, c, n || 30, 200); go(); } };
 })();
+
+let eggTimer = 0;
+function showEgg(title, body, grand) {
+  const b = $('#eggBanner'); if (!b) return;
+  b.classList.toggle('tycoon', !!grand);
+  $('#eggTitle').textContent = title; $('#eggBody').textContent = body;
+  b.hidden = false;
+  clearTimeout(eggTimer); eggTimer = setTimeout(() => { b.hidden = true; }, grand ? 11000 : 8000);
+}
+$('#eggOk').addEventListener('click', () => { clearTimeout(eggTimer); $('#eggBanner').hidden = true; });
 
 /* ---------- 時間表：試玩 → 歸零上鎖 → 開搶 ---------- */
 const RESET0 = Date.parse(window.RENOIR_RESET_AT || '') || 1798732800000;
@@ -1025,6 +1084,7 @@ function hintTick() {
 }
 const phase = () => { const n = nowMs(); return n < cfg.reset ? 'trial' : n < cfg.unlock ? 'wait' : 'race'; };
 const isOpen = () => cfg.mode === 'OPEN' || (cfg.mode !== 'LOCKED' && phase() !== 'wait');
+const isLiveRace = () => nowMs() >= cfg.reset && (phase() === 'race' || cfg.mode === 'OPEN');
 const isTrialWord = (w) => !cfg.keep && nowMs() >= cfg.reset && w.createdAtMs < cfg.reset;
 function fmtRemain(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000)), p = (n) => String(n).padStart(2, '0');
@@ -1074,7 +1134,10 @@ const BASE = nodes.size;
 let words = [];                 /* 全班有效的新詞，照時間排好 */
 let byId = new Map();           /* 編號 → 新詞 */
 let teamTaken = {};             /* 組別 → 詞 → 編號 */
-let stats = { team: {}, seat: {}, teamSeat: {}, first: {}, firstIds: new Set() };
+let stats = { team: {}, seat: {}, teamSeat: {}, first: {}, firstIds: new Set(), tycoonTeam: '' };
+const isExplorer = (t) => isLiveRace() && !!t && (stats.team[t] || 0) >= EXPLORER_GOAL;
+const isTycoon = (t) => isLiveRace() && !!t && stats.tycoonTeam === String(t);
+const myUnlocked = () => isExplorer(st.team);
 const teamOf = (t) => TEAMS[t].n + '・' + TEAMS[t].g;
 const pathOf = (id) => {
   const out = [], seen = new Set();
@@ -1242,7 +1305,8 @@ function refresh(opt) {
   /* 同一組晚一步的相同詞不重複算，底下的分支接到先種的那顆 */
   const alias = new Map(), seenAll = new Set();
   teamTaken = { 1: new Map(), 2: new Map(), 3: new Map(), 4: new Map() };
-  stats = { team: { 1: 0, 2: 0, 3: 0, 4: 0 }, seat: {}, teamSeat: { 1: {}, 2: {}, 3: {}, 4: {} }, first: { 1: 0, 2: 0, 3: 0, 4: 0 }, firstIds: new Set() };
+  stats = { team: { 1: 0, 2: 0, 3: 0, 4: 0 }, seat: {}, teamSeat: { 1: {}, 2: {}, 3: {}, 4: {} }, first: { 1: 0, 2: 0, 3: 0, 4: 0 }, firstIds: new Set(), tycoonTeam: '' };
+  const liveRace = isLiveRace();
   words = all.filter((w) => {
     const k = norm(w.label), ahead = teamTaken[w.team].get(k);
     if (baseTaken.has(k)) { alias.set(w.id, baseTaken.get(k)); return false; }
@@ -1251,6 +1315,7 @@ function refresh(opt) {
     /* 守門員覺得離題的詞：留在網上等孩子改，改好之前不算分 */
     w.off = isOff(w); if (w.off) { seenAll.add(k); return true; }
     stats.team[w.team]++; (stats.seat[w.seat] ||= new Set()).add(k); stats.teamSeat[w.team][w.seat] = (stats.teamSeat[w.team][w.seat] || 0) + 1;
+    if (liveRace && !stats.tycoonTeam && stats.team[w.team] === TYCOON_GOAL) stats.tycoonTeam = w.team;
     const f = useCloud ? cloud.firstOf(w.label) : null;
     if (cloud.on ? f && f.wordId === w.id : !seenAll.has(k)) { stats.first[w.team]++; stats.firstIds.add(w.id); }
     seenAll.add(k); return true;
@@ -1265,10 +1330,30 @@ function refresh(opt) {
   for (let moved = true; moved && left.length;) { moved = false; left = left.filter((w) => { const p = hook(w); if (!p) return true; attach(w, p); moved = true; return false; }); }
   left.forEach((w) => attach(w, 'm-root'));
   save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint(); skyRefresh(); guardScan();
-  const now = { me: seatCount(st.seat), who: st.seat, team: { ...stats.team } };
+  const now = { me: seatCount(st.seat), who: st.seat, team: { ...stats.team }, tycoon: stats.tycoonTeam, live: liveRace };
   if (before && !(opt && opt.quiet) && useCloud === before.cloud) {
     if (before.who === now.who && before.me < GOAL && now.me >= GOAL) { setTimeout(() => { sfx.win(); toast('30 顆達標！金燈亮了，繼續往 100 顆衝！'); }, 650); }
-    for (const t in now.team) if (before.team[t] < TEAM_GOAL && now.team[t] >= TEAM_GOAL) setTimeout(() => { sfx.win(); toast(TEAMS[t].g + '滿 150 顆，玻璃管覺醒了！'); }, 900);
+    if (before.who === now.who && before.me <= FULL && now.me > FULL && myUnlocked()) {
+      setTimeout(() => {
+        const r = $('#meBar').getBoundingClientRect(), myTy = isTycoon(st.team);
+        sfx.first(); fx.burst(r.right - 4, r.top + r.height / 2, myTy ? '#FFE082' : '#7CE8C4', 46);
+        fx.pop(r.right - 24, r.bottom + 26, '★ 破表突破！', 'gold');
+      }, 520);
+    }
+    for (const t in now.team) {
+      if (before.team[t] < TEAM_GOAL && now.team[t] >= TEAM_GOAL) setTimeout(() => { sfx.win(); toast(TEAMS[t].g + '滿 150 顆，玻璃管覺醒了！'); }, 900);
+      if (liveRace && (!before.live || before.team[t] < EXPLORER_GOAL) && now.team[t] >= EXPLORER_GOAL) setTimeout(() => {
+        sfx.explorer(); fx.celebrate(TEAMS[t].c, false);
+        showEgg('✦ 隱藏彩蛋解鎖・寶石大探險家！', TEAMS[t].g + '全組衝破 300 顆，獲得「寶石大探險家」稱號！全組正式突破每人 100 顆上限！', false);
+      }, 1050);
+    }
+    if (liveRace && now.tycoon && (!before.live || !before.tycoon)) {
+      const wt = now.tycoon;
+      setTimeout(() => {
+        sfx.tycoon(); fx.celebrate('#FFE082', true);
+        showEgg('★ 傳說彩蛋誕生・寶石富翁！', TEAMS[wt].g + '成為全班第一支回答滿 1200 顆的小組，獨得至高稱號「寶石富翁」！', true);
+      }, 1200);
+    }
   }
   before = { ...now, cloud: useCloud };
 }
@@ -1298,9 +1383,14 @@ function checkSeat() {
   }
   if (!b && !seatChecked) { seatChecked = true; claimSeat(st.seat, st.team).then((bad) => { seatChecked = false; if (bad && /已經是/.test(bad)) checkSeat(); }); }
 }
+function paintMeBadge() {
+  const ok = signedIn(), ty = ok && isTycoon(st.team), ex = ok && !ty && isExplorer(st.team);
+  $('#me').classList.toggle('tycoon', ty); $('#me').classList.toggle('explorer', ex);
+  $('#meText').textContent = !ok ? '還沒簽到' : (ty ? '★ 寶石富翁・' : ex ? '✦ ' : '') + teamOf(st.team) + '｜' + st.seat + '號 ' + st.name;
+}
 function paintSign() {
   const t = TEAMS[st.team], ok = signedIn();
-  $('#meText').textContent = ok ? teamOf(st.team) + '｜' + st.seat + '號 ' + st.name : '還沒簽到';
+  paintMeBadge();
   $('#me').style.setProperty('--tc', t ? t.c : '#8C6B35');
   $('#vial').style.setProperty('--tc', t ? t.c : '#8C6B35');
   $('#progress').style.setProperty('--tc', t ? t.c : '#DDA84F');
@@ -1337,19 +1427,28 @@ function counts() {
   const top = Math.max(160, Math.ceil(Math.max(...Object.values(stats.team)) / 50) * 50);
   tubes.scale(top);
   for (const t in TEAMS) {
-    const n = stats.team[t], up = n >= TEAM_GOAL, stars = Object.values(stats.teamSeat[t]).filter((x) => x >= GOAL).length;
+    const n = stats.team[t], up = n >= TEAM_GOAL, ex = isExplorer(t), ty = isTycoon(t), stars = Object.values(stats.teamSeat[t]).filter((x) => x >= GOAL).length;
     $('#n' + t).textContent = n; $('#g' + t).textContent = stars + '人'; $('#f' + t).textContent = stats.first[t];
-    $('#w' + t).hidden = !up; $('#w' + t).textContent = up ? '★ 達標覺醒' : ''; $('#w' + t).parentElement.classList.toggle('awake', up);
+    const badge = $('#w' + t), li = badge.parentElement;
+    badge.hidden = !up && !ex && !ty;
+    badge.textContent = ty ? '★ 寶石富翁' : ex ? '✦ 寶石大探險家' : up ? '★ 達標覺醒' : '';
+    li.classList.toggle('awake', up); li.classList.toggle('explorer', ex && !ty); li.classList.toggle('tycoon', ty);
     const m = $('.mb[data-team="' + t + '"]'); m.style.setProperty('--fill', n / top); m.style.setProperty('--goal', TEAM_GOAL / top);
-    m.classList.toggle('awake', up); $('small', m).textContent = t + '組 ' + n + (up ? '★' : '');
+    m.classList.toggle('awake', up); m.classList.toggle('explorer', ex && !ty); m.classList.toggle('tycoon', ty);
+    $('small', m).textContent = t + '組 ' + n + (ty ? ' ★' : ex ? ' ✦' : up ? '★' : '');
+    const heat = !isLiveRace() ? 0 : (!stats.tycoonTeam && n >= TYCOON_GOAL - 60 && n < TYCOON_GOAL) ? 2 : (n >= EXPLORER_GOAL - 30 && n < EXPLORER_GOAL) ? 1 : 0;
+    tubes.tier(t, ty ? 3 : ex ? 2 : up ? 1 : 0, heat);
     tubes.want(t, n);
   }
+  paintMeBadge();
   $('#sumGems').textContent = words.length; $('#sumSeals').textContent = st.seals.length + ' / 5';
-  const me = seatCount(st.seat), box = $('#progress');
-  $('#meN').textContent = me + ' / 30 達標（上限 100）';
-  box.style.setProperty('--fill', Math.min(1, me / FULL)); box.classList.toggle('done', me >= GOAL); box.classList.toggle('full', me >= FULL);
+  const me = seatCount(st.seat), box = $('#progress'), unl = myUnlocked(), myTy = isTycoon(st.team);
+  const near = !unl && me >= Math.round(FULL * .8) && me < FULL, over = unl && me > FULL;
+  $('#meN').textContent = unl ? me + ' 顆（已突破 100 上限！）' : me + ' / 30 達標（上限 100）';
+  box.style.setProperty('--fill', Math.min(1, me / FULL)); box.classList.toggle('done', me >= GOAL); box.classList.toggle('near', near);
+  box.classList.toggle('full', !unl && me >= FULL); box.classList.toggle('unlocked', unl); box.classList.toggle('surge', over); box.classList.toggle('tycoon', myTy);
   $('#meBar').setAttribute('aria-valuenow', String(Math.min(FULL, me)));
-  $('#meTip').textContent = me >= FULL ? '背包滿載 100 顆！' : me >= GOAL ? '30達標 ✓' : '30達標';
+  $('#meTip').textContent = unl ? (myTy ? '★ 寶石富翁・無限衝刺' : '✦ 寶石大探險家・突破上限') : me >= FULL ? '背包滿載 100 顆！' : me >= GOAL ? '30達標 ✓' : '30達標';
   const mineN = stats.team[st.team] || 0;
   $('#vialN').textContent = mineN; $('#vial').style.setProperty('--fill', Math.min(1, mineN / top));
   $('#vial').setAttribute('aria-label', '我的隊伍有' + mineN + '顆寶石');
@@ -1360,7 +1459,7 @@ let combo = 0, comboAt = 0;
 function sow(pid, text, from) {
   const added = [], base = [], team = [], left = [], say = (l) => '「' + l.join('、') + '」';
   if (!isOpen()) return { added, left: [String(text)], note: shutMsg() };
-  let room = FULL - seatCount(st.seat), over = false;
+  let room = myUnlocked() ? Infinity : FULL - seatCount(st.seat), over = false;
   const here = new Set();
   for (const piece of String(text).split(/[、,，;；\n]+/)) {
     const label = tidy(piece); if (!label) continue;
@@ -1631,7 +1730,7 @@ const map = (() => {
   function paintHint(id, edit, label) { const t = $('#panelHint'), h = edit ? '' : hintFor(id); t.textContent = edit ? '把「' + label + '」改成更正確的字' : h ? '✦ 靈感：' + h : ''; t.hidden = !edit && !h; }
   function paintPanel() {
     if (!ask) return;
-    const full = !ask.edit && signedIn() && seatCount(st.seat) >= FULL, shut = !isOpen() && !(ask.edit && teacher.on); send.disabled = full || shut; input.disabled = full;
+    const full = !ask.edit && signedIn() && !myUnlocked() && seatCount(st.seat) >= FULL, shut = !isOpen() && !(ask.edit && teacher.on); send.disabled = full || shut; input.disabled = full;
     if (full) say(FULL_MSG, 'oops'); else if (shut) say(cfg.mode === 'LOCKED' ? '老師先按了暫停，字先留著，等一下再送出！' : '還沒開搶，字先留著，中午 12:00 再送出！', 'oops'); else if (/字先留著/.test(msg.textContent)) say('');
   }
   function openPanel(id, edit) {
@@ -2136,11 +2235,12 @@ const teacher = (() => {
 
 /* ---------- 四組能量玻璃管：重力、碰撞、堆疊，刻度跟著長高 ---------- */
 const tubes = (() => {
-  const cv = $('#tubes'), H = 270, TOP = 20, BASE = 34;
+  const cv = $('#tubes'), H = 270, TOP = 26, BASE = 34, MAX_VIS = 220;
   let CAP = 160, W = 0, r = 7, half = 40, art = {}, eng = null;
   const T = {};
-  for (const t of Object.keys(TEAMS)) T[t] = { t, goal: 0, wait: 0, gap: 0, gems: [], calm: 0, asleep: true, cx: 0 };
+  for (const t of Object.keys(TEAMS)) T[t] = { t, goal: 0, tier: 0, heat: 0, wait: 0, gap: 0, gems: [], calm: 0, asleep: true, cx: 0 };
   const floor = H - BASE - 6;
+  const visCount = (n) => (CAP <= MAX_VIS ? Math.min(CAP, n) : Math.min(MAX_VIS, Math.round(n * MAX_VIS / CAP)));
   function sprite(color, kind) {
     const d = Math.min(2, devicePixelRatio || 1), R = r * 1.12, S = Math.ceil(R * 2 + 4), c = el('canvas');
     c.width = c.height = S * d;
@@ -2156,12 +2256,12 @@ const tubes = (() => {
     g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.moveTo(-R * .4, -R * .22); g.lineTo(-R * .02, -R * .42); g.lineTo(-R * .12, -R * .1); g.fill();
     return { c, S };
   }
-  const radius = () => Math.sqrt(.8 * (half * 2) * (floor - TOP - 8) / (CAP * Math.PI));
+  const radius = () => Math.sqrt(.8 * (half * 2) * (floor - TOP - 8) / (Math.min(CAP, MAX_VIS) * Math.PI));
   function size() {
     const w = cv.clientWidth; if (!w || w === W) return;
     W = w; half = Math.min(46, W / 8 - 9);
     r = radius();
-    Object.values(T).forEach((o, i) => { o.cx = W * (i + .5) / 4; o.gems = []; o.wait = Math.min(CAP, o.goal); o.asleep = !o.wait; art[o.t] = [0, 1, 2].map((k) => sprite(TEAMS[o.t].c, k)); });
+    Object.values(T).forEach((o, i) => { o.cx = W * (i + .5) / 4; o.gems = []; o.wait = visCount(o.goal); o.asleep = !o.wait; art[o.t] = [0, 1, 2].map((k) => sprite(TEAMS[o.t].c, k)); });
     /* 舊寶石先安靜放好，新的才從管口掉 */
     Object.values(T).forEach(settle);
     draw();
@@ -2207,26 +2307,63 @@ const tubes = (() => {
       tube(); g.fillStyle = shade(L, 0, R, 0, [[0, 'rgba(200,240,232,.24)'], [.2, 'rgba(190,230,220,.07)'], [.78, 'rgba(190,230,220,.05)'], [1, 'rgba(200,240,232,.20)']]); g.fill();
       { g.save(); tube(); g.clip(); const gr = g.createRadialGradient(x, floor + 2, 2, x, floor + 2, half * 1.5); gr.addColorStop(0, hue + '80'); gr.addColorStop(.55, hue + '2E'); gr.addColorStop(1, hue + '00'); g.fillStyle = gr; g.fillRect(L, floor - half * 1.6, R - L, half * 1.8); oval(x, floor + 1, half - 4, 3.5, 'rgba(0,0,0,.34)'); g.restore(); }
       for (const b of o.gems) { const s = art[o.t][b.k]; g.save(); g.translate(x + b.x, b.y); g.rotate(b.a); g.drawImage(s.c, -s.S / 2, -s.S / 2, s.S, s.S); g.restore(); }
-      const up = o.goal >= TEAM_GOAL, beat = still.matches ? .6 : .5 + .5 * Math.sin(performance.now() / 520 + x);
+      const up = o.goal >= TEAM_GOAL, ex = o.tier === 2, ty = o.tier === 3, heat = o.heat || 0;
+      const nowT = performance.now(), spd = heat === 2 ? 220 : heat === 1 ? 300 : ty ? 380 : 520;
+      const beat = still.matches ? .6 : .5 + .5 * Math.sin(nowT / spd + x);
       g.strokeStyle = 'rgba(244,239,228,.75)'; g.lineWidth = 1.5;
-      for (let v = 50; v < CAP; v += CAP > 320 ? 100 : 50) { if (v === TEAM_GOAL) continue; const y = lerp(floor, TOP + 8, v / CAP); g.beginPath(); g.moveTo(R - 2, y); g.lineTo(R - 13, y); g.stroke(); }
-      if (up) { g.save(); tube(); g.clip(); const y = B - ((performance.now() / 14 + x) % (B - TOP + 80)); g.fillStyle = 'rgba(255,214,122,' + (still.matches ? 0 : .2) + ')'; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y - 34); g.lineTo(R, y - 8); g.lineTo(L, y + 26); g.fill(); g.restore(); }
+      const tickStep = CAP > 800 ? 300 : CAP > 320 ? 100 : 50;
+      for (let v = tickStep; v < CAP; v += tickStep) { if (v === TEAM_GOAL) continue; const y = lerp(floor, TOP + 8, v / CAP); g.beginPath(); g.moveTo(R - 2, y); g.lineTo(R - 13, y); g.stroke(); }
+      if (up || heat) { g.save(); tube(); g.clip(); const y = B - ((nowT / (heat ? 10 : 14) + x) % (B - TOP + 80)); g.fillStyle = ty || heat === 2 ? 'rgba(255,232,140,' + (still.matches ? 0 : .32) + ')' : ex || heat === 1 ? 'rgba(124,232,196,' + (still.matches ? 0 : .26) + ')' : 'rgba(255,214,122,' + (still.matches ? 0 : .2) + ')'; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y - 34); g.lineTo(R, y - 8); g.lineTo(L, y + 26); g.fill();
+        /* 快滿蓄力微氣泡與破表星塵升騰 */
+        if (!still.matches && (heat || ex || ty)) {
+          const cnt = ty || heat === 2 ? 12 : 7, col = ty || heat === 2 ? '#FFF4C2' : '#9CF7DA';
+          for (let i = 0; i < cnt; i++) {
+            const p = ((nowT * (heat ? .00065 : .00042) + i * .173 + Number(o.t) * .23) % 1);
+            const px = x + Math.sin(p * 8 + i * 2.1) * (half - 7), py = lerp(B - 10, TOP + 4, p), pr = (1.6 + (i % 3) * .85) * (1 - p * .35);
+            g.globalAlpha = Math.sin(p * Math.PI) * (ty || heat === 2 ? .9 : .72);
+            g.fillStyle = col; g.beginPath(); g.arc(px, py, pr, 0, 7); g.fill();
+          }
+          g.globalAlpha = 1;
+        }
+        g.restore(); }
       { const y = lerp(floor, TOP + 8, TEAM_GOAL / CAP); g.strokeStyle = '#FFD27A'; g.lineWidth = 2.5; g.setLineDash([7, 4]); g.beginPath(); g.moveTo(L + 2, y); g.lineTo(R - 2, y); g.stroke(); g.setLineDash([]);
-        g.font = '800 13px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(19,32,28,.86)'; g.fillRect(x - 32, y + 4, 64, 18); g.fillStyle = '#FFE0A0'; g.fillText('150 達標', x, y + 13); }
-      if (up) { g.save(); g.shadowColor = '#FFD27A'; g.shadowBlur = 10 + beat * 16; }
-      tube(); g.strokeStyle = up ? mix('#DDA84F', '#FFF0CC', beat) : 'rgba(214,238,232,.85)'; g.lineWidth = up ? 3.5 : 3; g.stroke(); if (up) g.restore();
+        if (CAP <= 600) { g.font = '800 13px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(19,32,28,.86)'; g.fillRect(x - 32, y + 4, 64, 18); g.fillStyle = '#FFE0A0'; g.fillText('150 達標', x, y + 13); } }
+      if (up || heat) { g.save(); g.shadowColor = ty || heat === 2 ? '#FFE680' : ex || heat === 1 ? '#7CE8C4' : '#FFD27A'; g.shadowBlur = (ty || heat === 2 ? 18 : 10) + beat * 16; }
+      tube(); g.strokeStyle = ty || heat === 2 ? mix('#FFE066', '#FFF9DB', beat) : ex || heat === 1 ? mix('#5CD6A9', '#E6FFF4', beat) : up ? mix('#DDA84F', '#FFF0CC', beat) : 'rgba(214,238,232,.85)'; g.lineWidth = ty || heat === 2 ? 4 : up ? 3.5 : 3; g.stroke(); if (up || heat) g.restore();
       const glint = (gx, w, y0, y1, a) => { g.fillStyle = shade(0, y0, 0, y1, [[0, 'rgba(255,255,255,0)'], [.12, 'rgba(255,255,255,' + a + ')'], [.7, 'rgba(255,255,255,' + a * .55 + ')'], [1, 'rgba(255,255,255,0)']]); g.fillRect(gx, y0, w, y1 - y0); };
       glint(L + 5, 5, TOP + 9, B - 14, .46); glint(L + 13, 1.5, TOP + 16, B - 60, .40); glint(R - 9, 3, TOP + 12, B - 24, .28);
       g.beginPath(); g.ellipse(x, TOP, half + 7, 6, 0, 0, 7); g.fillStyle = 'rgba(200,240,232,.13)'; g.fill(); g.strokeStyle = '#EFFAF7'; g.lineWidth = 2.4; g.stroke();
       g.beginPath(); g.ellipse(x, TOP + .6, half + 2.5, 3.6, 0, 0, 7); g.strokeStyle = 'rgba(140,205,193,.8)'; g.lineWidth = 1.2; g.stroke();
       g.beginPath(); g.ellipse(x, TOP, half + 7, 6, 0, .5, 2.2); g.strokeStyle = '#FFFFFF'; g.lineWidth = 3.4; g.stroke();
+      /* 快破 1200 預兆金芒 & 寶石富翁專屬黃金皇冠＋管口溢散金星 */
+      if (heat === 2 && !ty && !still.matches) {
+        g.save(); g.globalAlpha = .45 + beat * .5; g.strokeStyle = '#FFE680'; g.lineWidth = 2;
+        for (let k = -2; k <= 2; k++) { const a = -Math.PI / 2 + k * .32; g.beginPath(); g.moveTo(x + Math.cos(a) * 14, TOP - 4 + Math.sin(a) * 6); g.lineTo(x + Math.cos(a) * (20 + beat * 6), TOP - 8 + Math.sin(a) * (12 + beat * 4)); g.stroke(); }
+        g.restore();
+      }
+      if (ty) {
+        const hover = still.matches ? 0 : Math.sin(nowT / 420) * 2.2, cw = Math.min(24, half * .62), cy = TOP - 2 + hover;
+        g.save(); g.shadowColor = '#FFE082'; g.shadowBlur = 12 + beat * 10;
+        g.fillStyle = shade(x - cw, cy - 18, x + cw, cy, [[0, '#DDA84F'], [.35, '#FFF4C2'], [.65, '#FFD24C'], [1, '#B87B22']]);
+        g.beginPath(); g.moveTo(x - cw, cy); g.lineTo(x - cw - 3, cy - 15); g.lineTo(x - cw * .42, cy - 7); g.lineTo(x, cy - 21); g.lineTo(x + cw * .42, cy - 7); g.lineTo(x + cw + 3, cy - 15); g.lineTo(x + cw, cy); g.closePath(); g.fill();
+        g.strokeStyle = '#FFF9DF'; g.lineWidth = 1.3; g.stroke();
+        [['#FF6B8A', x], ['#5CD6A9', x - cw * .55], ['#66CBE0', x + cw * .55]].forEach(([jc, jx]) => { g.fillStyle = jc; g.beginPath(); g.arc(jx, cy - 4.5, 2.4, 0, 7); g.fill(); });
+        if (!still.matches) for (let i = 0; i < 6; i++) {
+          const p = (nowT * .0007 + i * .167) % 1, sx = x + Math.cos(i * 1.9 + p * 3) * (half * .85), sy = TOP - 2 - p * 22;
+          g.globalAlpha = Math.sin(p * Math.PI); g.fillStyle = '#FFF8DC'; g.beginPath(); g.arc(sx, sy, 1.8 * (1 - p * .4), 0, 7); g.fill();
+        }
+        g.restore();
+      }
       /* 胡桃木底座：上圈、黃銅線、木紋 */
       g.fillStyle = shade(L - 7, 0, R + 7, 0, [[0, '#2A1A10'], [.28, '#6F4A2C'], [.5, '#4F3320'], [1, '#22150C']]); g.fillRect(L - 7, B, half * 2 + 20, 9);
       g.fillStyle = shade(0, B + 9, 0, B + 23, [[0, '#6A462C'], [.5, '#432B1A'], [1, '#1F130B']]); g.fillRect(L - 12, B + 9, half * 2 + 30, 14);
       g.strokeStyle = 'rgba(214,160,100,.34)'; g.lineWidth = 1; for (const k of [13.5, 17.5]) { g.beginPath(); g.moveTo(L - 10, B + k); g.bezierCurveTo(x - 20, B + k - 2.5, x + 14, B + k + 2.5, L + half * 2 + 16, B + k - .5); g.stroke(); }
-      g.strokeStyle = 'rgba(221,168,79,.8)'; g.strokeRect(L - 11.5, B + 9.5, half * 2 + 29, 13);
+      g.strokeStyle = ty || heat === 2 ? '#FFE699' : ex || heat === 1 ? 'rgba(124,232,196,.85)' : 'rgba(221,168,79,.8)'; g.strokeRect(L - 11.5, B + 9.5, half * 2 + 29, 13);
       g.fillStyle = shade(L - 7, 0, R + 7, 0, [[0, '#8C6B35'], [.3, '#FFE0A0'], [.6, '#DDA84F'], [1, '#8C6B35']]); g.fillRect(L - 7, B, half * 2 + 20, 2.5);
-      if (up) for (let i = 0; i < 5; i++) { g.save(); g.shadowColor = '#FFE9B0'; g.shadowBlur = 8 + beat * 8; g.fillStyle = '#FFF6DC'; g.beginPath(); g.arc(x + (i - 2) * (half * .42), B + 14, 3.4, 0, 7); g.fill(); g.restore(); }
+      if (up || heat) for (let i = 0; i < 5; i++) {
+        const wv = still.matches ? .6 : .5 + .5 * Math.sin(nowT / (ty ? 220 : 340) + i * .95);
+        g.save(); g.shadowColor = ty || heat === 2 ? '#FFE680' : ex || heat === 1 ? '#7CE8C4' : '#FFE9B0'; g.shadowBlur = 7 + wv * 10; g.fillStyle = ty || heat === 2 ? '#FFF9DB' : ex || heat === 1 ? '#C8FFE9' : '#FFF6DC'; g.beginPath(); g.arc(x + (i - 2) * (half * .42), B + 14, 2.8 + wv * 1.1, 0, 7); g.fill(); g.restore();
+      }
     }
   }
   function frame(dt) {
@@ -2234,7 +2371,7 @@ const tubes = (() => {
     for (const o of Object.values(T)) {
       if (o.wait > 0) { o.gap -= dt; if (o.gap <= 0) { birth(o, -r); o.gap = o.wait > 20 ? .03 : .11; } }
       if (!o.asleep) { step(o, dt / 2); step(o, dt / 2); }
-      if (!o.asleep || o.wait > 0 || o.goal >= TEAM_GOAL) live = true;
+      if (!o.asleep || o.wait > 0 || o.goal >= TEAM_GOAL || o.heat > 0 || o.tier >= 2) live = true;
     }
     draw();
     return live;
@@ -2249,8 +2386,9 @@ const tubes = (() => {
   });
   let begun = false;
   return {
+    tier(t, v, h) { if (T[t]) { T[t].tier = v; T[t].heat = h || 0; } },
     want(t, n) {
-      const o = T[t]; o.goal = n; const need = Math.min(CAP, n);
+      const o = T[t]; o.goal = n; const need = visCount(n);
       if (!begun) return;
       const have = o.gems.length + o.wait;
       if (need > have) { o.wait += need - have; if (!o.gems.length && need > 24 && !still.matches) { o.wait = need - 12; settle(o); o.wait = 12; } }
@@ -2260,7 +2398,13 @@ const tubes = (() => {
     /* 有一組衝高，全部的刻度一起拉高、寶石一起縮小，重新落穩 */
     scale(n) {
       if (n === CAP) return; CAP = n; if (!begun || !W) return; r = radius();
-      Object.values(T).forEach((o) => { art[o.t] = [0, 1, 2].map((k) => sprite(TEAMS[o.t].c, k)); if (o.gems.length) { o.asleep = false; o.calm = 0; } if (still.matches) settle(o); });
+      Object.values(T).forEach((o) => {
+        art[o.t] = [0, 1, 2].map((k) => sprite(TEAMS[o.t].c, k));
+        const wantN = visCount(o.goal);
+        if (o.gems.length > wantN) { o.gems.length = wantN; o.wait = 0; }
+        if (o.gems.length) { o.asleep = false; o.calm = 0; }
+        if (still.matches) settle(o);
+      });
       if (still.matches) draw(); else eng.wake();
     },
     begin() { begun = true; size(); eng = loop(cv, frame); },
