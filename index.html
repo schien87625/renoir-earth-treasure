@@ -375,6 +375,21 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
 .say3d{margin:10px 0;min-height:1.6em;font-weight:700;font-size:1.12rem;color:#F7E3B8;text-align:center}
 .tank3d .slide{margin:4px 0 8px}.tank3d .slide b{min-width:10.5em;font-size:1.12rem;color:#F7E3B8}
 .end3d{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.end3d button{min-height:52px;flex:0 1 220px}
+.guard{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:58;width:max-content;max-width:min(460px,calc(100vw - 32px));padding:14px 18px;background-color:rgba(38,26,19,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid rgba(221,168,79,.85);border-radius:10px;color:#F7F3E9;font-size:1.05rem;line-height:1.5}
+.guard b{display:block;color:#FFD27A;font-size:.95rem;margin-bottom:2px}
+.guard p{margin:0 0 8px}
+.guard .gfix{min-height:40px;padding:4px 18px;background-color:#DDA84F;color:#261A13;border:0;border-radius:6px;font-weight:800;font-size:1rem;white-space:nowrap;cursor:pointer}
+.mn.off{opacity:.62;filter:grayscale(.75)}
+.mn.off .who{background-color:#5A2E22;color:#FFE0D0}
+.locknote{margin:6px 0 0;font-size:.98rem;color:#F2C675;font-weight:700}
+.team:disabled{opacity:.45;cursor:not-allowed}
+.team[aria-pressed="true"]:disabled{opacity:1}
+.tflags{margin:12px 0;padding:10px 12px;border:1px solid #8C6B35;border-radius:4px}
+.tflags h3{margin:0 0 6px;font-size:1.05rem}
+.tflag{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed #C9BFA9}
+.tflag button{flex-shrink:0;white-space:nowrap}
+.tflag:first-of-type{border-top:0}
+.tseat{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .toast{position:fixed;bottom:26px;right:84px;width:max-content;z-index:60;max-width:min(420px,calc(100vw - 48px));padding:12px 18px;background-color:#F7F3E9;color:#221E1A;border:3px solid #DDA84F;border-radius:4px;font-weight:800;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .foot{background-color:#261A13;background-image:var(--tx-wood);border-top:2px solid #DDA84F;color:#C9BFA9;padding-block:20px}
 
@@ -756,6 +771,8 @@ body.neb-open{overflow:hidden}
     <p class="tnow" id="tNow"></p>
     <div class="tmodes" role="group" aria-label="開搶開關"><button class="sbtn tmode" type="button" data-mode="OPEN">立即開搶</button><button class="sbtn tmode" type="button" data-mode="LOCKED">暫停搶答</button><button class="sbtn tmode" type="button" data-mode="AUTO">依時間自動開搶</button></div>
     <p class="tnote" id="tNote" hidden></p>
+    <div class="tflags"><h3>守門員擋下的詞</h3><div id="tFlags"></div></div>
+    <div class="tseat"><select class="field" id="tSeat" aria-label="要解除的座號"><option value="">座號</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="5">5 號</option><option value="7">7 號</option><option value="8">8 號</option><option value="9">9 號</option><option value="10">10 號</option><option value="11">11 號</option><option value="12">12 號</option><option value="13">13 號</option><option value="14">14 號</option><option value="16">16 號</option><option value="18">18 號</option><option value="19">19 號</option><option value="20">20 號</option><option value="21">21 號</option><option value="22">22 號</option><option value="25">25 號</option><option value="26">26 號</option><option value="27">27 號</option><option value="28">28 號</option><option value="30">30 號</option><option value="32">32 號</option><option value="33">33 號</option></select><button class="sbtn" id="tSeatFree" type="button">解除這個座號的隊伍</button><button class="sbtn" id="tDevice" type="button">讓這台平板重新簽到</button></div>
     <button class="brass wide" id="tCsv" type="button">下載全班詞表 (.csv)</button>
     <button class="brass wide wipe" id="tWipe" type="button">一鍵清零全部試玩詞</button>
     <p class="tnote">回到寶藏網，每顆新詞旁邊都有「改」和「刪」。</p>
@@ -782,6 +799,7 @@ body.neb-open{overflow:hidden}
   <div class="nebfoot" id="nebFoot"><p>點一顆星，看看它長在哪裡。拖曳可以移動，兩指或按放大縮小可以看遠看近。</p></div>
 </div>
 <canvas class="fx" id="fx" aria-hidden="true" hidden></canvas>
+<div class="guard" id="guard" role="status" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script type="application/json" id="treasure-data">{"teams":{"1":{"n":"第一組","g":"紫晶隊","c":"#D49EFF"},"2":{"n":"第二組","g":"琥珀隊","c":"#F2A649"},"3":{"n":"第三組","g":"孔雀石隊","c":"#5CD6A9"},"4":{"n":"第四組","g":"松石隊","c":"#66CBE0"}},"seats":[1,2,3,5,7,8,9,10,11,12,13,14,16,18,19,20,21,22,25,26,27,28,30,32,33],"hints":{},"realms":[{"id":"m-root","realm":"mineral","label":"礦石","spark":"閃閃發亮的天然晶體寶藏！點任何分支種下你發現的新單詞","cx":-620,"cy":-280,"children":[{"id":"m-app","label":"外觀","spark":"眼睛看得到的顏色、亮光與花紋","children":[{"id":"m-luster","label":"光澤","children":[{"id":"m-color","label":"顏色"},{"id":"m-reflect","label":"反光"},{"id":"m-trans","label":"透明"},{"id":"m-fluor","label":"螢光"}]},{"id":"m-grain","label":"顆粒","children":[{"id":"m-grain-size","label":"粗細"},{"id":"m-gravel","label":"礫"},{"id":"m-sand","label":"砂"},{"id":"m-mud","label":"泥"}]},{"id":"m-hollow","label":"空心","children":[{"id":"m-geode","label":"晶洞"},{"id":"m-vesicle","label":"氣孔"},{"id":"m-pumice","label":"浮石"}]},{"id":"m-pattern","label":"紋路","children":[{"id":"m-stripe","label":"條紋"},{"id":"m-concentric","label":"同心圓"},{"id":"m-spot","label":"斑點"}]},{"id":"m-touch","label":"觸感","children":[{"id":"m-smooth","label":"光滑"},{"id":"m-rough","label":"粗糙"},{"id":"m-cool","label":"冰涼"},{"id":"m-powder","label":"掉粉"}]},{"id":"m-shape","label":"形狀","children":[{"id":"m-size","label":"大小"},{"id":"m-sharp","label":"尖"},{"id":"m-blunt","label":"鈍"}]},{"id":"m-crack","label":"裂縫"}]},{"id":"m-use","label":"功用","spark":"生活與科技裡的礦石魔法","children":[{"id":"m-sci","label":"科學","children":[{"id":"m-ind","label":"工業"},{"id":"m-energy-use","label":"能源"},{"id":"m-chip","label":"晶片"}]},{"id":"m-life","label":"生活","children":[{"id":"m-build","label":"建築"},{"id":"m-food","label":"食物"},{"id":"m-med","label":"醫藥"}]},{"id":"m-collect","label":"收藏","children":[{"id":"m-museum","label":"博物館"},{"id":"m-specimen","label":"標本"},{"id":"m-naming","label":"命名"}]},{"id":"m-trade","label":"交易"},{"id":"m-religion","label":"宗教"}]},{"id":"m-comp","label":"組成","spark":"七種排隊形狀與元素密碼","children":[{"id":"m-sys","label":"晶系","children":[{"id":"m-sys-iso","label":"等軸"},{"id":"m-sys-tet","label":"四方"},{"id":"m-sys-hex","label":"六方"},{"id":"m-sys-tri","label":"三方"},{"id":"m-sys-ort","label":"斜方"},{"id":"m-sys-mon","label":"單斜"},{"id":"m-sys-trc","label":"三斜"}]},{"id":"m-habit","label":"晶癖","children":[{"id":"m-hab-cube","label":"立方"},{"id":"m-hab-oct","label":"八面體"},{"id":"m-hab-col","label":"柱狀"},{"id":"m-hab-ndl","label":"針狀"},{"id":"m-hab-den","label":"樹枝狀"}]},{"id":"m-chem","label":"化學","children":[{"id":"m-elem","label":"元素","children":[{"id":"m-poison","label":"毒"}]},{"id":"m-family","label":"家族"}]},{"id":"m-sound","label":"聲音","children":[{"id":"m-inst","label":"樂器"}]}]},{"id":"m-meas","label":"測量","spark":"秤重量、測硬度、看長大速度","children":[{"id":"m-vol","label":"體積","children":[{"id":"m-lwh","label":"長寬高"},{"id":"m-disp","label":"排水法"}]},{"id":"m-weight","label":"重量","children":[{"id":"m-scale","label":"秤重"},{"id":"m-unit","label":"單位","children":[{"id":"m-gram","label":"公克"},{"id":"m-carat","label":"克拉"}]}]},{"id":"m-dens","label":"密度","children":[{"id":"m-float","label":"浮沉"}]},{"id":"m-hard","label":"硬度","children":[{"id":"m-mohs","label":"莫氏"}]},{"id":"m-time","label":"時間","children":[{"id":"m-fast","label":"快","children":[{"id":"m-snow","label":"雪花"},{"id":"m-alum","label":"明礬"}]},{"id":"m-slow","label":"慢","children":[{"id":"m-quartz-slow","label":"水晶"}]},{"id":"m-instant","label":"瞬間","children":[{"id":"m-glass","label":"玻璃"}]}]},{"id":"m-energy","label":"能量","children":[{"id":"m-cond","label":"導電"},{"id":"m-mag","label":"磁性"},{"id":"m-rad","label":"輻射"}]}]},{"id":"m-origin","label":"成因","spark":"礦石誕生的地方，直接連通岩石與化石！","children":[{"id":"m-hydro","label":"熱液","children":[{"id":"m-vein","label":"礦脈"}]},{"id":"m-bio","label":"生物","children":[{"id":"m-fossil-link","label":"化石"}]},{"id":"m-weather","label":"風化"},{"id":"m-space","label":"太空","children":[{"id":"m-meteor-m","label":"隕石"}]}]}]},{"id":"r-root","realm":"rock","label":"岩石","spark":"大地骨頭與億萬年的地球記憶","cx":620,"cy":-280,"children":[{"id":"r-class","label":"分類","spark":"火成、沉積、變質三大家族","children":[{"id":"r-ign","label":"火成","children":[{"id":"r-granite","label":"花崗岩"},{"id":"r-basalt","label":"玄武岩"},{"id":"r-andesite","label":"安山岩"},{"id":"r-obsidian","label":"黑曜岩"}]},{"id":"r-sed","label":"沉積","children":[{"id":"r-cong","label":"礫岩"},{"id":"r-sandstone","label":"砂岩"},{"id":"r-mudstone","label":"泥岩"},{"id":"r-limestone","label":"石灰岩"}]},{"id":"r-met","label":"變質","children":[{"id":"r-marble","label":"大理岩"},{"id":"r-schist","label":"片岩"},{"id":"r-slate","label":"板岩"}]}]},{"id":"r-strata","label":"岩層","children":[{"id":"r-stack","label":"堆疊"},{"id":"r-fold","label":"褶皺","children":[{"id":"r-squeeze","label":"擠壓"},{"id":"r-bend","label":"彎曲"}]},{"id":"r-fault","label":"斷層","children":[{"id":"r-quake","label":"地震"}]}]},{"id":"r-force","label":"作用力","spark":"雕刻大地山海的內外力量","children":[{"id":"r-exo","label":"外營力","children":[{"id":"r-water","label":"水","children":[{"id":"r-erode","label":"侵蝕"},{"id":"r-trans","label":"搬運"},{"id":"r-depos","label":"堆積"},{"id":"r-compact","label":"壓緊"}]},{"id":"r-wind","label":"風","children":[{"id":"r-wind-w","label":"風化"}]},{"id":"r-grav","label":"重力","children":[{"id":"r-collapse","label":"崩塌"}]},{"id":"r-meteor","label":"隕石","children":[{"id":"r-impact","label":"撞擊"}]},{"id":"r-biota","label":"動植物"},{"id":"r-temp","label":"溫度"},{"id":"r-human","label":"人類","children":[{"id":"r-mine","label":"挖礦"},{"id":"r-dam","label":"水壩"}]}]},{"id":"r-endo","label":"內營力","children":[{"id":"r-plate","label":"板塊","children":[{"id":"r-collide","label":"碰撞"},{"id":"r-uplift","label":"抬升"}]},{"id":"r-magma","label":"岩漿","children":[{"id":"r-heat","label":"加熱"},{"id":"r-cool","label":"冷卻"},{"id":"r-melt","label":"熔化"}]}]}]},{"id":"r-era","label":"年代","children":[{"id":"r-precamb","label":"前寒武紀"},{"id":"r-paleo","label":"古生代","children":[{"id":"r-camb","label":"寒武紀","children":[{"id":"r-trilo","label":"三葉蟲"}]},{"id":"r-carb","label":"石炭紀","children":[{"id":"r-coal","label":"煤炭"}]}]},{"id":"r-meso","label":"中生代","children":[{"id":"r-trias","label":"三疊紀"},{"id":"r-jura","label":"侏羅紀","children":[{"id":"r-dino","label":"恐龍"}]},{"id":"r-cret","label":"白堊紀","children":[{"id":"r-extinct","label":"滅絕"}]}]},{"id":"r-ceno","label":"新生代","children":[{"id":"r-pleist","label":"更新世","children":[{"id":"r-iceage","label":"冰河"},{"id":"r-mammoth","label":"長毛象"}]},{"id":"r-holo","label":"全新世","children":[{"id":"r-civ","label":"文明"}]}]}]}]},{"id":"l-root","realm":"landform","label":"地形","spark":"高山、火山、河谷、海岸、沙丘與神祕洞穴","cx":620,"cy":520,"children":[{"id":"l-mtn","label":"山脈","children":[{"id":"l-orogeny","label":"造山","children":[{"id":"l-plate-m","label":"板塊"}]},{"id":"l-peak","label":"山峰"},{"id":"l-valley","label":"山谷","children":[{"id":"l-v-val","label":"V形谷"},{"id":"l-u-val","label":"U形谷"}]}]},{"id":"l-volc","label":"火山","children":[{"id":"l-magma-v","label":"岩漿","children":[{"id":"l-lava","label":"熔岩"},{"id":"l-crater","label":"火山口"}]},{"id":"l-ash","label":"火山灰","children":[{"id":"l-fertile","label":"沃土"}]},{"id":"l-fumarole","label":"噴氣孔","children":[{"id":"l-sulfur","label":"硫磺"}]},{"id":"l-hotspring","label":"溫泉","children":[{"id":"l-geotherm","label":"地熱"}]}]},{"id":"l-river","label":"河谷","children":[{"id":"l-upper","label":"上游","children":[{"id":"l-glacier","label":"冰河","children":[{"id":"l-cirque","label":"冰斗"}]},{"id":"l-gorge","label":"峽谷","children":[{"id":"l-downcut","label":"下切"},{"id":"l-cliff","label":"岩壁"},{"id":"l-fjord","label":"峽灣"}]},{"id":"l-fall","label":"瀑布","children":[{"id":"l-pothole","label":"壺穴"}]}]},{"id":"l-mid","label":"中游","children":[{"id":"l-meander","label":"曲流"},{"id":"l-terrace","label":"河階"},{"id":"l-fan","label":"沖積扇"}]},{"id":"l-lower","label":"下游","children":[{"id":"l-plain","label":"平原"},{"id":"l-delta","label":"三角洲"},{"id":"l-mouth","label":"河口"}]}]},{"id":"l-ocean","label":"海洋","children":[{"id":"l-coast","label":"海岸","children":[{"id":"l-wave","label":"海浪"},{"id":"l-tide","label":"潮汐"},{"id":"l-beach","label":"沙灘"},{"id":"l-seacave","label":"海蝕洞"}]},{"id":"l-marineterr","label":"海階","children":[{"id":"l-uplift-o","label":"抬升"},{"id":"l-step","label":"階梯"}]}]},{"id":"l-dune","label":"沙丘","children":[{"id":"l-winddir","label":"風向","children":[{"id":"l-windward","label":"迎風面"},{"id":"l-leeward","label":"背風面"}]},{"id":"l-ripple-cat","label":"沙紋","children":[{"id":"l-ripple","label":"波痕"}]},{"id":"l-grain-d","label":"沙粒","children":[{"id":"l-quartz-d","label":"石英"},{"id":"l-shell-d","label":"貝殼"}]},{"id":"l-desert","label":"沙漠","children":[{"id":"l-oasis","label":"綠洲"}]}]},{"id":"l-cave","label":"洞穴","children":[{"id":"l-gw","label":"地下水","children":[{"id":"l-lime-c","label":"石灰岩"},{"id":"l-ugriver","label":"地下河"}]},{"id":"l-stalac","label":"鐘乳石","children":[{"id":"l-drip","label":"滴水"},{"id":"l-stalag","label":"石筍"},{"id":"l-column","label":"石柱"}]},{"id":"l-lavatube","label":"熔岩洞","children":[{"id":"l-cool-c","label":"冷卻"},{"id":"l-pipe","label":"管道"}]}]}]},{"id":"f-root","realm":"fossil","label":"化石","spark":"打開遠古海洋與古生物的時光膠囊","cx":-620,"cy":520,"children":[{"id":"f-cause","label":"成因","children":[{"id":"f-death","label":"生物死亡與分解","children":[{"id":"f-shell","label":"硬殼"}]},{"id":"f-bury","label":"埋藏","children":[{"id":"f-silt","label":"泥沙"},{"id":"f-rate","label":"速率"},{"id":"f-vash","label":"火山灰"},{"id":"f-bottom","label":"水底"}]},{"id":"f-press","label":"壓緊","children":[{"id":"f-bed","label":"岩層","children":[{"id":"f-bed-stack","label":"堆疊"}]}]},{"id":"f-petri","label":"石化","children":[{"id":"f-gw-f","label":"地下水","children":[{"id":"f-mineralize","label":"礦化"}]}]}]},{"id":"f-type","label":"種類","children":[{"id":"f-body","label":"實體","children":[{"id":"f-bone","label":"骨骼"},{"id":"f-amber","label":"琥珀"},{"id":"f-ice","label":"冰"},{"id":"f-fiber","label":"纖維","children":[{"id":"f-carbon","label":"碳化"}]}]},{"id":"f-trace","label":"生痕","children":[{"id":"f-track","label":"足跡／爬痕"},{"id":"f-bore","label":"鑽孔"},{"id":"f-nest","label":"巢穴"},{"id":"f-dung","label":"排泄"}]}]},{"id":"f-bio","label":"生物","children":[{"id":"f-shellfish","label":"貝類"},{"id":"f-coral","label":"珊瑚"},{"id":"f-urchin","label":"海膽"},{"id":"f-mammal","label":"哺乳類","children":[{"id":"f-eleph","label":"象"},{"id":"f-rhino","label":"犀牛"}]},{"id":"f-plant","label":"植物","children":[{"id":"f-leaf","label":"葉子"},{"id":"f-wood","label":"木頭"},{"id":"f-seed","label":"種子"}]}]},{"id":"f-expose","label":"出露","children":[{"id":"f-endo-e","label":"內營力","children":[{"id":"f-plate-e","label":"板塊運動","children":[{"id":"f-uplift-e","label":"抬升"}]}]},{"id":"f-exo-e","label":"外營力","children":[{"id":"f-erode-e","label":"侵蝕作用"},{"id":"f-collapse-e","label":"崩塌作用"},{"id":"f-trans-e","label":"搬運"}]}]},{"id":"f-age","label":"年代","children":[{"id":"f-rel-age","label":"相對定年","children":[{"id":"f-index","label":"指準化石"},{"id":"f-layer-a","label":"地層","children":[{"id":"f-superpos","label":"疊置律"}]}]},{"id":"f-abs-age","label":"數值定年","children":[{"id":"f-radio","label":"放射"},{"id":"f-c14","label":"碳14"}]}]},{"id":"f-env","label":"環境","children":[{"id":"f-shallow","label":"淺海","children":[{"id":"f-swave","label":"海浪"},{"id":"f-csand","label":"粗沙"}]},{"id":"f-deep","label":"深海","children":[{"id":"f-fsand","label":"細泥"},{"id":"f-nowave","label":"無海浪"}]},{"id":"f-rbed","label":"河床","children":[{"id":"f-flood","label":"氾濫"}]},{"id":"f-land","label":"陸地","children":[{"id":"f-lake","label":"湖泊"},{"id":"f-swamp","label":"沼澤"}]},{"id":"f-read","label":"判讀","children":[{"id":"f-sediment","label":"沉積物"}]},{"id":"f-pres","label":"保存","children":[{"id":"f-insitu","label":"原地／異地"},{"id":"f-sedrate","label":"沉積速率"},{"id":"f-flowE","label":"水流能量"},{"id":"f-oxygen","label":"氧氣量"},{"id":"f-biodest","label":"生物破壞"},{"id":"f-complete","label":"完整度"}]}]}]}],"bridges":[{"from":"m-origin","to":"r-ign","label":"火成結晶"},{"from":"m-origin","to":"r-sed","label":"沉積礦物"},{"from":"m-origin","to":"r-met","label":"變質結晶"},{"from":"m-fossil-link","to":"f-root","label":"生物成礦"},{"from":"r-force","to":"l-root","label":"塑造地貌"},{"from":"r-sed","to":"f-cause","label":"岩層封存"},{"from":"r-era","to":"f-age","label":"地球時光"},{"from":"f-env","to":"l-ocean","label":"遠古海洋"},{"from":"f-expose","to":"l-river","label":"溪流沖出"}],"gems":[{"name":"紫水晶","look":"紫色半透明・六角尖柱簇","feel":"柱面冰涼滑順・尖端微刺","nick":"紫葡萄串"},{"name":"黑曜岩","look":"烏黑發亮・貝殼弧形斷口","feel":"切面超滑冰涼・邊緣微利","nick":"黑巧石／鋁箔紙石"},{"name":"拉長石","look":"灰綠石身・轉角度閃藍綠光","feel":"打磨面滑順・側面有裂紋","nick":"珠光石"},{"name":"螢石","look":"翠綠透明・雙金字塔八面體","feel":"平滑冰涼・八面稜角分明","nick":"綠寶石／青蘋果"},{"name":"紅瑪瑙","look":"橘紅金黃一圈一圈同心圓紋","feel":"拋光面圓潤・原石外皮粗糙","nick":"日出石"},{"name":"粉晶","look":"淡粉紅半透明・內有白雲霧紋","feel":"塊狀微凹凸・摸起來溫潤冰涼","nick":"蜜桃軟糖"}],"ores":[{"name":"水晶・石英","els":["Si","O"],"tag":"矽＋氧 → 透明六角晶柱與電腦晶片","sparks":["矽","氧","矽酸鹽"]},{"name":"明礬晶體","els":["K","Al","S","O","H"],"tag":"鉀＋鋁＋硫＋氧＋結晶水（氫）→ 培養瓶裡的透明八面體","sparks":["鉀","鋁","硫"]},{"name":"黃鐵礦","els":["Fe","S"],"tag":"鐵＋硫 → 金黃色正立方體愚人金","sparks":["鐵","硫","黃鐵礦"]},{"name":"大理岩・方解石","els":["Ca","C","O"],"tag":"鈣＋碳＋氧 → 貝殼、珊瑚礁與太魯閣峽谷","sparks":["鈣","碳","方解石"]},{"name":"螢石","els":["Ca","F"],"tag":"鈣＋氟 → 翠綠八面體與防蛀牙的氟","sparks":["氟","鈣"]},{"name":"孔雀石","els":["Cu","C","O","H"],"tag":"銅 → 岩石上鮮豔的翠綠同心圓花紋","sparks":["銅","孔雀石","藍銅礦"]},{"name":"岩鹽（食鹽）","els":["Na","Cl"],"tag":"鈉＋氯 → 海水蒸發結晶、餐桌上的美味礦物","sparks":["鈉","氯","岩鹽"]},{"name":"辰砂（朱砂）","els":["Hg","S"],"tag":"汞（水銀）＋硫 → 鮮紅印泥礦石，有毒性不可碰口","sparks":["汞","辰砂"]}],"elements":[{"n":1,"sym":"H","zh":"氫"},{"n":6,"sym":"C","zh":"碳"},{"n":8,"sym":"O","zh":"氧"},{"n":9,"sym":"F","zh":"氟"},{"n":11,"sym":"Na","zh":"鈉"},{"n":13,"sym":"Al","zh":"鋁"},{"n":14,"sym":"Si","zh":"矽"},{"n":16,"sym":"S","zh":"硫"},{"n":17,"sym":"Cl","zh":"氯"},{"n":19,"sym":"K","zh":"鉀"},{"n":20,"sym":"Ca","zh":"鈣"},{"n":26,"sym":"Fe","zh":"鐵"},{"n":29,"sym":"Cu","zh":"銅"},{"n":80,"sym":"Hg","zh":"汞"}]}</script>
@@ -855,7 +873,7 @@ const REALM = {
 /* ---------- 記憶 ---------- */
 const KEY = 'nova-treasure-v21';
 const SEATS = DATA.seats, GOAL = 30, FULL = 100, TEAM_GOAL = 150;
-const st = { team: '', seat: 0, name: '', token: '', device: '', words: [], mine: [], seals: [], mute: false, epochCleared2027: false };
+const st = { team: '', seat: 0, name: '', signedAt: 0, token: '', device: '', words: [], mine: [], seals: [], mute: false, epochCleared2027: false };
 const rnd = (n) => { const b = new Uint8Array(n); try { crypto.getRandomValues(b); } catch (e) { b.forEach((_, i) => { b[i] = Math.random() * 256; }); } return [...b].map((x) => (x % 36).toString(36)).join(''); };
 try {
   const old = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('nova-treasure-v2') || '{}');
@@ -867,7 +885,7 @@ try {
   if (Array.isArray(old.words)) st.words = old.words.map(cleanWord).filter(Boolean);
   if (Array.isArray(old.mine)) st.mine = old.mine.map(String);
   if (Array.isArray(old.seals)) st.seals = old.seals.map(Number).filter((n) => n >= 1 && n <= 5);
-  st.mute = old.mute === true; st.epochCleared2027 = old.epochCleared2027 === true;
+  st.mute = old.mute === true; st.epochCleared2027 = old.epochCleared2027 === true; st.signedAt = Number(old.signedAt) || 0;
 } catch (e) { /* 沒有記憶就從頭開始 */ }
 if (!st.token) st.token = 'k-' + rnd(26);
 if (!st.device) st.device = 'd' + rnd(10);
@@ -983,7 +1001,7 @@ const fx = (() => {
 /* ---------- 時間表：試玩 → 歸零上鎖 → 開搶 ---------- */
 const RESET0 = Date.parse(window.RENOIR_RESET_AT || '') || 1798732800000;
 const UNLOCK0 = Date.parse(window.RENOIR_UNLOCK_AT || '') || 1798776000000;
-let clockSkew = 0;
+let clockSkew = 0, clockReady = false;
 const cfg = { mode: 'AUTO', reset: RESET0, unlock: UNLOCK0, keep: false };
 const nowMs = () => Date.now() + clockSkew;
 const HINT_AT = 1798948800000;
@@ -1006,7 +1024,7 @@ const dayWord = () => { const d = (t) => Math.floor((t + 288e5) / 864e5), k = d(
 const shutMsg = () => (cfg.mode === 'LOCKED' ? '老師先按了暫停，等一下再種喔！' : '距離' + dayWord() + '中午 12:00 正式開搶還有 ' + fmtRemain(cfg.unlock - nowMs()) + '，先把秘密單詞記在紙上！');
 let wasOpen = null, wasPhase = '';
 function tickGate() {
-  hintTick();
+  hintTick(); checkSeat();
   const open = isOpen(), ph = phase(), g = $('#raceGate');
   document.body.classList.toggle('race-locked', !open);
   if (wasPhase && wasPhase !== ph) {
@@ -1014,6 +1032,8 @@ function tickGate() {
     if (ph === 'race') { refresh(); toast('中午 12:00 到了！150 詞搶寶賽正式開搶！'); sfx.win(); }
   } else if (wasOpen !== null && wasOpen !== open) toast(open ? '開搶！快去種下你的秘密單詞！' : '老師按了暫停，手先停一下！');
   if (nowMs() >= cfg.reset && !st.epochCleared2027 && cfg.reset === RESET0) { st.epochCleared2027 = true; save(); }
+  /* 試玩時段的簽到不帶進正式比賽 */
+  if (clockReady && nowMs() >= cfg.reset && st.team && st.signedAt < cfg.reset) { st.team = ''; st.seat = 0; st.name = ''; st.signedAt = 0; saveNow(); paintSign(); }
   const flip = wasOpen !== open || wasPhase !== ph; wasOpen = open; wasPhase = ph;
   const trial = open && ph === 'trial';
   g.hidden = open && !trial; g.classList.toggle('trial', trial);
@@ -1072,7 +1092,8 @@ const cloud = (() => {
   let base = null;
   try { const u = new URL(ask); if ((u.protocol === 'https:' && /\.(firebaseio\.com|firebasedatabase\.app)$/.test(u.hostname)) || /^(localhost|127\.0\.0\.1)$/.test(u.hostname)) base = u; } catch (e) { /* 沒有網址就自己玩 */ }
   const url = (path) => { const u = new URL(base); u.pathname = u.pathname.replace(/\/+$/, '') + path + '.json'; return u.toString(); };
-  const box = { words: {}, firsts: {}, config: {} }, got = { words: false, firsts: false, config: false };
+  const box = { words: {}, firsts: {}, config: {}, seats: {}, reviews: {} }, got = { words: false, firsts: false, config: false, seats: false, reviews: false };
+  const FEEDS = ['config', 'words', 'firsts', 'seats', 'reviews'];
   const live = {}, back = {};
   let alive = false, sleepAt = 0, retry = 0;
   function setAt(name, path, data, merge) {
@@ -1093,11 +1114,13 @@ const cloud = (() => {
       if (!m) return;
       setAt(name, m.path, m.data, merge); got[name] = true; alive = true; paintLamp();
       if (name === 'config') readConfig();
+      if (name === 'seats') checkSeat();
       if (name === 'words' && got.words) flush();
       soon();
     };
     es.addEventListener('put', take(false)); es.addEventListener('patch', take(true));
-    const lost = () => { alive = false; paintLamp(); if (es.readyState === 2 && !sleepAt) { clearTimeout(back[name]); back[name] = setTimeout(() => { if (live[name] === es) hear(name); }, 4000); } };
+    const core = name === 'config' || name === 'words' || name === 'firsts';
+    const lost = () => { if (core) { alive = false; paintLamp(); } if (es.readyState === 2 && !sleepAt) { clearTimeout(back[name]); back[name] = setTimeout(() => { if (live[name] === es) hear(name); }, core || got[name] ? 4000 : 30000); } };
     es.addEventListener('error', lost); es.addEventListener('cancel', () => { es.close(); lost(); });
   }
   function readConfig() {
@@ -1117,9 +1140,9 @@ const cloud = (() => {
   async function calibrate() {
     try {
       const a = Date.now(), r = await call('PUT', '/clock/' + st.device, { '.sv': 'timestamp' }), b = Date.now();
-      if (r.ok && Number.isFinite(r.data)) { clockSkew = r.data - (a + b) / 2; tickGate(); return; }
+      if (r.ok && Number.isFinite(r.data)) { clockSkew = r.data - (a + b) / 2; clockReady = true; tickGate(); return; }
     } catch (e) { /* 換下一招 */ }
-    try { if (/^http/.test(location.protocol)) { const d = Date.parse((await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })).headers.get('date')); if (d) { clockSkew = d - Date.now(); tickGate(); } } } catch (e) { /* 用自己的時鐘 */ }
+    try { if (/^http/.test(location.protocol)) { const d = Date.parse((await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })).headers.get('date')); if (d) { clockSkew = d - Date.now(); clockReady = true; tickGate(); } } } catch (e) { /* 用自己的時鐘 */ }
   }
   const nonce = () => rnd(16);
   const pack = (w, stamp) => ({ id: w.id, parentId: w.parentId, label: w.label, team: w.team, seat: w.seat, author: w.author, createdAt: w.createdAt, createdAtMs: stamp });
@@ -1179,15 +1202,15 @@ const cloud = (() => {
   }
   function start() {
     if (!base) return;
-    calibrate(); ['config', 'words', 'firsts'].forEach(hear);
+    calibrate(); FEEDS.forEach(hear);
     /* 分頁放著不看就先收線，把連線名額留給同學 */
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { sleepAt = setTimeout(() => Object.values(live).forEach((e) => e.close()), 60000); return; }
       clearTimeout(sleepAt); sleepAt = 0;
-      if (Object.values(live).some((e) => e.readyState === 2)) { calibrate(); ['config', 'words', 'firsts'].forEach(hear); }
+      if (Object.values(live).some((e) => e.readyState === 2)) { calibrate(); FEEDS.forEach(hear); }
     });
   }
-  return { get on() { return !!base; }, get ready() { return got.words; }, get alive() { return alive; }, box, call, start, plant, rename, drop, flush, calibrate, firstOf, soon };
+  return { get on() { return !!base; }, get ready() { return got.words; }, has: (k) => got[k], get alive() { return alive; }, box, call, start, plant, rename, drop, flush, calibrate, firstOf, soon };
 })();
 function paintLamp() {
   const l = $('#lamp'); l.hidden = !cloud.on; l.classList.toggle('dim', !cloud.alive);
@@ -1196,7 +1219,9 @@ function paintLamp() {
 
 /* ---------- 每次有變動，就把新詞重新算一遍 ---------- */
 let before = null;
-let skyRefresh = () => {};
+let skyRefresh = () => {}, guardScan = () => {};
+const isOff = (w) => { const r = cloud.on ? (cloud.box.reviews || {})[w.id] : null; return !!(r && r.ok === false && r.label === w.label); };
+const whyOf = (w) => { const r = (cloud.box.reviews || {})[w.id]; return r && typeof r.why === 'string' ? r.why.slice(0, 40) : ''; };
 const lostSeen = new Set();
 function refresh(opt) {
   const useCloud = cloud.on && cloud.ready;
@@ -1213,6 +1238,8 @@ function refresh(opt) {
     if (baseTaken.has(k)) { alias.set(w.id, baseTaken.get(k)); return false; }
     if (ahead) { alias.set(w.id, ahead); if (isMine(w.id) && !lostSeen.has(w.id)) { lostSeen.add(w.id); if (before) toast('「' + w.label + '」隊友剛好先種下了，再想一顆！'); } return false; }
     teamTaken[w.team].set(k, w.id);
+    /* 守門員覺得離題的詞：留在網上等孩子改，改好之前不算分 */
+    w.off = isOff(w); if (w.off) { seenAll.add(k); return true; }
     stats.team[w.team]++; (stats.seat[w.seat] ||= new Set()).add(k); stats.teamSeat[w.team][w.seat] = (stats.teamSeat[w.team][w.seat] || 0) + 1;
     const f = useCloud ? cloud.firstOf(w.label) : null;
     if (cloud.on ? f && f.wordId === w.id : !seenAll.has(k)) { stats.first[w.team]++; stats.firstIds.add(w.id); }
@@ -1227,7 +1254,7 @@ function refresh(opt) {
   const attach = (w, pid) => { const p = nodes.get(pid); nodes.set(w.id, { id: w.id, label: w.label, parent: pid, realm: p.realm, depth: p.depth + 1, kids: [], word: w }); p.kids.push(w.id); };
   for (let moved = true; moved && left.length;) { moved = false; left = left.filter((w) => { const p = hook(w); if (!p) return true; attach(w, p); moved = true; return false; }); }
   left.forEach((w) => attach(w, 'm-root'));
-  save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint(); skyRefresh();
+  save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint(); skyRefresh(); guardScan();
   const now = { me: seatCount(st.seat), who: st.seat, team: { ...stats.team } };
   if (before && !(opt && opt.quiet) && useCloud === before.cloud) {
     if (before.who === now.who && before.me < GOAL && now.me >= GOAL) { setTimeout(() => { sfx.win(); toast('30 顆達標！金燈亮了，繼續往 100 顆衝！'); }, 650); }
@@ -1238,24 +1265,54 @@ function refresh(opt) {
 
 /* ---------- 簽到 ---------- */
 let afterSign = null;
+/* 座號一旦登記在某一組，就不能換組；要換找老師 */
+const seatBind = (seat) => { const b = (cloud.box.seats || {})[seat]; if (!b || !TEAMS[b.team]) return null; if (nowMs() >= cfg.reset && Number(b.at) < cfg.reset) return null; return b; };
+async function claimSeat(seat, team) {
+  if (!cloud.on || !cloud.has('seats')) return '';
+  const b = seatBind(seat);
+  if (b) return b.team === team ? '' : seat + '號已經是' + teamOf(b.team) + '了，選回自己的組吧！';
+  try {
+    const r = await cloud.call('PUT', '/seats/' + seat, { team, at: { '.sv': 'timestamp' } });
+    if (r.ok) { cloud.box.seats[seat] = { team, at: Number(r.data && r.data.at) || nowMs() }; return ''; }
+    const g = await cloud.call('GET', '/seats/' + seat); if (g.ok && g.data) cloud.box.seats[seat] = g.data;
+    const now = seatBind(seat); return now && now.team !== team ? seat + '號已經是' + teamOf(now.team) + '了，選回自己的組吧！' : '簽到沒有成功，再按一次！';
+  } catch (e) { return '網路打結了，等一下再簽到！'; }
+}
+let seatChecked = false;
+function checkSeat() {
+  if (!signedIn() || !cloud.on || !cloud.has('seats') || !clockReady) return;
+  const b = seatBind(st.seat);
+  if (b && b.team !== st.team) {
+    toast(st.seat + '號登記在' + teamOf(b.team) + '，請重新簽到。');
+    st.team = ''; st.seat = 0; st.name = ''; st.signedAt = 0; saveNow(); paintSign(); refresh({ quiet: 1 }); return;
+  }
+  if (!b && !seatChecked) { seatChecked = true; claimSeat(st.seat, st.team).then((bad) => { seatChecked = false; if (bad && /已經是/.test(bad)) checkSeat(); }); }
+}
 function paintSign() {
   const t = TEAMS[st.team], ok = signedIn();
   $('#meText').textContent = ok ? teamOf(st.team) + '｜' + st.seat + '號 ' + st.name : '還沒簽到';
   $('#me').style.setProperty('--tc', t ? t.c : '#8C6B35');
   $('#vial').style.setProperty('--tc', t ? t.c : '#8C6B35');
   $('#progress').style.setProperty('--tc', t ? t.c : '#DDA84F');
-  $$('.signin').forEach((f) => { f.dataset.team = st.team; press(f); f.elements.seat.value = st.seat ? String(st.seat) : ''; f.elements.who.value = st.name; });
+  $$('.signin').forEach((f) => {
+    f.dataset.team = st.team; press(f); f.elements.seat.value = st.seat ? String(st.seat) : ''; f.elements.who.value = st.name;
+    const lock = ok && !teacher.on; $$('.team', f).forEach((b) => { b.disabled = lock; }); f.elements.seat.disabled = lock;
+    let note = $('.locknote', f); if (!note) { note = el('p', { class: 'locknote' }); f.append(note); }
+    note.hidden = !lock; note.textContent = lock ? '隊伍已鎖定：' + teamOf(st.team) + '｜' + st.seat + '號。只能改名字，要換人請找老師。' : '';
+  });
 }
 const press = (f) => $$('.team', f).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.team === f.dataset.team)));
 $$('.signin').forEach((f) => {
-  f.addEventListener('click', (e) => { const b = e.target.closest('.team'); if (b) { f.dataset.team = b.dataset.team; press(f); sfx.tap(Number(b.dataset.team) - 1); } });
-  f.addEventListener('submit', (e) => {
+  f.addEventListener('click', (e) => { const b = e.target.closest('.team'); if (b && !b.disabled) { f.dataset.team = b.dataset.team; press(f); sfx.tap(Number(b.dataset.team) - 1); } });
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = tidy(f.elements.who.value).slice(0, 10), seat = Number(f.elements.seat.value);
-    if (!TEAMS[f.dataset.team]) { toast('先選一組，再簽到！'); return; }
+    const name = tidy(f.elements.who.value).slice(0, 10), lock = signedIn() && !teacher.on, seat = lock ? st.seat : Number(f.elements.seat.value), team = lock ? st.team : f.dataset.team;
+    if (!TEAMS[team]) { toast('先選一組，再簽到！'); return; }
     if (!SEATS.includes(seat)) { toast('選一下你的座號！'); f.elements.seat.focus(); return; }
     if (!name) { toast('寫下你的名字或小名吧！'); f.elements.who.focus(); return; }
-    st.team = f.dataset.team; st.seat = seat; st.name = name; saveNow(); paintSign(); refresh({ quiet: 1 });
+    if (!lock) { const bad = await claimSeat(seat, team); if (bad) { toast(bad); const b = seatBind(seat); if (b) { f.dataset.team = b.team; press(f); } return; } }
+    if (!lock || !st.signedAt) st.signedAt = nowMs();
+    st.team = team; st.seat = seat; st.name = name; saveNow(); paintSign(); refresh({ quiet: 1 });
     toast('歡迎' + TEAMS[st.team].g + ' ' + seat + '號 ' + name + '！'); sfx.gem(3);
     if ($('#ask').open) { const go = afterSign; afterSign = null; $('#ask').close(); if (go) go(); }
   });
@@ -1372,7 +1429,7 @@ const map = (() => {
     const o = { h: root ? (narrow() ? 64 : 72) : 52, text: w ? '✦ ' + n.label : n.label, px: root ? (narrow() ? 28 : 32) : 20, kids, open: opened.has(n.id) };
     o.w = 16 + tw(o.text, o.px, 800) + (kids ? 48 : 0) + 52 + 6;
     if (w) {
-      o.tag = w.seat + '號・' + w.author; o.first = stats.firstIds.has(w.id); o.edit = teacher.on || isMine(w.id); o.del = teacher.on;
+      o.tag = (w.off ? '待修改｜' : '') + w.seat + '號・' + w.author; o.first = stats.firstIds.has(w.id); o.edit = teacher.on || isMine(w.id); o.del = teacher.on;
       o.w += tw(o.tag, 15) + 28 + (o.first ? 76 : 0) + (o.edit ? 50 : 0) + (o.del ? 56 : 0);
     }
     const tolls = TOLL.get(n.id); o.tolls = tolls ? tolls.map((t, i) => ({ ...t, w: tw(t.text, 15) + 30, y: (i - (tolls.length - 1) / 2) * 40 - 17 })) : [];
@@ -1456,13 +1513,13 @@ const map = (() => {
     const focus = document.activeElement, hold = focus && world.contains(focus) && !panel.contains(focus) ? [focus.closest('.mn')?.dataset.id, focus.className] : null;
     els.forEach((e, id) => { if (!plan.has(id)) { e.remove(); els.delete(id); lines.get(id)?.remove(); lines.delete(id); } });
     plan.forEach((b, id) => {
-      const n = nodes.get(id), s = b.s, sig = JSON.stringify([s, sure === id, ask && ask.id === id, n.word && n.word.team]);
+      const n = nodes.get(id), s = b.s, sig = JSON.stringify([s, sure === id, ask && ask.id === id, n.word && n.word.team, n.word && n.word.off]);
       let e = els.get(id);
       if (!e) { e = el('div', { class: 'mn', 'data-id': id }); els.set(id, e); world.insertBefore(e, panel); if (!first && n.word) e.classList.add('bloom'); }
       if (n.parent && !lines.has(id)) { const l = sv('path', {}); lines.set(id, l); wireBox.append(l); }
       if (e.dataset.sig === sig) return;
       e.dataset.sig = sig; const tc = n.word ? TEAMS[n.word.team].c : REALM[n.realm].c, bloom = e.classList.contains('bloom');
-      e.className = 'mn' + (n.depth ? '' : ' root') + (n.word ? ' won' : '') + (s.first ? ' crown' : '') + (ask && ask.id === id ? ' busy' : '') + (bloom ? ' bloom' : '');
+      e.className = 'mn' + (n.depth ? '' : ' root') + (n.word ? ' won' : '') + (n.word && n.word.off ? ' off' : '') + (s.first ? ' crown' : '') + (ask && ask.id === id ? ' busy' : '') + (bloom ? ' bloom' : '');
       e.style.width = s.w + 'px'; e.style.height = s.h + 'px'; e.style.setProperty('--rc', tc); e.replaceChildren(...skin(n, s));
       if (lines.has(id)) lines.get(id).setAttribute('stroke', tc);
     });
@@ -1878,6 +1935,30 @@ const sky = (() => {
 })();
 skyRefresh = sky.refresh;
 
+/* ---------- 守門員小提醒：半透明，五秒就消失 ---------- */
+const guard = (() => {
+  const box = $('#guard'), KEEP = 'nova-guard-seen'; let q = [], timer = 0;
+  let seen = new Set(); try { seen = new Set(JSON.parse(localStorage.getItem(KEEP) || '[]')); } catch (e) { /* 從頭記 */ }
+  const keep = () => { try { localStorage.setItem(KEEP, JSON.stringify([...seen].slice(-300))); } catch (e) { /* 記不住也沒關係 */ } };
+  function hide() { clearTimeout(timer); timer = 0; box.hidden = true; setTimeout(show, 450); }
+  function show() {
+    if (timer || !q.length) return;
+    const w = q.shift(); if (!byId.has(w.id) || !byId.get(w.id).off) return show();
+    const host = nodes.get(w.parentId) || byId.get(w.parentId), why = whyOf(w);
+    box.replaceChildren(el('b', {}, '守門員小提醒'), el('p', {}, '「' + w.label + '」放在「' + (host ? host.label : '這一支') + '」底下好像不太對' + (why ? '：' + why.replace(/[。！!]+$/, '') : '') + '。改一個更貼切的吧！'),
+      el('button', { class: 'gfix', type: 'button', on: { click: () => { hide(); map.reveal(w.id); setTimeout(() => map.openPanel(w.id, true), 520); } } }, '改一下'));
+    box.hidden = false; sfx.tap(0); timer = setTimeout(hide, 5000);
+  }
+  return {
+    scan() {
+      let more = false;
+      for (const w of words) if (w.off && isMine(w.id)) { const k = w.id + '|' + w.label; if (!seen.has(k)) { seen.add(k); q.push(w); more = true; } }
+      if (more) { keep(); show(); }
+    },
+  };
+})();
+guardScan = guard.scan;
+
 function paintView() {
   const v = viewTeam();
   $('#viewNow').textContent = '目前顯示：' + (teacher.on ? (v === 'all' ? '全班四組全部新詞' : TEAMS[v].n + '新詞') : st.team ? TEAMS[st.team].n + '寶藏網（不抄別組）' : '課堂 ' + BASE + ' 詞＋我試種的詞');
@@ -1939,14 +2020,31 @@ const teacher = (() => {
       tell('密碼不對，再試一次。', 1);
     } catch (e) { tell('網路打結了，等一下再試。', 1); }
   }
-  function enter() { T.on = true; T.view = 'all'; $('#tPass').value = ''; bind = ''; document.body.classList.add('teaching'); tell(''); refresh({ quiet: 1 }); T.paint(); sfx.first(); }
+  function enter() { T.on = true; T.view = 'all'; $('#tPass').value = ''; bind = ''; document.body.classList.add('teaching'); tell(''); refresh({ quiet: 1 }); T.paint(); paintSign(); sfx.first(); }
+  const flagSig = { v: '' };
+  function paintFlags() {
+    const flags = words.filter((w) => w.off), sig = JSON.stringify(flags.map((w) => [w.id, w.label]));
+    if (sig === flagSig.v) return; flagSig.v = sig;
+    $('#tFlags').replaceChildren(...(flags.length ? flags.map((w) => el('div', { class: 'tflag' }, [el('span', {}, '「' + w.label + '」' + pathOf(w.parentId).join('▸') + '｜' + w.seat + '號 ' + w.author + (whyOf(w) ? '｜' + whyOf(w) : '')),
+      el('button', { class: 'sbtn', type: 'button', on: { click: () => release(w) } }, '放行')])) : [el('p', { class: 'tnote' }, '目前沒有被擋下的詞。')]));
+  }
+  async function release(w) {
+    const rec = { label: w.label, ok: true, by: 'teacher', at: { '.sv': 'timestamp' } };
+    if (await act({ ['reviews/' + w.id]: rec }, '放行「' + w.label + '」了。', () => {})) { cloud.box.reviews[w.id] = { ...rec, at: nowMs() }; refresh({ quiet: 1 }); }
+  }
   T.paint = () => {
     $('#tDoor').hidden = T.on; $('#tRoom').hidden = !T.on; $('#viewPick').hidden = !T.on; $('#viewPick').value = T.view;
     $$('.tmode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === cfg.mode)));
     const ph = phase(); $('#tNow').textContent = '現在：' + (isOpen() ? '可以種詞' : '鎖住中') + '・' + ({ trial: '試玩時段（今晚 12:00 歸零）', wait: '等待中午 12:00 開搶', race: '正式比賽中' })[ph] + (cloud.on ? '' : '・這台還沒連上全班，只管得到自己');
     $('#tNote').hidden = cfg.mode === 'AUTO'; $('#tNote').textContent = cfg.mode === 'OPEN' ? '「立即開搶」會一直開著，連半夜也能種。測完記得按回「依時間自動開搶」。' : '「暫停搶答」會一直鎖著，中午 12:00 也不會自己打開。';
     if (!armed) $('#tWipe').textContent = ph === 'race' ? '清掉殘留的試玩詞' : '一鍵清零全部試玩詞';
+    if (T.on) paintFlags();
   };
+  $('#tSeatFree').addEventListener('click', async () => {
+    const s = Number($('#tSeat').value); if (!SEATS.includes(s)) return tell('先選一個座號。', 1);
+    if (await act({ ['seats/' + s]: null }, s + '號解除了，可以重新選組。', () => {})) delete cloud.box.seats[s];
+  });
+  $('#tDevice').addEventListener('click', () => { st.team = ''; st.seat = 0; st.name = ''; st.signedAt = 0; saveNow(); paintSign(); refresh({ quiet: 1 }); tell('這台平板可以重新簽到了。'); });
   async function act(body, good, local) {
     if (!cloud.on) { local(); tickGate(); T.paint(); tell(good); return true; }
     try { const r = await op(body); tell(r.ok ? good : '這次沒成功，請重新輸入密碼。', !r.ok); return r.ok; } catch (e) { tell('網路打結了，等一下再試。', 1); return false; }
@@ -1959,9 +2057,9 @@ const teacher = (() => {
     clearTimeout(armed); armed = 0;
     /* 正式開搶後只清試玩期的舊詞，不碰比賽中的詞 */
     const body = {}; let race = phase() === 'race';
-    if (race) { for (const k of ['words', 'firsts']) for (const [id, w] of Object.entries(cloud.box[k] || {})) if (Number(w.createdAtMs) < cfg.reset) { body[k + '/' + id] = null; if (k === 'words') body['proofs/' + id] = null; } } else Object.assign(body, { words: null, firsts: null, proofs: null });
+    if (race) { for (const k of ['words', 'firsts']) for (const [id, w] of Object.entries(cloud.box[k] || {})) if (Number(w.createdAtMs) < cfg.reset) { body[k + '/' + id] = null; if (k === 'words') body['proofs/' + id] = null; } } else { Object.assign(body, { words: null, firsts: null, proofs: null }); if (cloud.has('seats')) body.seats = null; if (cloud.has('reviews')) body.reviews = null; }
     const mineIds = new Set(st.words.filter((w) => !race || w.createdAtMs < cfg.reset).map((w) => w.id));
-    if (await act(body, race ? '殘留的試玩詞清乾淨了。' : '全部歸零，0 顆起跑！', () => {})) { if (cloud.on && !race) { cloud.box.words = {}; cloud.box.firsts = {}; } st.words = st.words.filter((w) => !mineIds.has(w.id)); refresh({ quiet: 1 }); saveNow(); }
+    if (await act(body, race ? '殘留的試玩詞清乾淨了。' : '全部歸零，0 顆起跑！', () => {})) { if (cloud.on && !race) { cloud.box.words = {}; cloud.box.firsts = {}; cloud.box.seats = {}; cloud.box.reviews = {}; } st.words = st.words.filter((w) => !mineIds.has(w.id)); refresh({ quiet: 1 }); saveNow(); }
     T.paint();
   });
   $('#tCsv').addEventListener('click', () => {
@@ -1971,15 +2069,15 @@ const teacher = (() => {
     const rows = words.slice().sort((a, b) => a.team - b.team || a.seat - b.seat || a.createdAtMs - b.createdAtMs).map((w) => [TEAMS[w.team].n, TEAMS[w.team].g, w.seat, w.author, pathOf(w.id).slice(0, -1).join('▸'), w.label, stats.firstIds.has(w.id) ? '★首發' : '', when(w.createdAtMs)]);
     hand('諾瓦寶藏網_全班新詞.csv', '\uFEFF' + [['組別', '隊名', '座號', '名字', '母分支路徑', '單詞', '全班首發', '建立時間'], ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8'); tell('下載好了，共 ' + rows.length + ' 顆。');
   });
-  $('#tOut').addEventListener('click', () => { T.on = false; secret = ''; document.body.classList.remove('teaching'); box.close(); refresh({ quiet: 1 }); T.paint(); });
+  $('#tOut').addEventListener('click', () => { T.on = false; secret = ''; document.body.classList.remove('teaching'); box.close(); refresh({ quiet: 1 }); T.paint(); paintSign(); });
   $('#viewPick').addEventListener('change', (e) => { T.view = e.target.value; refresh({ quiet: 1, animate: false }); });
   T.erase = async (id) => {
     const w = byId.get(id); if (!w) return;
     if (cloud.on && w.s) {
-      const k = keyOf(w.label), f = cloud.box.firsts[k], body = { ['words/' + id]: null, ['proofs/' + id]: null }; if (f && f.wordId === id) body['firsts/' + k] = null;
+      const k = keyOf(w.label), f = cloud.box.firsts[k], body = { ['words/' + id]: null, ['proofs/' + id]: null }; if (cloud.has('reviews')) body['reviews/' + id] = null; if (f && f.wordId === id) body['firsts/' + k] = null;
       for (const c of Object.values(cloud.box.words)) if (c.parentId === id) body['words/' + c.id + '/parentId'] = w.parentId;
       try { if (!(await op(body)).ok) return toast('這次沒刪成功，請重新輸入密碼。'); } catch (e) { return toast('網路打結了，等一下再試。'); }
-      delete cloud.box.words[id]; if (f && f.wordId === id) delete cloud.box.firsts[k];
+      delete cloud.box.words[id]; delete cloud.box.reviews[id]; if (f && f.wordId === id) delete cloud.box.firsts[k];
     } else st.words.forEach((c) => { if (c.parentId === id) c.parentId = w.parentId; });
     st.words = st.words.filter((x) => x.id !== id); refresh({ quiet: 1 }); toast('刪掉「' + w.label + '」了');
   };
