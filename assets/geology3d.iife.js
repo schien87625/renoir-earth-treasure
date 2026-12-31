@@ -44,7 +44,7 @@ var noise = function (x, y, z) {
 
 /* ---------- 幾何：每個角記位置、法線、顏色、晶體自己的座標與朝向 ---------- */
 var STRIDE = 19;
-var ROCK = 0, AMETHYST = 1, FLUOR = 2, LABRA = 3, ALUM = 4, GLASS = 5, WATER = 6, PLAIN = 7, SKY = 8, GLOW = 9, SURF = 10;
+var ROCK = 0, AMETHYST = 1, FLUOR = 2, LABRA = 3, ALUM = 4, GLASS = 5, WATER = 6, PLAIN = 7, SKY = 8, GLOW = 9, SURF = 10, SPARK = 11;
 var NOQ = [0, 0, 0, 1], NOD = [1, 1, 1];
 function Mesh() { this.parts = []; this.v = []; }
 Mesh.prototype.part = function (mat, fill) {
@@ -79,7 +79,7 @@ Mesh.prototype.disc = function (r0, r1, y, up, seg, col) {
   for (var i = 0; i < seg; i++) {
     var a = i / seg * Math.PI * 2, b = (i + 1) / seg * Math.PI * 2, n = [0, up, 0], at = function (t, r) { return [Math.cos(t) * r, y, Math.sin(t) * r]; };
     var p = [at(a, r0), at(a, r1), at(b, r1), at(b, r0)];
-    (up > 0 ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]).forEach(function (k) { this.dot(p[k], n, col, p[k], NOQ, NOD); }, this);
+    (r0 ? (up > 0 ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) : (up > 0 ? [0, 2, 1] : [0, 1, 2])).forEach(function (k) { this.dot(p[k], n, col, p[k], NOQ, NOD); }, this);
   }
 };
 /* 凹凸不平的石頭 */
@@ -142,8 +142,8 @@ function amethyst() {
 function fluorite() {
   var m = new Mesh(), put = [
     { s: .6, at: [-.1, .02, 0], q: [0, 0, 0, 1], t: 0 },
-    { s: .43, at: [.5, .36, .3], q: spin([1, 1, 1], 1.047), t: .37 },
-    { s: .33, at: [-.55, -.36, .46], q: join(spin([0, 1, 0], .5), spin([1, 0, .3], .62)), t: .7 }
+    { s: .42, at: [.49, .37, .29], q: spin([1, 1, 1], 1.047), t: .37 },
+    { s: .31, at: [-.56, -.31, .47], q: join(spin([0, 1, 0], .5), spin([1, 0, .3], .62)), t: .7 }
   ];
   m.part(ROCK, function (g) { g.boulder([.02, -.72, -.02], [.98, .28, .8], 40, 14, .34, [.2, .19, .18]); });
   m.part(FLUOR, function (g) { put.forEach(function (c) { g.crystal(cube(c.s, c.s * .055), c.at, c.q, 1, [c.t, 0, 0], [c.s, 0, 0]); }); });
@@ -190,7 +190,9 @@ function tank(day, fast, burst) {
   });
   m.part(WATER, function (g) { g.tube(.965, .965, FLOOR, level, 56, [0, level, 0]); });
   m.part(SURF, function (g) { g.disc(0, .965, level, 1, 56, [0, 0, 0]); });
-  m.part(GLASS, function (g) { g.tube(1, 1, -1.3, 1.16, 56, [0, 0, 0]); g.tube(1, 1.07, 1.16, 1.2, 56, [1, 0, 0]); g.tube(1.07, 1.07, 1.2, 1.26, 56, [1, 0, 0]); g.disc(0, 1, FLOOR - .05, 1, 56, [0, 0, 0]); });
+  m.part(GLASS, function (g) { g.tube(1, 1, -1.355, 1.16, 56, [0, 0, 0]); g.tube(1, 1.07, 1.16, 1.2, 56, [1, 0, 0]); g.tube(1.07, 1.07, 1.2, 1.26, 56, [1, 0, 0]); g.tube(1.02, 1.02, -1.358, -1.3, 56, [1, 0, 0]); });
+  /* 溶液裡漂著的細小結晶亮點 */
+  m.part(SPARK, function (g) { var R = seeded(4099); for (var i = 0; i < 46; i++) { var rr = Math.sqrt(R()) * .86, a = R() * 6.283; g.crystal(OCTA, [Math.cos(a) * rr, lerp(FLOOR + .2, level - .12, R()), Math.sin(a) * rr], NOQ, .007 + R() * .009, [R(), 0, 0], [1, 0, 0]); } });
   return m;
 }
 
@@ -211,7 +213,7 @@ var FRAG = [
   'precision mediump float;',
   '#endif',
   'varying vec3 vPos,vNor,vCol,vLoc,vDim; varying vec4 vQ;',
-  'uniform mat3 uR; uniform vec4 uCam; uniform vec3 uPan,uSrc,uAim; uniform float uFlash,uUV; uniform int uMat; uniform float uTank;',
+  'uniform mat3 uR; uniform vec4 uCam; uniform vec3 uPan,uSrc,uAim; uniform float uFlash,uUV; uniform int uMat; uniform float uTank,uGlow;',
   'const vec3 WARM=vec3(1.,.76,.46), COOL=vec3(.50,.78,1.), SOFT=vec3(1.,.97,.92);',
   'const vec3 L0=vec3(-.742,.417,.525), L1=vec3(.867,.153,-.474), L2=vec3(.05,.954,.295);',
   'float hash(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }',
@@ -245,7 +247,7 @@ var FRAG = [
   ' else { vec2 c=vec2(.8660254,.5); float r=vDim.x*.8660254; for(int i=0;i<6;i++){ hit(p,d,vec3(c.x,0.,c.y),r,t,n); vec3 m=normalize(vec3(c.x*vDim.z,r,c.y*vDim.z)); hit(p,d,m,m.y*(vDim.y+vDim.z),t,n); c=vec2(c.x*.5-c.y*.8660254,c.x*.8660254+c.y*.5); } hit(p,d,vec3(0.,-1.,0.),0.,t,n); }',
   ' return max(t,0.); }',
   /* 螢石的同心色帶 */
-  'vec3 zone(vec3 p){ vec3 q=abs(p)/vDim.x; float m=max(q.x,max(q.y,q.z)); m+=.05*(noise(p*9.)-.5); float w=.5+.5*sin(m*21.+vCol.x*5.); vec3 c=mix(vec3(.10,.78,.52),vec3(.42,.26,.92),smoothstep(.35,.8,w)); return mix(c,vec3(.16,.72,.86),smoothstep(.72,.9,m)*(1.-smoothstep(.9,.97,m))*.8); }',
+  'vec3 zone(vec3 p){ vec3 q=abs(p)/vDim.x; float m=max(q.x,max(q.y,q.z)); m+=.05*(noise(p*9.)-.5); float w=.5+.5*sin(m*14.+vCol.x*5.+1.4*noise(p*3.)); vec3 c=mix(vec3(.10,.78,.52),vec3(.42,.26,.92),smoothstep(.35,.8,w)); return mix(c,vec3(.16,.72,.86),smoothstep(.72,.9,m)*(1.-smoothstep(.9,.97,m))*.8); }',
   'vec3 inside(vec3 p,vec3 d,float ior,vec3 glow){',
   ' vec3 acc=vec3(0.),thr=vec3(1.),n;',
   ' for(int i=0;i<4;i++){',
@@ -272,17 +274,25 @@ var FRAG = [
   '  c=mix(vec3(.030,.034,.040),vec3(.006,.007,.010),smoothstep(0.,1.5,r)); c+=vec3(.006)*(noise(vec3(q*150.,1.))-.5);',
   '  c+=uPan.y*vec3(.012,.022,.034)*exp(-pow(length(q-vec2(.9,.2)),2.)*1.6)+uPan.x*vec3(.030,.020,.010)*exp(-pow(length(q-vec2(-.9,.3)),2.)*1.5);',
   '  c=mix(c,vec3(.016,.006,.050)*(1.25-min(r,1.)),uUV*.9)+uUV*vCol.x*vec3(.012,.035,.20)*exp(-r*r*1.5);',
+  '  c+=uUV*(vec3(.022,.004,.070)*exp(-r*r*1.1)+uGlow*(vec3(.004,.040,.170)*exp(-r*r*3.0)+vec3(.024,.004,.072)*exp(-pow(r-.74,2.)*10.)));',
+  '  c+=uTank*vec3(.010,.038,.062)*exp(-dot(q*vec2(1.5,.85),q*vec2(1.5,.85))*1.5);',
   '  vec2 e=(q-vec2(0.,-.80))/vec2(1.25,.20); float fl=exp(-dot(e,e)*1.4)*(1.-uTank); c+=fl*(uPan.x*WARM+uPan.y*COOL*.7+uPan.z*SOFT)*.05; vec2 h=(q-vec2(0.,-.80))/vec2(.62,.10); c*=1.-.75*exp(-dot(h,h))*(1.-uTank);',
   '  vec2 b=uAim.xy*uCam.y/(uCam.x-uAim.z); b.x/=1.; float l=length(q-b); c+=uFlash*SOFT*.055*(exp(-l*l*9.)+.22*exp(-l*l*3.));',
   '  gl_FragColor=vec4(film(c)+(hash(vec3(gl_FragCoord.xy,1.))-.5)/200.,1.); return; }',
   ' vec3 n=normalize(vNor),v=normalize(vec3(0.,0.,uCam.x)-vPos); float nv=max(dot(n,v),0.);',
+  ' if(uMat==11){ float tw=pow(.5+.5*sin(vCol.x*47.+uR[0][0]*11.+uR[2][0]*17.+uR[1][2]*13.),5.); gl_FragColor=vec4(vec3(.62,.86,1.)*(.07+.83*tw),0.); return; }',
   ' if(uMat==0||uMat==7){',
   '  vec3 p=vLoc*(uMat==0?7.:3.); if(uMat==0){ float e=.12,b=noise(p)+.5*noise(p*2.7)+.25*noise(p*7.); vec3 g=vec3(noise(p+vec3(e,0,0))+.5*noise((p+vec3(e,0,0))*2.7),noise(p+vec3(0,e,0))+.5*noise((p+vec3(0,e,0))*2.7),noise(p+vec3(0,0,e))+.5*noise((p+vec3(0,0,e))*2.7))-(noise(p)+.5*noise(p*2.7)); n=normalize(n-uR*g*1.25); c=vCol*(.45+.75*b); c*=1.-.6*smoothstep(.62,.8,noise(p*3.1)); }',
   '  else { float w=noise(vec3(vLoc.x*4.,vLoc.y*30.,vLoc.z*30.)); c=vCol*(.8+.4*w); }',
-  '  vec3 d=lit(n,v,uMat==0?22.:50.,sp); c=c*d+sp*(uMat==0?.10:.14); gl_FragColor=vec4(film(c),1.); return; }',
-  ' if(uMat==5){ float f=.03+.97*pow(1.-abs(dot(n,v)),3.2); vec3 e=env(reflect(-v,n*sign(dot(n,v)+1e-4)),.04); c=e*(.035+f*.60)+vec3(.16,.30,.34)*f*(.55+vCol.x*.6); a=clamp(f*.34,0.,1.); gl_FragColor=vec4(min(film(c)*.85,vec3(1.)),a*.6); return; }',
-  ' if(uMat==6){ float f=1.-abs(dot(n,v)),y=clamp((vLoc.y+1.24)/2.2,0.,1.); vec3 w=mix(vec3(.05,.22,.27),vec3(.16,.48,.53),y)*(.55+.75*pow(f,2.)); float ln=smoothstep(.035,.0,abs(vLoc.y-vCol.y+.018)); gl_FragColor=vec4(w*.46+vec3(.55,.8,.82)*ln*.5,.20+.2*f); return; }',
-  ' if(uMat==10){ float f=.05+.95*pow(1.-abs(dot(n,v)),4.); vec3 e=env(reflect(-v,n*sign(dot(n,v)+1e-4)),.08); float rim=smoothstep(.80,.965,length(vLoc.xz)); gl_FragColor=vec4(film(e*(.10+f*.5))*.6+vec3(.12,.32,.35)*(.5+rim),.34); return; }',
+  '  float wood=uTank*step(.3,vCol.r)*step(vCol.r,.5)*step(vCol.g,.3); if(wood>.5){ float top=step(-1.365,vLoc.y)*step(vLoc.y,-1.355); float ring=length(vLoc.xz+vec2(.21,-.13))*26.+2.6*noise(vLoc*2.6), side=vLoc.y*70.+3.*noise(vec3(vLoc.x*2.,vLoc.y*2.,vLoc.z*2.)); float g2=.5+.5*sin(mix(side,ring,top)); c=vCol*mix(.90,1.14,smoothstep(.15,.85,g2))*(.93+.14*noise(vLoc*vec3(14.,3.,14.))); c*=1.-top*.22*exp(-pow((length(vLoc.xz)-1.02)*26.,2.)); }',
+  '  vec3 d=lit(n,v,uMat==0?22.:50.,sp); c=c*d+sp*(uMat==0?.10:.14+.14*wood); float er=pow(1.-nv,2.6);',
+  '  c+=wood*er*(uPan.x*WARM*.16+uPan.y*COOL*.07);',
+  /* 紫光燈：晶體的藍紫光反照到底座上 */
+  '  if(uMat==0){ float up=max(n.y,0.), near_=exp(-dot(vLoc.xz,vLoc.xz)*.7); c+=uUV*uGlow*(vec3(.018,.050,.300)*pow(up,1.5)*(.35+near_)+vec3(.090,.020,.240)*er); c+=uUV*(1.-uGlow)*vec3(.030,.010,.085)*er; }',
+  '  gl_FragColor=vec4(film(c),1.); return; }',
+  ' if(uMat==5){ float f=.03+.97*pow(1.-abs(dot(n,v)),3.2); vec3 e=env(reflect(-v,n*sign(dot(n,v)+1e-4)),.04); c=e*(.035+f*.60)+vec3(.16,.30,.34)*f*(.55+vCol.x*.6); a=clamp(f*.34,0.,1.); float wall=step(vCol.x,.5)*step(0.,n.z)*smoothstep(-1.33,-1.02,vLoc.y)*(1.-smoothstep(.84,1.12,vLoc.y)); vec3 hl=vec3(.80,.93,1.)*wall*(.30*exp(-pow((n.x+.80)*13.,2.))+.10*exp(-pow((n.x+.62)*40.,2.))+.20*exp(-pow((n.x-.70)*19.,2.))); gl_FragColor=vec4(min(film(c)*.85,vec3(1.))+hl,a*.6); return; }',
+  ' if(uMat==6){ float f=1.-abs(dot(n,v)),y=clamp((vLoc.y+1.24)/2.2,0.,1.); vec3 w=mix(vec3(.05,.22,.27),vec3(.16,.48,.53),y)*(.55+.75*pow(f,2.)); float ln=smoothstep(.035,.0,abs(vLoc.y-vCol.y+.018)); w*=1.+.20*sin(n.x*8.+vLoc.y*2.4)*(1.-f); w+=vec3(.02,.07,.10)*(1.-y)*(1.-f); float men=exp(-pow((vLoc.y-vCol.y+.035)*24.,2.)); gl_FragColor=vec4(w*.46+vec3(.55,.8,.82)*ln*.85+vec3(.30,.62,.70)*men*.22,.20+.2*f); return; }',
+  ' if(uMat==10){ float f=.05+.95*pow(1.-abs(dot(n,v)),4.); vec3 e=env(reflect(-v,n*sign(dot(n,v)+1e-4)),.08); float rim=smoothstep(.80,.965,length(vLoc.xz)); float ring=smoothstep(.918,.945,length(vLoc.xz))*(1.-smoothstep(.958,.965,length(vLoc.xz))); gl_FragColor=vec4(film(e*(.10+f*.5))*.6+vec3(.12,.32,.35)*(.5+rim)+vec3(.55,.85,.92)*ring*.55,.34); return; }',
   ' vec3 rf=reflect(-v,n);',
   ' if(uMat==3){',
   /* 斜長石片層：片層面和切面差一個小角度，每條雙晶又各偏一點，所以會一條一條輪流亮 */
@@ -298,6 +308,7 @@ var FRAG = [
   '  vec3 base=mix(vec3(.045,.056,.054),vec3(.10,.115,.105),noise(p*vec3(9.,3.,5.)))*(1.-crack*.6);',
   '  vec3 d=lit(n,v,300.,sp); float f=.045+.955*pow(1.-nv,5.);',
   '  c=base*(d*.62+.22*(1.-uUV))+ir*min(on,1.4)*1.75*patch_*(.6+.65*tw)*(1.-crack)+env(rf,.02)*f*.5+sp*.05;',
+  '  c+=pow(1.-nv,2.6)*(uPan.y*COOL*.16+uPan.x*WARM*.08)+(1.-uUV)*(uPan.x*WARM*pow(max(dot(n,normalize(L0+v)),0.),260.)+uPan.z*SOFT*pow(max(dot(n,normalize(L2+v)),0.),260.))*.5;',
   '  gl_FragColor=vec4(film(c),1.); return; }',
   ' float ior=uMat==4?1.456:uMat==2?1.434:1.55, f0=uMat==1?.05:.036; vec3 nn=n; float edge=0.;',
   ' if(uMat==4){ vec3 q=abs(vLoc); float m=min(q.x,min(q.y,q.z)); edge=smoothstep(.030,.004,m)*(vCol.z>.5?.35:.75);',
@@ -308,10 +319,27 @@ var FRAG = [
   ' vec3 p=vLoc,d=refract(toLoc(-v),toLoc(nn),1./ior); float f=f0+(1.-f0)*pow(1.-max(dot(nn,v),0.),5.);',
   ' vec3 in_=inside(p+d*1e-4,normalize(d),ior,glow);',
   ' c=in_*(1.-f)+env(reflect(-v,nn),.015)*f*1.5+sp*.55;',
-  ' float rim=pow(1.-nv,3.);',
-  ' if(uMat==1){ float h=clamp(vLoc.y/(vDim.y+vDim.z),0.,1.); c+=mix(vec3(.42,.36,.50),vec3(.26,.05,.60),smoothstep(.05,.75,h))*(df*.17+rim*(uPan.y*.5+.05)); c*=mix(vec3(1.),vec3(.46,.30,.95),uUV*.75); }',
-  ' if(uMat==2){ c+=zone(vLoc)*df*.05; c+=uUV*(vec3(.004,.03,.24)+vec3(.02,.26,1.5)*rim*1.5+vec3(.02,.10,.5)*max(nn.y,0.)*.35); vec3 q=abs(vLoc)/vDim.x; float m2=q.x+q.y+q.z-max(q.x,max(q.y,q.z))-min(q.x,min(q.y,q.z)); c+=smoothstep(.93,.97,m2)*(df*vec3(.20,.30,.30)+uUV*vec3(.03,.30,1.4)); }',
-  ' if(uMat==4){ c+=vec3(.66,.84,.90)*df*(vCol.z>.5?.13:.13)+edge*vec3(.80,.95,1.)*(df*.6+.22)+rim*uPan.y*vec3(.25,.42,.5); }',
+  ' float rim=pow(1.-nv,3.), fr=pow(1.-abs(dot(n,v)),2.6);',
+  /* 三盞燈的銳利鏡面點 */
+  ' vec3 glint=uPan.x*WARM*pow(max(dot(nn,normalize(L0+v)),0.),320.)*2.2+uPan.y*COOL*pow(max(dot(nn,normalize(L1+v)),0.),220.)*2.0+uPan.z*SOFT*pow(max(dot(nn,normalize(L2+v)),0.),320.)*1.6;',
+  ' if(uMat==1){ float h=clamp(vLoc.y/(vDim.y+vDim.z),0.,1.); c+=mix(vec3(.42,.36,.50),vec3(.26,.05,.60),smoothstep(.05,.75,h))*(df*.17+rim*(uPan.y*.5+.05)); c*=mix(vec3(1.),vec3(.46,.30,.95),uUV*.75);',
+  '  float white_=1.-uUV*.85, lum=dot(df,vec3(.33));',
+  /* 內部亮核、邊緣折射色偏 */
+  '  c+=white_*pow(nv,3.)*vec3(.20,.045,.34)*(.20+.55*lum)*smoothstep(.0,.7,h); c=mix(c,c*vec3(1.22,.78,1.28),fr*.7);',
+  '  c+=fr*vec3(.52,.30,.92)*(.07+.30*lum)*white_+glint*.9;',
+  /* 六條稜線和尖錐底圈 */
+  '  float rad=length(vLoc.xz), da=abs(fract(atan(vLoc.z,vLoc.x+1e-5)/1.0471976+.5)-.5)*1.0471976*rad; float ridge=max(smoothstep(.011,.002,da),smoothstep(.009,.002,abs(vLoc.y-vDim.y)))*step(.018,rad);',
+  '  c+=ridge*vec3(.85,.70,1.)*(.035+.20*lum)*white_; }',
+  ' if(uMat==2){ c+=zone(vLoc)*df*.05; c+=uUV*(vec3(.004,.03,.24)+vec3(.02,.26,1.5)*rim*1.5+vec3(.02,.10,.5)*max(nn.y,0.)*.35); vec3 q=abs(vLoc)/vDim.x; float m2=q.x+q.y+q.z-max(q.x,max(q.y,q.z))-min(q.x,min(q.y,q.z)); c+=smoothstep(.93,.97,m2)*(df*vec3(.20,.30,.30)+uUV*vec3(.03,.30,1.4));',
+  '  c+=(1.-uUV)*(fr*vec3(.20,.78,.72)*(.10+.34*dot(df,vec3(.33)))+pow(nv,4.)*(1.-smoothstep(.1,.9,m2))*vec3(.02,.07,.09));',
+  /* 紫光燈：中心幽藍青、邊緣電光紫 */
+  '  float core=pow(clamp(1.-m2,0.,1.),.9), lip=smoothstep(.48,.95,m2); c*=1.-uUV*.52*(1.-smoothstep(.93,.97,m2)*.5);',
+  '  c+=uUV*(vec3(.000,.235,.600)*core+vec3(.110,.004,.520)*lip+vec3(.130,.010,.560)*fr);',
+  '  c+=glint*.9*(1.-uUV*.8); }',
+  ' if(uMat==4){ float hg=clamp(vLoc.y*(vCol.z>.5?.5:.62)+.5,0.,1.), lum=dot(df,vec3(.33));',
+  /* 半透明冰晶：下深上白的內部漸層、強晶面反光 */
+  '  vec3 ice=mix(vec3(.07,.24,.38),vec3(.62,.82,.92),hg); c=c*.62+ice*(.10+.46*lum)+vec3(.10,.22,.30)*pow(nv,2.);',
+  '  c+=edge*vec3(.80,.95,1.)*(df*.6+.24)+fr*vec3(.66,.88,1.)*(.34+.40*lum)+rim*uPan.y*vec3(.25,.42,.5)+glint*1.5; }',
   ' gl_FragColor=vec4(film(c),1.);',
   '}'].join('\n');
 
@@ -359,7 +387,7 @@ function clack(deep) {
 
 /* ---------- 開燈：建立唯一的立體畫面 ---------- */
 var ATTR = [['aPos', 3, 0], ['aNor', 3, 3], ['aCol', 3, 6], ['aLoc', 3, 9], ['aQ', 4, 12], ['aDim', 3, 16]];
-var UNI = ['uR', 'uCam', 'uSky', 'uOff', 'uPan', 'uSrc', 'uAim', 'uFlash', 'uUV', 'uMat', 'uTank'];
+var UNI = ['uR', 'uCam', 'uSky', 'uOff', 'uPan', 'uSrc', 'uAim', 'uFlash', 'uUV', 'uMat', 'uTank', 'uGlow'];
 function light() {
   /* 沒有顯示卡加速的電腦一格要算好幾秒，直接改用切面圖 */
   var opt = { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true };
@@ -413,17 +441,17 @@ function draw() {
   var bind = function (b) { gl.bindBuffer(gl.ARRAY_BUFFER, b); ATTR.forEach(function (a, i) { gl.vertexAttribPointer(i, a[1], gl.FLOAT, false, STRIDE * 4, a[2] * 4); }); };
   gl.viewport(0, 0, W, H); gl.useProgram(prog); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix3fv(loc.uR, false, V.R); gl.uniform4f(loc.uCam, V.d, FOV, V.a, 0); gl.uniform3fv(loc.uOff, k.off);
-  gl.uniform3fv(loc.uPan, mix.pan); gl.uniform1f(loc.uFlash, mix.flash); gl.uniform1f(loc.uUV, mix.uv); gl.uniform1f(loc.uTank, kind === 'tank' ? 1 : 0);
+  gl.uniform3fv(loc.uPan, mix.pan); gl.uniform1f(loc.uFlash, mix.flash); gl.uniform1f(loc.uUV, mix.uv); gl.uniform1f(loc.uTank, kind === 'tank' ? 1 : 0); gl.uniform1f(loc.uGlow, k.glow);
   gl.uniform3f(loc.uAim, ax, ay, .4); gl.uniform3f(loc.uSrc, ax * .55, ay * .55 + .35, 3.9);
   var back = function (mat) { gl.disable(gl.DEPTH_TEST); gl.uniform1f(loc.uSky, 1); gl.uniform1i(loc.uMat, mat); bind(sky); gl.vertexAttrib3f(2, k.glow, 0, 0); gl.disableVertexAttribArray(2); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.enableVertexAttribArray(2); gl.uniform1f(loc.uSky, 0); };
   back(SKY); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); bind(buf);
   var clear = [];
-  mesh.parts.forEach(function (p) { if (p.mat === GLASS || p.mat === WATER || p.mat === SURF) { clear.push(p); return; } gl.uniform1i(loc.uMat, p.mat); if (p.count) gl.drawArrays(gl.TRIANGLES, p.first, p.count); });
+  mesh.parts.forEach(function (p) { if (p.mat === GLASS || p.mat === WATER || p.mat === SURF || p.mat === SPARK) { clear.push(p); return; } gl.uniform1i(loc.uMat, p.mat); if (p.count) gl.drawArrays(gl.TRIANGLES, p.first, p.count); });
   if (clear.length) {
     var one = function (mat, face) { clear.forEach(function (p) { if (p.mat !== mat) return; gl.uniform1i(loc.uMat, mat); if (face) { gl.enable(gl.CULL_FACE); gl.cullFace(face); } else gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, p.first, p.count); }); };
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     /* 先畫遠的那一面，再畫近的 */
-    one(GLASS, gl.FRONT); one(WATER, gl.FRONT); one(SURF, 0); one(WATER, gl.BACK); one(GLASS, gl.BACK);
+    one(GLASS, gl.FRONT); one(WATER, gl.FRONT); one(SPARK, 0); one(SURF, 0); one(WATER, gl.BACK); one(GLASS, gl.BACK);
   }
   if (k.glow && mix.uv > .01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.disable(gl.CULL_FACE); back(GLOW); }
 }
@@ -434,13 +462,13 @@ function sketch(V) {
   var L = unit([beam[0] * 1.2 - .3, beam[1] + .5, 1]);
   mesh.parts.forEach(function (p) {
     for (i = p.first; i < p.first + p.count; i += 3) {
-      var at = [], z = 0, o = i * STRIDE, n = put(v[o + 3], v[o + 4], v[o + 5]), see = p.mat === GLASS || p.mat === WATER || p.mat === SURF;
+      var at = [], z = 0, o = i * STRIDE, n = put(v[o + 3], v[o + 4], v[o + 5]), see = p.mat === GLASS || p.mat === WATER || p.mat === SURF || p.mat === SPARK;
       if (!see && n[2] < -.25) continue;
       for (j = 0; j < 3; j++) { var q = put(v[o + j * STRIDE] + k.off[0], v[o + j * STRIDE + 1] + k.off[1], v[o + j * STRIDE + 2] + k.off[2]), e = s / (V.d - q[2]); at.push(W / 2 + q[0] * e, H / 2 - q[1] * e); z += q[2]; }
       var c = p.mat === ROCK || p.mat === PLAIN ? [v[o + 6], v[o + 7], v[o + 8]] : k.c, b = .3 + .85 * Math.max(0, dot(n, L)) + 1.1 * Math.pow(Math.max(0, dot(n, unit([L[0], L[1], L[2] + 1]))), 24);
       if (p.mat === LABRA) { var t = clamp(1 - Math.abs(yaw - Math.round(yaw / 6.2832) * 6.2832 - .2) * 2.2, 0, 1); c = [lerp(c[0], .2, t), lerp(c[1], .65, t), lerp(c[2], 1, t)]; }
       if (mix.uv > .5) { c = p.mat === FLUOR ? [.22, .42, 1.25] : [c[0] * .3, c[1] * .15, c[2] * .55]; if (p.mat === FLUOR) b = .75 + b * .4; }
-      list.push({ z: z / 3, at: at, a: p.mat === GLASS ? .05 : p.mat === WATER || p.mat === SURF ? .08 : 1, c: 'rgb(' + c.map(function (x) { return Math.round(clamp(Math.pow(x * b, .6), 0, 1) * 255); }).join(',') + ')' });
+      list.push({ z: z / 3, at: at, a: p.mat === SPARK ? .5 : p.mat === GLASS ? .05 : p.mat === WATER || p.mat === SURF ? .08 : 1, c: 'rgb(' + c.map(function (x) { return Math.round(clamp(Math.pow(x * b, .6), 0, 1) * 255); }).join(',') + ')' });
     }
   });
   list.sort(function (a, b) { return a.z - b.z; });
