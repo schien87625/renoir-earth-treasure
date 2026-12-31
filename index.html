@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#261A13">
+<title>地下寶藏探險箱｜諾瓦中年級連假地質踏查</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 38'%3E%3Cpath fill='%23D49EFF' d='M10 2h20l9 12-19 23L1 14z'/%3E%3Cpath fill='%23fff' fill-opacity='.5' d='M10 2h10l-8 12H1z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --walnut-rim:#261A13; --walnut-lit:#3A281D; --velvet-deep:#13201C; --velvet-card:#1C2E28; --velvet-lift:#25392F;
+  --velvet-ink:#F4EFE4; --velvet-muted:#C9BFA9; --brass-gold:#DDA84F; --brass-dim:#8C6B35;
+  --gem-mineral:#F2A649; --gem-rock:#5CD6A9; --gem-landform:#66CBE0; --gem-fossil:#D49EFF; --gem-new:#FF8A70;
+  --desk-linen:#D8CCB8; --sketch-paper:#F7F3E9; --sketch-panel:#EFE8D8;
+  --pencil-ink:#221E1A; --pencil-muted:#574E44; --pencil-red:#9A3422; --pencil-blue:#1B4F6B; --pencil-green:#1A5E48;
+  --theatre-slate:#1E252D; --slate-lift:#2B3540;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-head:"Noto Serif TC","Songti TC","Microsoft JhengHei",serif;
+  --f-hand:"LXGW WenKai TC","Klee One","BiauKai","Kaiti TC","DFKai-SB","KaiTi","Noto Serif TC",serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --tx-velvet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .42' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .75 0 0 0 0 .62 0 0 0 .34 -.1'/%3E%3C/filter%3E%3Cpath d='M0 0h220v220H0z' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --tx-wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' width='400' height='200'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0075 .13' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .95 -.34'/%3E%3C/filter%3E%3Cpath d='M0 0h400v200H0z' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  --tx-linen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='8' height='8'%3E%3Cpath d='M0 1h4M4 5h4M1 4v4M5 0v4' stroke='%23786443' stroke-opacity='.2' stroke-width='1.2'/%3E%3Cpath d='M0 3h4M4 7h4' stroke='%23fff' stroke-opacity='.2'/%3E%3C/svg%3E");
+  --tx-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Cpath d='M0 0h260v260H0z' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background-color:#13201C;color:#F4EFE4;font:400 17px/1.65 var(--f-body);overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg,canvas{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #FFD98F;outline-offset:3px}
+.paperside :focus-visible{outline-color:#1B4F6B}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:28px 104px}
+h1,h2{font-family:var(--f-head);font-weight:800;letter-spacing:.03em}
+h2{font-size:clamp(1.7rem,1.2rem + 1.5vw,2.4rem);line-height:1.3}
+h3{font-size:1.25rem;line-height:1.4;font-weight:800}
+
+/* 頂部木條 */
+.lid{background-color:#261A13;background-image:var(--tx-wood);border-bottom:2px solid #DDA84F;position:relative}
+.lid .wrap{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-block:10px;min-height:64px}
+.me{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;background-color:#13201C;color:#F4EFE4;border:1px solid #8C6B35;border-radius:24px;font-weight:700}
+.me i{width:30px;height:30px;flex:none;background-color:var(--tc,#8C6B35);clip-path:polygon(28% 0,72% 0,100% 36%,50% 100%,0 36%)}
+.score{display:flex;gap:26px;margin-inline:auto;color:#C9BFA9}
+.score b{font-size:1.45rem;line-height:1;color:#F2C675;font-variant-numeric:tabular-nums;margin-left:6px}
+.lamp{display:inline-flex;align-items:center;gap:8px;color:#F2C675;font-weight:700}
+.lamp::before{content:"";width:12px;height:12px;border-radius:50%;background-color:#FFD27A;box-shadow:0 0 0 4px rgba(255,210,122,.22),0 0 16px #FFD27A}
+.lamp.dim{color:#C9BFA9}.lamp.dim::before{background-color:#8C6B35;box-shadow:none}
+
+/* 書籤 */
+.rail{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rib{display:flex;flex-direction:column;align-items:center;gap:8px;width:50px;padding:14px 0 16px;margin-right:-8px;text-decoration:none;color:#F4EFE4;background-color:#5B2A22;font:700 16px/1.15 var(--f-body);border:1px solid #DDA84F;border-right-width:0;border-radius:6px 0 0 6px}
+.rib span{writing-mode:vertical-rl;letter-spacing:.12em}
+.rib::before{content:"";width:12px;height:12px;border:2px solid #F2C675;border-radius:50%}
+.rib[aria-current="true"]{background-color:#8E3A2A;transform:translateX(-8px)}
+.rib[aria-current="true"]::before{background-color:#F2C675}
+.vial{width:50px;margin-right:0;text-align:center;font:800 15px/1.2 var(--f-body);color:#F4EFE4;background-color:#13201C;border:1px solid #8C6B35;border-right-width:0;border-radius:6px 0 0 6px;padding:8px 4px}
+.vial i{display:block;position:relative;width:20px;height:70px;margin:0 auto 6px;border:2px solid #C9BFA9;border-top-color:transparent;border-radius:2px 2px 10px 10px;overflow:hidden}
+.vial i::before{content:"";position:absolute;inset:auto 0 0;height:100%;background-color:var(--tc,#8C6B35);transform-origin:bottom;transform:scaleY(var(--fill,0))}
+
+/* 舞台一 */
+.velvet{background-color:#13201C;background-image:var(--tx-velvet)}
+#box{padding-block:26px 56px}
+.mast{display:flex;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,1.5rem + 2.2vw,3.3rem);line-height:1.15;color:#F7E3B8}
+.mast p{color:#C9BFA9;font-size:1.1rem}
+.open{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:28px;align-items:start}
+.scene{position:relative;background-color:#261A13;border:1px solid #8C6B35;padding:8px;box-shadow:0 18px 40px -18px #000}
+.scene .pic{position:relative;overflow:hidden}
+.scene img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pin{position:absolute;left:var(--px);top:var(--py);width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center}
+.pin b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background-color:#DDA84F;color:#261A13;border:2px solid #FFF0CC;font-size:16px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.pin::before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid #FFE0A0;opacity:.8}
+.pin[aria-pressed="true"] b{background-color:#F4EFE4;transform:scale(1.14)}
+.plaque{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px;background-color:#DDA84F;color:#261A13;font-size:1.2rem;font-weight:800;margin-top:8px}
+.plaque em{font:800 1rem/1 var(--f-body);background-color:#261A13;color:#F7E3B8;padding:7px 11px;border-radius:3px;white-space:nowrap}
+.quests{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-block:1px solid #8C6B35}
+.quests li{padding:14px 18px 14px 0;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center}
+.quests li + li{padding-left:18px;border-left:1px solid #8C6B35}
+.quests svg{width:46px;height:46px}
+.quests h3{color:#F7E3B8;font-size:1.18rem}
+.quests p{color:#C9BFA9;font-size:1rem;line-height:1.5}
+.desk{background-color:#1C2E28;border:1px solid #8C6B35;padding:18px 20px 20px}
+.desk h2{font-size:1.45rem;color:#F7E3B8}
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.team{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 8px;background-color:#13201C;color:#F4EFE4;border:2px solid #3B5249;border-radius:4px;font-weight:700;font-size:1rem;line-height:1.25}
+.team svg{width:38px;height:36px}
+.team[aria-pressed="true"]{border-color:var(--tc);background-color:#2A4138}
+.team[aria-pressed="true"] svg{transform:translateY(-3px) scale(1.12)}
+.namebar{display:flex;gap:10px}
+.field{flex:1;min-width:0;min-height:48px;padding:6px 14px;background-color:#F7F3E9;color:#221E1A;border:2px solid #DDA84F;border-radius:4px;font-size:1.1rem}
+.field::placeholder{color:#6B6156}
+.brass{min-height:48px;padding:6px 18px;background-color:#DDA84F;color:#261A13;border:0;border-radius:4px;font-weight:800;font-size:1.08rem;box-shadow:inset 0 -3px 0 #A87428;white-space:nowrap}
+.brass:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #A87428}
+.rack{margin-top:18px}
+.rack canvas{width:100%;height:270px;cursor:pointer;touch-action:pan-y}
+.rack ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;background-color:#261A13;background-image:var(--tx-wood);border:1px solid #8C6B35;padding:8px 0;font-weight:700;font-size:1rem;line-height:1.35}
+.rack ol b{font-size:1.5rem;color:var(--tc);font-variant-numeric:tabular-nums}
+.rack p{color:#C9BFA9;font-size:.95rem;margin-top:6px;text-align:center}
+
+/* 寶藏網 */
+#web{padding-block:44px 64px;border-top:1px solid #8C6B35}
+.webhead{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.countdown{margin-top:18px;padding:14px 18px;background-color:#261A13;background-image:var(--tx-wood);border:2px solid #DDA84F;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;box-shadow:0 10px 24px -12px #000}
+.countdown strong{font:800 1.2rem/1.3 var(--f-head);color:#FFE0A0}
+.countdown span{color:#C9BFA9;font-size:1rem}
+.countdown b{font:800 1.45rem/1 var(--f-body);color:#261A13;background-color:#DDA84F;padding:8px 14px;border-radius:6px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.race-locked .plus,.race-locked #bagOpen{opacity:.42;filter:grayscale(.55)}
+.velvet .webhead h2{color:#F7E3B8}.velvet .webhead p{color:#C9BFA9}
+.sheettools{display:flex;gap:10px}
+.switch{display:inline-flex;background-color:#261A13;border:1px solid #8C6B35;border-radius:6px;padding:4px}
+.switch button{min-height:46px;padding:4px 20px;border:0;border-radius:4px;background-color:transparent;color:#F4EFE4;font-weight:800;font-size:1.05rem}
+.switch button[aria-pressed="true"]{background-color:#DDA84F;color:#261A13}
+.cores{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:26px}
+.cores::before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:3px dashed #DDA84F}
+.core{position:relative;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;text-align:left;padding:14px 18px 14px 14px;background-color:#1C2E28;color:#F4EFE4;border:2px solid var(--rc);border-radius:46px 10px 10px 46px}
+.core svg{width:66px;height:66px;grid-row:span 2}
+.core b{font:800 1.75rem/1.1 var(--f-head);color:var(--rc)}
+.core small{font-size:1rem;color:#C9BFA9;line-height:1.3}
+.core[aria-pressed="true"]{background-color:var(--rc)}
+.core[aria-pressed="true"] b,.core[aria-pressed="true"] small{color:#13201C}
+.spans{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.span{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:5px 14px;background-color:#13201C;color:#F4EFE4;border:2px dashed #DDA84F;border-radius:24px;font-size:1rem;line-height:1.3}
+.span b{color:#F2C675}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.ghost{min-height:46px;padding:5px 16px;background-color:#1C2E28;color:#F4EFE4;border:1px solid #C9BFA9;border-radius:4px;font-weight:700}
+.finder{position:relative;flex:1 1 260px;max-width:420px;margin-left:auto}
+.finder .field{width:100%}
+.hits{position:absolute;z-index:12;inset:calc(100% + 4px) 0 auto;background-color:#F7F3E9;color:#221E1A;border:2px solid #DDA84F;border-radius:4px;max-height:320px;overflow:auto;padding:6px}
+.hits button{display:block;width:100%;min-height:46px;padding:4px 10px;text-align:left;background:none;border:0;font-weight:800;font-size:1.1rem}
+.hits button:hover,.hits button:focus-visible{background-color:#EFE0BE}
+.hits small{display:block;font-weight:400;color:#574E44;font-size:.92rem}
+.hits p{padding:8px 10px}
+.realm{margin-top:36px;scroll-margin-top:20px}
+.realm-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding-bottom:12px;border-bottom:2px solid var(--rc)}
+.realm-top svg{width:46px;height:46px}
+.realm-top h3{font:800 1.75rem/1.2 var(--f-head);color:var(--rc)}
+.boughs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:18px}
+.col{display:grid;gap:18px;min-width:0}.col:empty{display:none}.col>.nd{justify-self:start}.col>.nd.wide{justify-self:stretch}
+.bough{position:relative;padding:16px 16px 18px;isolation:isolate}
+.bough::before,.bough::after{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--rc);opacity:.55;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+.bough::after{inset:2px;background-color:#1C2E28;opacity:1}
+.bough>.row .term{font-size:1.32rem;font-weight:800;color:var(--rc)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cap{display:inline-flex;align-items:stretch;min-height:44px;max-width:100%;background-color:#13201C;border:1.5px solid #4B665B;border-radius:22px}
+.bough>.row>.cap{background-color:transparent;border-color:transparent;margin-left:-12px}
+.term{display:inline-flex;align-items:center;gap:7px;padding:4px 6px 4px 15px;background:none;border:0;font-size:1.16rem;font-weight:600;line-height:1.3;text-align:left;border-radius:22px;overflow-wrap:anywhere}
+.term i{font:800 .92rem/1 var(--f-body);color:var(--rc);display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.term i::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .24s var(--ease)}
+.term[aria-expanded="true"] i::before{transform:rotate(90deg)}
+.plus{position:relative;width:44px;flex:none;padding:0;background:none;border:0;display:grid;place-items:center}
+.plus::before{content:"";width:27px;height:27px;background-color:var(--rc);clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);transition:transform .2s var(--ease)}
+.plus::after{content:"";position:absolute;width:13px;height:13px;background-color:#13201C;clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%)}
+.plus:hover::before{transform:rotate(45deg) scale(1.14)}
+.cap.won{background-color:var(--tc);border-color:var(--tc);color:#13201C;border-radius:0;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%,0 50%);padding-inline:8px}
+.cap.won .term{font-weight:800}.cap.won .term i{color:#13201C}
+.cap.won .plus::before{background-color:#13201C}.cap.won .plus::after{background-color:var(--tc)}
+.cap.won :focus-visible{outline:3px solid #13201C;outline-offset:-5px}
+.mini{width:40px;min-height:44px;padding:0;background:none;border:0;font-size:1.1rem;font-weight:800;line-height:1}
+.toll{min-height:36px;padding:2px 11px;background-color:transparent;color:#F2C675;border:1.5px dashed #DDA84F;border-radius:18px;font-size:.98rem;font-weight:700}
+.kids{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.kids>ul{min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:9px;padding-inline:4px;visibility:hidden;transition:visibility .32s}
+.kids.on{grid-template-rows:1fr}
+.kids.on>ul{visibility:visible;padding-block:11px 4px}
+.nd{max-width:100%}
+.nd.wide{flex:1 0 100%}
+.nd .kids>ul{margin-left:14px;border-left:1px dashed var(--rc);padding-left:12px}
+.bough>.kids>ul{margin-left:0;border-left:0;padding-left:4px}
+.sow{display:grid;gap:8px;margin-top:9px;padding:12px;background-color:#F7F3E9;color:#221E1A;border-radius:4px}
+.sow label{font-weight:800;font-size:1.05rem}
+.sow div{display:flex;flex-wrap:wrap;gap:8px}
+.sow .field{flex:1 1 150px;font-size:1.2rem}
+.sow p{font-size:1rem;color:#574E44;line-height:1.45}
+.sow p.oops{color:#9A3422;font-weight:800}
+.sow p.yay{color:#1A5E48;font-weight:800}
+.shut{width:48px;min-height:48px;padding:0;background-color:transparent;border:2px solid #574E44;border-radius:4px;font-weight:800;color:#221E1A}
+.glow>.row>.cap,.realm.glow .realm-top{box-shadow:0 0 0 4px #FFE0A0,0 0 26px 6px #DDA84F}
+.glow>.row>.cap.won{box-shadow:none;filter:brightness(1.25)}
+
+/* 星圖 */
+#sky{margin-top:22px}
+.skybar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.skybar .ghost{border-color:var(--rc,#C9BFA9);color:var(--rc,#F4EFE4);font-size:1.08rem}
+.skybar .zoom{margin-left:auto;display:flex;gap:8px}
+.skybox{position:relative;height:min(74svh,720px);min-height:430px;background-color:#0E1815;background-image:var(--tx-velvet);border:8px solid #261A13;outline:1px solid #DDA84F}
+.skybox svg{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.skybox svg.drag{cursor:grabbing}
+.sn{cursor:pointer}
+.sn:focus-visible{outline:none}
+.sn:focus-visible .pill{stroke:#FFF0CC;stroke-width:5}
+.sn text,.br text{font-family:var(--f-body);font-weight:700;dominant-baseline:central;text-anchor:middle}
+.sn.sel .pill{stroke:#FFF0CC;stroke-width:5}
+.br path{fill:none;stroke:#DDA84F;stroke-width:4;stroke-dasharray:14 12}
+.br text{fill:#F7E3B8;font-size:22px}
+.far .d2,.far .br text,.far .brp,.far .pill1,.far .more1{display:none}
+.far .w2{stroke-opacity:.3}.far .br path{stroke-width:8;stroke-dasharray:22 18}
+.far .dot2{display:block}.dot2{display:none}
+.far .t1{paint-order:stroke;stroke:#0E1815;stroke-width:8px;fill:var(--rc)}
+.sowbar{margin-top:12px;padding:14px 18px;background-color:#F7F3E9;color:#221E1A;border-radius:4px;min-height:84px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.sowbar .sow{margin:0;padding:0;flex:1 1 320px}
+
+/* 寶藏袋 */
+.bag{margin-top:44px;padding:22px;background-color:#261A13;background-image:var(--tx-wood);border:1px solid #DDA84F}
+.bagtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bagtop h3{font:800 1.5rem/1.3 var(--f-head);color:#F7E3B8;margin-right:auto}
+.bagrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+.bagrow>b{color:var(--tc);min-width:5em}
+.empty{margin-top:12px;color:#C9BFA9}
+
+/* 舞台二 */
+.lip{height:34px;background-color:#261A13;background-image:var(--tx-wood);border-block:2px solid #DDA84F}
+.linen{background-color:#D8CCB8;background-image:var(--tx-linen);color:#221E1A;padding-block:44px 90px}
+.linen .lead{color:#3D352C;margin-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:26px;padding-inline:20px}
+.tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:8px 10px;background-color:#C2AE8D;color:#221E1A;border:1px solid #8C7552;border-bottom:0;border-radius:12px 12px 0 0;font-weight:800;font-size:1.06rem;line-height:1.3}
+.tab i{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #574E44}
+.tab.done i{background-color:#A8321F;border-color:#7E2113}
+.tab[aria-selected="true"]{background-color:#F7F3E9;margin-top:-8px;padding-bottom:16px;border-color:#8C7552}
+.leaf{position:relative;background-color:#F7F3E9;background-image:var(--tx-paper);border:1px solid #8C7552;padding:26px 30px 34px 64px;box-shadow:0 4px 0 #EFE8D8,0 5px 0 #8C7552,0 9px 0 #EFE8D8,0 10px 0 #8C7552,0 30px 40px -20px rgba(60,40,15,.6);transform-origin:8% 0}
+.holes{position:absolute;left:20px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none}
+.holes i{width:22px;height:22px;border-radius:50%;background-color:#A8977A;box-shadow:inset 0 3px 4px rgba(40,25,5,.6)}
+.leaftop{display:flex;align-items:center;gap:14px 26px;min-height:112px;padding-right:138px}
+.leaftop h3{font:800 clamp(1.5rem,1.2rem + 1vw,2.05rem)/1.3 var(--f-hand)}
+.todo{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px;font-size:1.08rem;color:#574E44}
+.todo li{display:flex;gap:7px;align-items:center}
+.todo li::before{content:"";width:13px;height:13px;border:2px solid #9A3422;transform:rotate(-4deg);flex:none}
+.seal{position:absolute;right:26px;top:18px;width:116px;height:116px;padding:0;background:none;border:0}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal .slot{display:grid;place-items:center;width:100%;height:100%;border:3px dashed #9A3422;border-radius:50%;color:#9A3422;font-weight:800;font-size:1.05rem;line-height:1.35}
+.seal .wax{display:none;transform:rotate(-4deg);filter:drop-shadow(0 5px 5px rgba(70,20,8,.5))}
+.seal[aria-pressed="true"] .slot{display:none}
+.seal[aria-pressed="true"] .wax{display:block}
+.pair{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.pair.big{grid-template-columns:minmax(0,1fr)}
+.sheet{position:relative;container-type:inline-size;overflow:hidden;background-color:#EFE3C8;border:1px solid #8C7552}
+.sheet img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover}
+.over{position:absolute;inset:0;pointer-events:none;font-family:var(--f-hand);color:#2C2824}
+.over b,.over span{position:absolute;left:var(--x);top:var(--y);line-height:1.2}
+.over b{transform:translate(-50%,-50%);font-size:var(--s,3cqw);font-weight:800;white-space:nowrap}
+.over .ln{width:var(--w);font-size:max(11px,1.85cqw);font-weight:600;white-space:nowrap}
+.over .ln em{display:flex;align-items:flex-end;height:var(--lh,3.3cqw);font-style:normal;line-height:1.25}
+.over .fact{transform:translate(-50%,-50%);font-size:max(11px,1.75cqw);font-weight:700;white-space:nowrap}
+.over .flag{transform:translate(-50%,-50%);text-align:center;background-color:#F7F3E9;border:1px solid #574E44;padding:.25cqw .7cqw;font-size:max(12px,1.75cqw);font-weight:800;line-height:1.25}
+.over .flag small{display:block;white-space:nowrap;font:600 max(11px,1.3cqw)/1.2 Georgia,serif}
+.over .wee{transform:translate(-50%,-50%);font-size:max(11px,1.42cqw);font-weight:700;white-space:nowrap}
+.bare .over,.bare .crib{display:none}
+.veil{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 0 0 var(--cut,100%))}
+.veil img{height:100%;object-fit:contain;background-color:#EFE3C8}
+.pull{position:absolute;top:0;bottom:0;left:clamp(18px,var(--cut,100%),calc(100% - 18px));width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}
+.pull::before{content:"";position:absolute;left:20px;width:4px;top:0;bottom:0;background-color:#DDA84F;box-shadow:0 0 5px rgba(0,0,0,.5)}
+.pull::after{content:"";position:absolute;left:0;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:#DDA84F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13l-9 9 9 9M27 13l9 9-9 9' fill='none' stroke='%23261A13' stroke-width='4'/%3E%3C/svg%3E");border:2px solid #FFF0CC;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.under label{display:flex;align-items:center;gap:12px;flex:1 1 260px;font-weight:800}
+.pbtn{min-height:44px;padding:4px 14px;background-color:#EFE8D8;color:#221E1A;border:1.5px solid #574E44;border-radius:4px;font-weight:700}
+.pbtn[aria-pressed="true"]{background-color:#1A5E48;color:#F7F3E9;border-color:#1A5E48}
+.crib{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;width:100%;min-width:0;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background-color:#8C6B35;border:2px solid #261A13}
+input[type=range]::-moz-range-track{height:9px;border-radius:6px;background-color:#8C6B35;border:2px solid #261A13}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-15px;border-radius:50%;background-color:#DDA84F;border:4px solid #FFF0CC;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:31px;height:31px;border-radius:50%;background-color:#DDA84F;border:4px solid #FFF0CC;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.rod::-webkit-slider-thumb{width:34px;height:52px;margin-top:-22px;border-radius:6px;background-color:#A8703E;border-color:#5C3A1E}
+.rod::-moz-range-thumb{width:26px;height:44px;border-radius:6px;background-color:#A8703E;border-color:#5C3A1E}
+
+/* 舞台三 */
+.stage3{background-color:#1E252D;color:#F4EFE4;padding:20px;border:6px solid #261A13;outline:1px solid #DDA84F}
+.stage3 h4{font:800 1.35rem/1.35 var(--f-head);color:#F7E3B8}
+.stage3 :focus-visible{outline-color:#FFD98F}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px}
+.sbtn{flex:1 1 auto;min-height:50px;padding:6px 14px;background-color:#2B3540;color:#F4EFE4;border:2px solid #DDA84F;border-radius:4px;font-weight:800;font-size:1.06rem}
+.sbtn[aria-pressed="true"]{background-color:#DDA84F;color:#1E252D}
+.wheel{position:relative;width:100%;max-width:372px;aspect-ratio:1;margin:8px auto 0}
+.wheel .plate{position:absolute;inset:0;width:100%;height:100%}
+.orbit{position:absolute;inset:0;transform:rotate(var(--rot,0deg));transition:transform .7s cubic-bezier(.3,1.25,.4,1)}
+.gem{position:absolute;left:calc(50% + var(--gx)*1%);top:calc(50% + var(--gy)*1%);width:74px;height:74px;margin:-37px 0 0 -37px;padding:0;background:none;border:0;transform:rotate(calc(var(--rot,0deg)*-1));transition:transform .7s cubic-bezier(.3,1.25,.4,1)}
+.gem svg{width:100%;height:100%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.gem[aria-pressed="true"] svg{transform:scale(1.2)}
+.bigone{position:absolute;inset:23%;width:54%;height:54%;cursor:grab;touch-action:pan-y;overflow:visible}
+.says{text-align:center;font:800 1.7rem/1.3 var(--f-hand);color:#F7E3B8}
+.tri{display:grid;gap:8px;margin-top:10px}
+.tri li{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;background-color:#2B3540;font-size:1.1rem;line-height:1.4;padding-right:10px}
+.tri b{background-color:#DDA84F;color:#1E252D;text-align:center;padding:9px 4px;font-size:1.02rem}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.readout{text-align:center;font:800 1.15rem/1.4 var(--f-body)}
+.readout b{display:block;font-size:2rem;color:#F2C675;line-height:1.2;font-variant-numeric:tabular-nums}
+.slide{display:flex;align-items:center;gap:12px;font-weight:800;margin:12px 0}
+.slide span{white-space:nowrap}
+.hint{font-size:1.12rem;font-weight:700;color:#F7E3B8;min-height:1.7em;text-align:center}
+.flume{width:100%;aspect-ratio:600/280;margin-top:12px;border:6px solid #6B4427;background-color:#10181E}
+.bendkey{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700;justify-content:center}
+.bendkey li::before{content:"";display:inline-block;width:24px;height:6px;background-color:var(--k);margin-right:7px;vertical-align:middle}
+.show{margin:12px 0;border:6px solid #6B4427;background-color:#10181E}
+.show svg{width:100%;height:auto}
+.dialbox{margin-top:16px;padding:14px 20px}
+.dialrow{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.leftcol{min-width:0}
+.dial{position:relative;width:236px;height:236px}
+.ways{display:grid;gap:4px;font-size:1.12rem;font-weight:700}
+.ways li{padding:5px 12px;color:#C9BFA9;border:1px solid transparent;border-radius:4px}
+.ways li.on{color:#F7E3B8;border-color:#DDA84F;background-color:#2B3540}
+.pair.even{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.pair.even.big{grid-template-columns:minmax(0,1fr)}
+.dial svg{width:100%;height:100%}
+.dial button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-width:74px;min-height:44px;padding:2px 8px;border:2px solid var(--c);background-color:#1E252D;color:#F4EFE4;border-radius:22px;font-weight:800;font-size:1.02rem}
+.dial button[aria-pressed="true"]{background-color:var(--c);color:#13201C}
+.needle{transform-origin:125px 125px;transform:rotate(var(--turn,0deg));transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.rockout{margin-top:14px;text-align:center;font-size:1.2rem;font-weight:800;line-height:1.5}
+.rockout b{display:block;font:800 1.9rem/1.3 var(--f-head);color:#F2C675}
+.elem{margin-top:26px}
+.ores{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:14px}
+.ore{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:12px 4px 10px;background-color:#2B3540;color:#F4EFE4;border:2px solid #4A5866;border-radius:4px;font-weight:800;font-size:1.05rem;line-height:1.3}
+.ore svg{width:64px;height:58px}
+.ore small{font:600 .92rem/1.2 Georgia,serif;color:#D5CBB6}
+.ore[aria-pressed="true"]{border-color:#FFD27A;background-color:#46402F}
+.slab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px;padding:14px;background-color:#3A4048;background-image:var(--tx-paper);border:2px solid #15191E}
+.cell{position:relative;display:grid;justify-items:center;align-content:center;min-height:92px;background-color:#2A3037;color:#B9C0C6;box-shadow:inset 0 3px 6px rgba(0,0,0,.55);line-height:1.15}
+.cell b{font:800 1.75rem/1.1 Georgia,serif}.cell span{font-size:1.1rem;font-weight:700}
+.cell small{position:absolute;left:7px;top:5px;font-size:.82rem}
+.cell.lit{background-color:#F2A649;color:#261A13;box-shadow:0 0 0 3px #FFE0A0,0 0 26px 4px #F2A649}
+.found{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;min-height:52px}
+.found p{font-weight:700;font-size:1.12rem;flex:1 1 280px}
+.seed{min-height:48px;padding:4px 16px;background-color:#F2A649;color:#261A13;border:0;font-weight:800;font-size:1.08rem;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.seed:disabled{background-color:#4A5866;color:#F4EFE4;cursor:default}
+.finale{margin-top:26px;text-align:center;font:800 1.5rem/1.5 var(--f-hand);color:#9A3422}
+
+dialog{border:8px solid #261A13;outline:1px solid #DDA84F;background-color:#1C2E28;color:#F4EFE4;padding:22px;width:min(460px,92vw)}
+dialog::backdrop{background-color:rgba(8,14,12,.78)}
+dialog h2{font-size:1.5rem;color:#F7E3B8}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;width:max-content;z-index:60;max-width:min(420px,calc(100vw - 48px));padding:12px 18px;background-color:#F7F3E9;color:#221E1A;border:3px solid #DDA84F;border-radius:4px;font-weight:800;pointer-events:none}
+.foot{background-color:#261A13;background-image:var(--tx-wood);border-top:2px solid #DDA84F;color:#C9BFA9;padding-block:20px}
+
+@media (prefers-reduced-motion:no-preference){
+  .pin::before{animation:breathe 2.6s ease-in-out infinite}
+  .pin:nth-child(3)::before{animation-delay:.5s}.pin:nth-child(4)::before{animation-delay:1s}.pin:nth-child(5)::before{animation-delay:1.5s}.pin:nth-child(6)::before{animation-delay:2s}
+  .plaque.peek{animation:peek .36s cubic-bezier(.22,.61,.36,1)}
+  .rib{transition:transform .32s var(--ease),background-color .32s var(--ease)}
+  .vial i::before{transition:transform .5s var(--ease)}
+  .team svg,.pin b,.gem svg{transition:transform .24s var(--ease)}
+  .leaf.unfold{animation:unfold .38s cubic-bezier(.22,1,.36,1)}
+  .seal.press .wax{animation:press .24s cubic-bezier(.2,.8,.3,1)}
+  .seal:active{transform:scale(.96)}
+  .bloom>.row>.cap{animation:bloom .62s cubic-bezier(.2,1.3,.4,1)}
+  .sow{animation:slip .26s var(--ease)}
+  .glow>.row>.cap,.realm.glow .realm-top{animation:flash .55s ease-in-out 3 alternate}
+  .br path{animation:flow 1.6s linear infinite}
+  .core svg{animation:float 4s ease-in-out infinite}
+  .core:nth-child(2) svg{animation-delay:-1s}.core:nth-child(3) svg{animation-delay:-2s}.core:nth-child(4) svg{animation-delay:-3s}
+  .cell{transition:background-color .3s,box-shadow .3s}
+  .cell.lit{animation:light .5s cubic-bezier(.2,1.3,.4,1)}
+  .jarshake{animation:shake .5s linear 2;transform-origin:50% 90%}
+  .toast{animation:slip .26s var(--ease)}
+}
+@keyframes breathe{0%,100%{transform:scale(.86);opacity:.9}50%{transform:scale(1.18);opacity:.25}}
+@keyframes peek{from{clip-path:circle(0% at var(--lx,50%) 0)}to{clip-path:circle(150% at var(--lx,50%) 0)}}
+@keyframes unfold{from{opacity:.35;transform:translateY(10px) rotate(-1.6deg) scale(.985)}to{opacity:1;transform:none}}
+@keyframes press{from{opacity:0;transform:rotate(-4deg) scale(1.3)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes bloom{0%{transform:scale(.2);filter:brightness(2.4)}60%{filter:brightness(1.5)}100%{transform:none;filter:none}}
+@keyframes slip{from{opacity:.2;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes flash{from{filter:brightness(1)}to{filter:brightness(1.7)}}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@keyframes float{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@keyframes light{0%{transform:scale(.86)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+@media (max-width:1180px){
+  .wrap{padding-inline:20px}
+  body{padding-bottom:74px}
+  .open,.pair,.pair.even{grid-template-columns:minmax(0,1fr)}
+  .cores::before{display:none}
+  .boughs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cores{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .rail{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;align-items:stretch;gap:0;background-color:#261A13;border-top:2px solid #DDA84F}
+  .rib{flex:1;width:auto;min-height:62px;margin:0;padding:8px 4px;justify-content:center;border:0;border-radius:0;background-color:#5B2A22;font-size:15px}
+  .rib span{writing-mode:horizontal-tb;letter-spacing:0}
+  .rib[aria-current="true"]{transform:translateY(-4px)}
+  .vial{width:66px;border:0;border-radius:0;display:grid;place-content:center}
+  .vial i{display:none}
+  .toast{bottom:88px}
+}
+@media (max-width:720px){
+  .wrap{padding-inline:14px}
+  .score{margin:0;gap:18px}
+  .quests{grid-template-columns:1fr}
+  .quests li + li{padding-left:0;border-left:0;border-top:1px solid #8C6B35}
+  .desk{padding:14px 12px}
+  .boughs{grid-template-columns:minmax(0,1fr)}
+  .core{padding:8px;gap:0 8px}.core svg{width:48px;height:48px}.core small{display:none}.core b{font-size:1.4rem;grid-row:span 2}
+  .spans{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:4px 14px 8px}.span{flex:none}
+  .finder{max-width:none;margin:0}
+  .skybar .zoom{margin:0}
+  .tabs{display:flex;overflow-x:auto;padding:8px 4px 0;gap:5px}
+  .tab{flex:0 0 auto;font-size:1rem}
+  .leaf{padding:16px 12px 24px}
+  .holes{display:none}
+  .leaftop{padding-right:104px}
+  .seal{width:92px;height:92px;right:12px;top:12px}
+  .todo{display:grid}
+  .sheet .over .ln,.sheet .over .fact,.sheet .over .wee,.sheet .over .flag{display:none}
+  .crib{display:grid;gap:4px;margin-top:10px;padding:10px 14px;background-color:#EFE8D8;font-family:var(--f-hand);font-size:1.08rem}
+  .stage3{padding:14px 10px}
+  .dialrow{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .ores{grid-template-columns:repeat(4,minmax(0,1fr))}.ore small{font-size:.75rem;max-width:100%;overflow-wrap:anywhere;text-align:center}
+  .slab{gap:5px;padding:8px}.cell{min-height:70px}.cell b{font-size:1.25rem}.cell span{font-size:1rem}.cell small{display:none}
+  .gem{width:58px;height:58px;margin:-29px 0 0 -29px}
+}
+</style>
+</head>
+<body>
+<!-- 四庫引用：mech-cartographic-inset-hierarchy｜style-geological-strata-section-watercolor｜style-drypoint-hand-tinted-watercolor｜style-victorian-layered-paper-theatre｜style-lapis-pyrite-matte-rock｜wmot-bookmark-ribbon-tug｜wmot-story-slip-unfold｜wmot-specimen-loupe-peek｜wmot-passport-stamp-collect｜wmot-postmark-ink-press -->
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-mineral" viewBox="0 0 66 66"><path fill="#7A4A12" d="M8 52l8-26 9-6 8 32zM38 54l3-30 10-5 8 16-4 18z"/><path fill="#F2A649" d="M8 52l8-26 5 28zM41 24l10-5-3 35-10 0z"/><path fill="#FFD48A" d="M22 56V18L33 5l11 13v38z"/><path fill="#F2A649" d="M33 5l11 13v38H33z"/><path fill="#C97C22" d="M37 22l7-4v38h-7z"/><path fill="#FFF1D0" d="M25 20l8-11v11zM25 24h4v28h-4z"/><path fill="#5B3712" d="M4 52l14-3 12 5 14-4 18 4-6 8H10z"/></symbol>
+  <symbol id="i-rock" viewBox="0 0 66 66"><path fill="#1F5C48" d="M6 42L14 20 34 8l20 9 7 22-11 18H17z"/><path fill="#5CD6A9" d="M14 20L34 8l-4 16-18 8z"/><path fill="#9AEBCD" d="M34 8l20 9-10 10-14-3z"/><path fill="#3FA883" d="M12 32l18-8 14 3 2 14-20 8-18-5z"/><path fill="#2C7F63" d="M44 27l10-10 7 22-15 2z"/><path d="M10 40l17 3 18-7 14 2M13 49l15 3 18-7 11 1" fill="none" stroke="#D9F7EC" stroke-width="2.4"/></symbol>
+  <symbol id="i-landform" viewBox="0 0 66 66"><path fill="#24657A" d="M2 50L21 14l12 19 9-13 22 30z"/><path fill="#66CBE0" d="M21 14l12 19-8 17H2z"/><path fill="#F2FBFD" d="M21 14l6 9-5 4-4-3-3 2zM42 20l6 8-5 3-5-4z"/><path fill="#B7E9F3" d="M30 34c8 4-4 8 4 12s14 4 8 12H22c10-6-2-8 0-13s8-6 8-11z"/><path fill="#3796AF" d="M2 50h20l-2 8H8zM44 50h20l-6 8H42z"/></symbol>
+  <symbol id="i-fossil" viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" fill="#6B3E93"/><path d="M33 33c0-5 8-5 8 1 0 9-15 10-16 0-1-13 23-16 25 0 2 20-32 23-34 1C14 10 54 6 57 33" fill="none" stroke="#E9CCFF" stroke-width="5.5" stroke-linecap="round"/><path d="M33 6v9M14 14l6 7M6 33h9M13 52l7-6M33 51v9M52 52l-6-6M52 14l-6 6" stroke="#D49EFF" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 40 38"><path fill="var(--tc)" d="M10 2h20l9 12-19 23L1 14z"/><path fill="#fff" fill-opacity=".55" d="M10 2h10l-8 12H1z"/><path fill="#fff" fill-opacity=".25" d="M20 2l8 12H12z"/><path fill="#000" fill-opacity=".22" d="M28 14h11L20 37z"/><path fill="#000" fill-opacity=".08" d="M12 14h16l-8 23z"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 120 120"><path fill="#7E2113" d="M61 5c13-2 18 6 29 9 12 4 16 11 18 22 2 10 8 18 5 29-3 10-6 16-12 24-7 10-15 13-26 17-10 4-18 10-29 6-10-3-19-5-26-14-7-8-9-15-11-26-2-10-6-17-1-28 4-10 7-17 16-24C34 11 47 7 61 5z"/><path fill="#B53A25" d="M60 9c12-1 17 6 27 9 11 4 15 10 17 20 2 9 7 17 4 26-3 10-5 15-11 22-6 9-14 12-24 15-9 4-17 9-26 5-10-3-17-5-24-12-6-8-8-14-10-24-2-9-5-16-1-26 4-9 7-15 15-21 9-7 20-12 33-14z"/><circle cx="60" cy="58" r="35" fill="#9C2E1B"/><circle cx="60" cy="58" r="35" fill="none" stroke="#E2735C" stroke-width="2.5"/><path d="M27 34c8-12 20-17 32-17" fill="none" stroke="#F0A08E" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="lid"><div class="wrap">
+  <button class="me" id="me" type="button"><i></i><span id="meText">還沒簽到</span></button>
+  <div class="score"><span>全班寶石<b id="sumGems">0</b></span><span>版面印章<b id="sumSeals">0 / 5</b></span></div>
+  <span class="lamp" id="lamp" role="status" hidden>全班連線搶詞中</span>
+</div></header>
+
+<nav class="rail" aria-label="書籤" data-motion="wmot-bookmark-ribbon-tug">
+  <a class="rib" href="#box" aria-current="true"><span>探險暗箱</span></a>
+  <a class="rib" href="#web"><span>四大寶藏網</span></a>
+  <a class="rib" href="#leaves"><span>五大主題版面</span></a>
+  <div class="vial" id="vial"><i aria-hidden="true"></i><span id="vialN">0</span></div>
+</nav>
+
+<main>
+<section id="box" class="velvet" aria-labelledby="t-box"><div class="wrap">
+  <div class="mast"><h1 id="t-box">地下寶藏探險箱</h1><p>拉開抽屜，石頭裡藏著一整個地球。</p></div>
+  <div class="open">
+    <div>
+      <div class="scene" data-motion="wmot-specimen-loupe-peek">
+        <div class="pic">
+          <img src="assets/v2_hero_diorama.webp" alt="胡桃木抽屜裡的立體剪紙地層：火山、紫晶洞、峽谷瀑布、化石層和海蝕拱門">
+          <button class="pin" type="button" style="--px:27%;--py:39%" aria-pressed="true" aria-label="火山岩漿"><b>1</b></button>
+          <button class="pin" type="button" style="--px:39%;--py:66%" aria-pressed="false" aria-label="紫晶洞"><b>2</b></button>
+          <button class="pin" type="button" style="--px:43.5%;--py:42%" aria-pressed="false" aria-label="峽谷瀑布"><b>3</b></button>
+          <button class="pin" type="button" style="--px:60%;--py:66.5%" aria-pressed="false" aria-label="遠古化石層"><b>4</b></button>
+          <button class="pin" type="button" style="--px:77%;--py:45%" aria-pressed="false" aria-label="海蝕拱門"><b>5</b></button>
+        </div>
+        <p class="plaque" id="plaque" aria-live="polite"><em>火山岩漿</em><span>岩漿冷掉，變成火成岩</span></p>
+      </div>
+      <ul class="quests">
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/></svg><div><h3>集滿五大主題版面印章</h3><p>看鉛筆素描秘笈，把 5 張主題版面畫完收進活頁夾！</p></div></li>
+        <li><svg viewBox="0 0 40 38" style="--tc:#FF8A70" aria-hidden="true"><use href="#i-cut"/></svg><div><h3>四組百詞搶寶賽</h3><p>下禮拜先討論，再比哪組最先滿 100 個新單詞加分！</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <form class="desk signin" id="desk">
+        <h2>探險隊簽到台</h2>
+        <div class="teams" role="group" aria-label="選你的組別"><button class="team" type="button" data-team="1" style="--tc:#D49EFF" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第一組</span><span>紫晶隊</span></button><button class="team" type="button" data-team="2" style="--tc:#F2A649" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第二組</span><span>琥珀隊</span></button><button class="team" type="button" data-team="3" style="--tc:#5CD6A9" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第三組</span><span>孔雀石隊</span></button><button class="team" type="button" data-team="4" style="--tc:#66CBE0" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第四組</span><span>松石隊</span></button></div>
+        <div class="namebar"><input class="field" name="who" maxlength="10" autocomplete="off" aria-label="你的名字" placeholder="你的名字或小名"><button class="brass" type="submit">簽到</button></div>
+      </form>
+      <div class="rack">
+        <canvas id="tubes" role="img" aria-label="四組百晶玻璃管，每種下一個新單詞就掉一顆寶石"></canvas>
+        <ol><li style="--tc:#D49EFF"><b id="n1">0</b> / 100<br>紫晶隊</li><li style="--tc:#F2A649"><b id="n2">0</b> / 100<br>琥珀隊</li><li style="--tc:#5CD6A9"><b id="n3">0</b> / 100<br>孔雀石隊</li><li style="--tc:#66CBE0"><b id="n4">0</b> / 100<br>松石隊</li></ol>
+        <p>點玻璃管，搖一搖寶石</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="web" class="velvet" aria-labelledby="t-web" data-mech="mech-cartographic-inset-hierarchy"><div class="wrap">
+  <div class="webhead">
+    <div><h2 id="t-web">四大寶藏網</h2><p>按 ＋ 種下新單詞，你的隊伍就多一顆寶石。</p></div>
+    <div class="switch" role="group" aria-label="換一種看法"><button type="button" id="vTree" aria-pressed="true">大字樹卡</button><button type="button" id="vSky" aria-pressed="false">星盤地圖</button></div>
+  </div>
+  <div class="countdown" id="raceGate" role="status" aria-live="polite" hidden>
+    <div><strong id="gateTitle">明天中午 12:00 準時開搶！</strong><br><span id="gateSub">現在先逛主題版面、把秘密單詞記在紙上，倒數歸零立刻開種！</span></div>
+    <b id="gateClock">--:--:--</b>
+  </div>
+  <div id="tree">
+    <div class="cores" role="group" aria-label="四大核心"><button class="core" type="button" data-realm="mineral" style="--rc:#F2A649" aria-pressed="false"><svg viewBox="0 0 66 66" aria-hidden="true"><use href="#i-mineral"/></svg><b>礦石</b><small>亮晶晶的天然晶體</small></button><button class="core" type="button" data-realm="rock" style="--rc:#5CD6A9" aria-pressed="false"><svg viewBox="0 0 66 66" aria-hidden="true"><use href="#i-rock"/></svg><b>岩石</b><small>大地的骨頭</small></button><button class="core" type="button" data-realm="landform" style="--rc:#66CBE0" aria-pressed="false"><svg viewBox="0 0 66 66" aria-hidden="true"><use href="#i-landform"/></svg><b>地形</b><small>高山、河谷、海岸</small></button><button class="core" type="button" data-realm="fossil" style="--rc:#D49EFF" aria-pressed="false"><svg viewBox="0 0 66 66" aria-hidden="true"><use href="#i-fossil"/></svg><b>化石</b><small>遠古的時光膠囊</small></button></div>
+    <div class="spans" id="spans" role="group" aria-label="跨界黃金橋"></div>
+    <div class="tools">
+      <button class="ghost" type="button" id="seeAll">四區全看</button>
+      <button class="ghost" type="button" id="openAll">全部展開</button>
+      <button class="ghost" type="button" id="shutAll">收合看大綱</button>
+      <div class="finder"><input class="field" id="find" type="search" autocomplete="off" aria-label="找一個詞" placeholder="找一個詞，例如：恐龍"><div class="hits" id="hits" hidden></div></div>
+    </div>
+    <div id="realms"></div>
+  </div>
+  <div id="sky" hidden>
+    <div class="skybar" id="skybar"></div>
+    <div class="skybox"><svg id="stars" role="group" aria-label="四大星盤連線地圖"></svg></div>
+    <div class="sowbar" id="sowbar"><p>點一顆星，就能在它旁邊種下新單詞。</p></div>
+  </div>
+  <div class="bag">
+    <div class="bagtop"><h3>我們種下的新寶藏袋</h3>
+      <button class="ghost" type="button" id="bagCopy">複製文字清單</button>
+      <button class="ghost" type="button" id="bagSave">存下探險手帖檔</button>
+      <button class="ghost" type="button" id="bagOpen">打開隊友手帖檔</button>
+      <input type="file" id="bagFile" accept=".txt,text/plain" hidden>
+    </div>
+    <div id="bagList"></div>
+  </div>
+</div></section>
+<div class="lip" aria-hidden="true"></div>
+
+<section id="leaves" class="linen paperside" aria-labelledby="t-leaves"><div class="wrap">
+  <div class="webhead"><div><h2 id="t-leaves">五大主題版面</h2>
+  <p class="lead">拿出四孔紙和色鉛筆，照著秘笈畫。畫完一張，蓋一枚蠟封章。</p></div>
+  <div class="sheettools"><button class="pbtn" id="hideWords" type="button" aria-pressed="false">藏起示範字</button><button class="pbtn" id="enlarge" type="button" aria-pressed="false">放大素描</button></div></div>
+  <div class="tabs" role="tablist" aria-label="五大主題版面"><button class="tab" type="button" role="tab" id="tab1" aria-controls="leaf1" aria-selected="true" tabindex="0"><i></i>① 認識礦石</button><button class="tab" type="button" role="tab" id="tab2" aria-controls="leaf2" aria-selected="false" tabindex="-1"><i></i>② 明礬實驗</button><button class="tab" type="button" role="tab" id="tab3" aria-controls="leaf3" aria-selected="false" tabindex="-1"><i></i>③ 河流的力量</button><button class="tab" type="button" role="tab" id="tab4" aria-controls="leaf4" aria-selected="false" tabindex="-1"><i></i>④ 岩石的循環</button><button class="tab" type="button" role="tab" id="tab5" aria-controls="leaf5" aria-selected="false" tabindex="-1"><i></i>⑤ 主題網與元素</button></div>
+  <div class="leaf" id="leaf1" role="tabpanel" aria-labelledby="tab1" data-motion="wmot-story-slip-unfold">
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="leaftop"><div><h3>認識礦石</h3><ul class="todo"><li>四格各畫一顆礦石</li><li>橫線寫看到和摸到的</li><li>替它取一個小名</li></ul></div></div><button class="seal" type="button" aria-pressed="false" aria-label="畫完了，蓋上蠟封章" data-motion="wmot-passport-stamp-collect wmot-postmark-ink-press"><span class="slot">畫完蓋<br>礦石章</span><span class="wax"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/><text x="60" y="75" text-anchor="middle" font-size="45" font-weight="800" fill="#F7C9BC" stroke="#6B1A0E" stroke-width="1.4">礦</text></svg></span></button>
+  <div class="pair"><div class="leftcol"><div class="sheetbox">
+  <div class="sheet" style="--ar:4/3"><img src="assets/v2_sketch_01_mineral.webp" alt="四孔紙鉛筆素描：紫水晶、黑曜岩、拉長石、螢石和瑪瑙的四宮格" loading="lazy">
+    <div class="over"><b style="--x:51%;--y:49.9%;--s:3.1cqw">認識礦石</b><span class="ln" style="--x:13.0%;--y:8.0%;--w:23%"><em>紫水晶・半透明尖柱</em><em>摸起來冰涼滑順</em><em>小名：葡萄石</em></span><span class="ln" style="--x:66.0%;--y:7.9%;--w:23%"><em>黑曜岩・烏黑發亮</em><em>切面超滑，邊邊會利</em><em>小名：黑巧石</em></span><span class="ln" style="--x:13.0%;--y:52.5%;--w:23%"><em>拉長石・轉動閃藍綠</em><em>打磨面很滑順</em><em>小名：珠光石</em></span><span class="ln" style="--x:66.0%;--y:52.4%;--w:23%"><em>螢石翠綠・瑪瑙同心圓</em><em>平平滑滑，冰冰涼涼</em><em>小名：青蘋果、日出石</em></span></div><div class="veil"><img src="assets/m02_mineral_quartet.webp" alt="" loading="lazy"></div><div class="pull" aria-hidden="true"></div></div>
+  <div class="under"><label><span>素描</span><input type="range" class="veilrange" min="0" max="100" value="0" aria-label="拉開布簾看彩圖"><span>彩圖</span></label></div>
+  <ul class="crib"><li>紫水晶・半透明尖柱・葡萄石</li><li>黑曜岩・烏黑發亮・黑巧石</li><li>拉長石・轉動閃藍綠・珠光石</li><li>螢石翠綠，瑪瑙有同心圓</li></ul>
+</div></div><div class="stage3">
+  <h4>旋轉寶石盤</h4>
+  <div class="wheel" id="wheel">
+    <svg class="plate" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194" fill="#8C6B35"/><circle cx="200" cy="200" r="188" fill="#261A13"/><g stroke="#DDA84F" stroke-width="2"><path d="M200 14v16" transform="rotate(0 200 200)"/><path d="M200 14v9" transform="rotate(6 200 200)"/><path d="M200 14v9" transform="rotate(12 200 200)"/><path d="M200 14v9" transform="rotate(18 200 200)"/><path d="M200 14v9" transform="rotate(24 200 200)"/><path d="M200 14v16" transform="rotate(30 200 200)"/><path d="M200 14v9" transform="rotate(36 200 200)"/><path d="M200 14v9" transform="rotate(42 200 200)"/><path d="M200 14v9" transform="rotate(48 200 200)"/><path d="M200 14v9" transform="rotate(54 200 200)"/><path d="M200 14v16" transform="rotate(60 200 200)"/><path d="M200 14v9" transform="rotate(66 200 200)"/><path d="M200 14v9" transform="rotate(72 200 200)"/><path d="M200 14v9" transform="rotate(78 200 200)"/><path d="M200 14v9" transform="rotate(84 200 200)"/><path d="M200 14v16" transform="rotate(90 200 200)"/><path d="M200 14v9" transform="rotate(96 200 200)"/><path d="M200 14v9" transform="rotate(102 200 200)"/><path d="M200 14v9" transform="rotate(108 200 200)"/><path d="M200 14v9" transform="rotate(114 200 200)"/><path d="M200 14v16" transform="rotate(120 200 200)"/><path d="M200 14v9" transform="rotate(126 200 200)"/><path d="M200 14v9" transform="rotate(132 200 200)"/><path d="M200 14v9" transform="rotate(138 200 200)"/><path d="M200 14v9" transform="rotate(144 200 200)"/><path d="M200 14v16" transform="rotate(150 200 200)"/><path d="M200 14v9" transform="rotate(156 200 200)"/><path d="M200 14v9" transform="rotate(162 200 200)"/><path d="M200 14v9" transform="rotate(168 200 200)"/><path d="M200 14v9" transform="rotate(174 200 200)"/><path d="M200 14v16" transform="rotate(180 200 200)"/><path d="M200 14v9" transform="rotate(186 200 200)"/><path d="M200 14v9" transform="rotate(192 200 200)"/><path d="M200 14v9" transform="rotate(198 200 200)"/><path d="M200 14v9" transform="rotate(204 200 200)"/><path d="M200 14v16" transform="rotate(210 200 200)"/><path d="M200 14v9" transform="rotate(216 200 200)"/><path d="M200 14v9" transform="rotate(222 200 200)"/><path d="M200 14v9" transform="rotate(228 200 200)"/><path d="M200 14v9" transform="rotate(234 200 200)"/><path d="M200 14v16" transform="rotate(240 200 200)"/><path d="M200 14v9" transform="rotate(246 200 200)"/><path d="M200 14v9" transform="rotate(252 200 200)"/><path d="M200 14v9" transform="rotate(258 200 200)"/><path d="M200 14v9" transform="rotate(264 200 200)"/><path d="M200 14v16" transform="rotate(270 200 200)"/><path d="M200 14v9" transform="rotate(276 200 200)"/><path d="M200 14v9" transform="rotate(282 200 200)"/><path d="M200 14v9" transform="rotate(288 200 200)"/><path d="M200 14v9" transform="rotate(294 200 200)"/><path d="M200 14v16" transform="rotate(300 200 200)"/><path d="M200 14v9" transform="rotate(306 200 200)"/><path d="M200 14v9" transform="rotate(312 200 200)"/><path d="M200 14v9" transform="rotate(318 200 200)"/><path d="M200 14v9" transform="rotate(324 200 200)"/><path d="M200 14v16" transform="rotate(330 200 200)"/><path d="M200 14v9" transform="rotate(336 200 200)"/><path d="M200 14v9" transform="rotate(342 200 200)"/><path d="M200 14v9" transform="rotate(348 200 200)"/><path d="M200 14v9" transform="rotate(354 200 200)"/></g><circle cx="200" cy="200" r="112" fill="#13201C" stroke="#DDA84F" stroke-width="3"/><path d="M186 0h28l-14 20z" fill="#FFE0A0"/></svg>
+    <div class="orbit"><button class="gem" type="button" style="--gx:0.00;--gy:-41.00" aria-pressed="true" aria-label="紫水晶"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#9B6DD6" d="M37 6l12 14v40H25V20z"/><path fill="#ffffff" fill-opacity=".45" d="M37 6v54H25V20z"/><path fill="#9B6DD6" d="M20 26l8 8v28H12V36z"/><path fill="#0b0f14" fill-opacity=".25" d="M37 6l12 14v40h-6V22z"/><path fill="#9B6DD6" d="M55 24l9 12v26H47V34z"/><path fill="#ffffff" fill-opacity=".3" d="M55 24v38h-8V34zM20 26v36h-8V36z"/></svg></button><button class="gem" type="button" style="--gx:35.51;--gy:-20.50" aria-pressed="false" aria-label="黑曜岩"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#4B5668" d="M10 40L22 14l24-6 18 20-4 28-26 10z"/><path fill="#0b0f14" fill-opacity=".5" d="M10 40l24 26 26-10-14-20z"/><path fill="#ffffff" fill-opacity=".55" d="M22 14l24-6-8 16-14 4z"/><path fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2" d="M22 44q8-14 24-12M26 52q8-12 24-12"/></svg></button><button class="gem" type="button" style="--gx:35.51;--gy:20.50" aria-pressed="false" aria-label="拉長石"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#4A5A5E" d="M8 40Q10 16 38 14t30 24-28 26T8 40z"/><path fill="#3B8DA8" d="M16 38q6-16 24-16t18 16-22 16-20-16z"/><path fill="#35C6B4" d="M22 34l14-10 6 14-12 8z"/><path fill="#D9C24E" fill-opacity=".85" d="M42 38l10-10 6 10-10 10z"/></svg></button><button class="gem" type="button" style="--gx:0.00;--gy:41.00" aria-pressed="false" aria-label="螢石"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#3E9C7B" d="M37 6l29 31-29 31L8 37z"/><path fill="#ffffff" fill-opacity=".5" d="M37 6v36L8 37z"/><path fill="#ffffff" fill-opacity=".2" d="M37 6l29 31-29 5z"/><path fill="#0b0f14" fill-opacity=".35" d="M37 68V42l29-5z"/></svg></button><button class="gem" type="button" style="--gx:-35.51;--gy:20.50" aria-pressed="false" aria-label="紅瑪瑙"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#7A4A36" d="M8 40Q8 14 36 12t30 24-26 28T8 40z"/><ellipse cx="37" cy="38" rx="25" ry="21" fill="#D4623E"/><ellipse cx="37" cy="38" rx="19" ry="15.5" fill="#F6CFA6"/><ellipse cx="37" cy="38" rx="14" ry="11" fill="#D4623E"/><ellipse cx="37" cy="38" rx="8" ry="6" fill="#FBE6CE"/></svg></button><button class="gem" type="button" style="--gx:-35.51;--gy:-20.50" aria-pressed="false" aria-label="粉晶"><svg viewBox="0 0 74 74" aria-hidden="true"><path fill="#D98CA3" d="M12 24L30 9l24 4 12 22-12 26-28 4L8 46z"/><path fill="#ffffff" fill-opacity=".5" d="M12 24L30 9l6 20-14 12z"/><path fill="#ffffff" fill-opacity=".25" d="M30 9l24 4-18 16z"/><path fill="#0b0f14" fill-opacity=".18" d="M66 35L54 61l-28 4 14-24z"/></svg></button></div>
+    <svg class="bigone" viewBox="-110 -110 220 220" role="img" aria-label="中央的大寶石，可以用手指轉"><g id="bigGem"></g></svg>
+  </div>
+  <p class="says" id="gemName" aria-live="polite">紫水晶</p>
+  <ul class="tri"><li><b>眼睛看</b><span id="gLook"></span></li><li><b>手摸摸</b><span id="gFeel"></span></li><li><b>取小名</b><span id="gNick"></span></li></ul>
+</div></div>
+</div>
+<div class="leaf" id="leaf2" role="tabpanel" aria-labelledby="tab2" data-motion="wmot-story-slip-unfold" hidden>
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="leaftop"><div><h3>明礬實驗</h3><ul class="todo"><li>上排畫晶體和大小</li><li>下排畫瓶子裡的樣子</li><li>最後一欄留給新紀錄</li></ul></div></div><button class="seal" type="button" aria-pressed="false" aria-label="畫完了，蓋上蠟封章" data-motion="wmot-passport-stamp-collect wmot-postmark-ink-press"><span class="slot">畫完蓋<br>晶體章</span><span class="wax"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/><text x="60" y="75" text-anchor="middle" font-size="45" font-weight="800" fill="#F7C9BC" stroke="#6B1A0E" stroke-width="1.4">晶</text></svg></span></button>
+  <div class="pair"><div class="leftcol"><div class="sheetbox">
+  <div class="sheet" style="--ar:4/3"><img src="assets/v2_sketch_02_alum.webp" alt="四孔紙鉛筆素描：明礬晶體一次比一次大，下面是三個培養瓶" loading="lazy">
+    <div class="over"><b style="--x:50.4%;--y:10.2%;--s:4cqw">明礬實驗</b><span class="fact" style="--x:20.6%;--y:20.6%">9/17・4×5 mm</span><span class="fact" style="--x:41.4%;--y:20.6%">9/29・5×6 mm</span><span class="fact" style="--x:62.2%;--y:20.6%">11/20・15 mm</span><span class="fact" style="--x:83.0%;--y:20.6%">連假新紀錄</span></div><div class="veil"><img src="assets/m03_alum_crystals.webp" alt="" loading="lazy"></div><div class="pull" aria-hidden="true"></div></div>
+  <div class="under"><label><span>素描</span><input type="range" class="veilrange" min="0" max="100" value="0" aria-label="拉開布簾看彩圖"><span>彩圖</span></label></div>
+  <ul class="crib"><li>9/17 量到 4×5 mm</li><li>9/29 量到 5×6 mm</li><li>11/20 長到 15 mm</li><li>最後一欄寫連假新紀錄</li></ul>
+</div></div><div class="stage3">
+  <h4>明礬養晶縮時懷錶</h4>
+  <div class="lab">
+    <svg id="jar" viewBox="40 24 280 300" role="img" aria-label="玻璃培養瓶，棉線上的明礬晶體會跟著日子長大"><g id="jarBody">
+      <path d="M66 100Q66 84 84 78V60H216V78Q234 84 234 100V288Q234 314 208 314H92Q66 314 66 288z" fill="#33434C"/>
+      <path id="water" fill="#4FA3AE" fill-opacity=".62" d=""/><path id="skin" fill="none" stroke="#D9F6F8" stroke-width="2.5" d=""/>
+      <g id="glint" fill="none" stroke="#E6FBFD" stroke-width="2.5" stroke-linecap="round"><path d="M96 0q12-6 24 0"/><path d="M176 0q14-6 28 0"/><path d="M90 0q10-5 20 0"/><path d="M182 0q12-6 24 0"/></g>
+      <path id="thread" stroke="#F4EFE4" stroke-width="2.6" fill="none" d=""/><g id="sand"></g><g id="fuzz"></g><g id="xtal"></g>
+      <path d="M66 100Q66 84 84 78V60H216V78Q234 84 234 100V288Q234 314 208 314H92Q66 314 66 288z" fill="none" stroke="#CFE6EA" stroke-width="4"/>
+      <path d="M80 66H220M80 73H220" stroke="#CFE6EA" stroke-width="3"/><path d="M78 108V270M86 112V210" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 38H250V50H50z" fill="#C99A5E" stroke="#6B4427" stroke-width="2"/><path d="M144 34h12v20h-12z" fill="#F4EFE4"/></g>
+      <g stroke="#DDA84F" stroke-width="2"><path d="M262 268.0h16"/><path d="M262 259.9h8"/><path d="M262 251.9h8"/><path d="M262 243.8h8"/><path d="M262 235.7h8"/><path d="M262 227.7h16"/><path d="M262 219.6h8"/><path d="M262 211.6h8"/><path d="M262 203.5h8"/><path d="M262 195.4h8"/><path d="M262 187.4h16"/><path d="M262 179.3h8"/><path d="M262 171.2h8"/><path d="M262 163.2h8"/><path d="M262 155.1h8"/><path d="M262 147.0h16"/></g><g fill="#F2C675" font-size="13" font-weight="700"><text x="284" y="272.0">0</text><text x="284" y="231.7">5</text><text x="284" y="191.4">10</text><text x="284" y="151.0">15</text></g><text x="262" y="292" fill="#F2C675" font-size="13" font-weight="700">mm</text>
+    </svg>
+    <div class="readout">
+      <svg viewBox="0 0 120 136" aria-hidden="true"><path d="M54 2h12v12H54z" fill="#DDA84F"/><circle cx="60" cy="72" r="58" fill="#8C6B35"/><circle cx="60" cy="72" r="54" fill="#DDA84F"/><circle cx="60" cy="72" r="46" fill="#F7F3E9"/><g stroke="#261A13" stroke-width="3" transform="translate(0 16)"></g><g stroke="#261A13" stroke-width="3"><path d="M60 14v10" transform="rotate(0 60 72)"/><path d="M60 16v5" transform="rotate(30 60 72)"/><path d="M60 16v5" transform="rotate(60 60 72)"/><path d="M60 14v10" transform="rotate(90 60 72)"/><path d="M60 16v5" transform="rotate(120 60 72)"/><path d="M60 16v5" transform="rotate(150 60 72)"/><path d="M60 14v10" transform="rotate(180 60 72)"/><path d="M60 16v5" transform="rotate(210 60 72)"/><path d="M60 16v5" transform="rotate(240 60 72)"/><path d="M60 14v10" transform="rotate(270 60 72)"/><path d="M60 16v5" transform="rotate(300 60 72)"/><path d="M60 16v5" transform="rotate(330 60 72)"/></g><path id="tick" d="M57 80L60 34l3 46z" fill="#A8321F"/><circle cx="60" cy="72" r="6" fill="#261A13"/></svg>
+      <span id="dayN">第 1 天</span><b id="mmN">4 mm</b>
+    </div>
+  </div>
+  <div class="slide"><span>第 1 天</span><input type="range" id="day" min="1" max="60" value="1" aria-label="撥動日子"><span>第 60 天</span></div>
+  <p class="hint" id="alumSay" aria-live="polite"></p>
+  <div class="sbtns"><button class="sbtn cool" type="button" data-fast="0" aria-pressed="true">靜靜慢冷</button><button class="sbtn cool" type="button" data-fast="1" aria-pressed="false">搖晃急冷</button><button class="sbtn" type="button" id="dayGo">讓時間自己走</button></div>
+</div></div>
+</div>
+<div class="leaf" id="leaf3" role="tabpanel" aria-labelledby="tab3" data-motion="wmot-story-slip-unfold" hidden>
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="leaftop"><div><h3>河流的侵蝕、搬運、堆積</h3><ul class="todo"><li>左邊寫慢流和急流</li><li>右上畫瀑布到河口</li><li>右下畫彎彎的河</li></ul></div></div><button class="seal" type="button" aria-pressed="false" aria-label="畫完了，蓋上蠟封章" data-motion="wmot-passport-stamp-collect wmot-postmark-ink-press"><span class="slot">畫完蓋<br>河流章</span><span class="wax"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/><text x="60" y="75" text-anchor="middle" font-size="45" font-weight="800" fill="#F7C9BC" stroke="#6B1A0E" stroke-width="1.4">河</text></svg></span></button>
+  <div class="pair"><div class="leftcol"><div class="sheetbox">
+  <div class="sheet" style="--ar:4/3"><img src="assets/v2_sketch_03_river.webp" alt="四孔紙鉛筆素描：瀑布流到河口的剖面，和彎彎的曲流" loading="lazy">
+    <div class="over"><b style="--x:25.2%;--y:14.3%;--s:2.3cqw">河流的侵蝕・搬運・堆積</b><span class="ln" style="--x:12.2%;--y:20.3%;--w:26%;--lh:2.49cqw"><em>水流很慢：</em><em>細沙慢慢沉下來</em><em>河床一點一點變高</em></span><span class="ln" style="--x:16.0%;--y:53.0%;--w:23%;--lh:2.49cqw"><em>水流很急：</em><em>水花濺起，沖刷兩岸</em><em>石頭滾著往下游跑</em></span><span class="fact" style="--x:67.5%;--y:75.0%">高處瀑布沖刷大石頭</span><span class="fact" style="--x:67.5%;--y:78.6%">河口堆積泥沙和玉石</span></div><div class="veil"><img src="assets/m04_river_erosion.webp" alt="" loading="lazy"></div><div class="pull" aria-hidden="true"></div></div>
+  <div class="under"><label><span>素描</span><input type="range" class="veilrange" min="0" max="100" value="0" aria-label="拉開布簾看彩圖"><span>彩圖</span></label></div>
+  <ul class="crib"><li>水流很慢：細沙慢慢沉下來</li><li>水流很急：水花濺起，沖刷兩岸</li><li>河口堆積泥沙和玉石</li></ul>
+</div></div><div class="stage3" id="flumeBox">
+  <h4>快慢水流沖刷槽</h4>
+  <canvas class="flume" id="flume" role="img" aria-label="水槽裡有細沙、卵石、大石頭和玉石，水越急跑得越快"></canvas>
+  <div class="slide"><span>小溪慢流</span><input type="range" class="rod" id="flow" min="0" max="100" value="20" aria-label="推動水流"><span>暴雨急流</span></div>
+  <p class="hint" id="flowSay" aria-live="polite"></p>
+  <svg viewBox="0 0 600 214" role="img" aria-label="彎彎的河：外側被沖刷，內側堆出沙洲">
+    <path d="M0 0H600V214H0z" fill="#5E7350"/><path d="M40 30l8-14 8 14zM240 188l8-14 8 14zM330 26l8-14 8 14zM548 190l8-14 8 14zM150 24l7-12 7 12zM430 194l7-12 7 12z" fill="#3F5538"/>
+    <path id="bars" fill="#EBC777" stroke="#2F6FA3" stroke-width="3.5" d=""/><path id="river" fill="#4FA9C4" d=""/>
+    <path id="current" fill="none" stroke="#DFF7FB" stroke-width="3" stroke-linecap="round" stroke-dasharray="18 28" d=""/>
+    <path id="cuts" fill="none" stroke="#C8392B" stroke-linecap="round" d=""/>
+    <g id="bendJade"><path d="M-9-3L-2-9 8-5 9 4 0 9-8 5z" fill="#1F8A58" stroke="#C9F2DD" stroke-width="2"/><path d="M-9-3L-2-9 8-5 9 4 0 9-8 5z" fill="#1F8A58" stroke="#C9F2DD" stroke-width="2"/><path d="M-9-3L-2-9 8-5 9 4 0 9-8 5z" fill="#1F8A58" stroke="#C9F2DD" stroke-width="2"/><path d="M-9-3L-2-9 8-5 9 4 0 9-8 5z" fill="#1F8A58" stroke="#C9F2DD" stroke-width="2"/></g>
+  </svg>
+  <ul class="bendkey" style="margin-top:10px"><li style="--k:#E0604F">凹岸：越沖越深</li><li style="--k:#EBC777">凸岸：堆沙和玉石</li></ul>
+</div></div>
+</div>
+<div class="leaf" id="leaf4" role="tabpanel" aria-labelledby="tab4" data-motion="wmot-story-slip-unfold" hidden>
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="leaftop"><div><h3>岩石的循環</h3><ul class="todo"><li>中間畫五種地底構造</li><li>左下畫循環箭頭</li><li>右下收集六顆小礦石</li></ul></div></div><button class="seal" type="button" aria-pressed="false" aria-label="畫完了，蓋上蠟封章" data-motion="wmot-passport-stamp-collect wmot-postmark-ink-press"><span class="slot">畫完蓋<br>岩石章</span><span class="wax"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/><text x="60" y="75" text-anchor="middle" font-size="45" font-weight="800" fill="#F7C9BC" stroke="#6B1A0E" stroke-width="1.4">岩</text></svg></span></button>
+  <div class="pair even"><div class="leftcol"><div class="sheetbox">
+  <div class="sheet" style="--ar:16/9"><img src="assets/v2_sketch_04_rock.webp" alt="四孔紙鉛筆素描：火山、地塹、山脈和中洋脊的地底剖面" loading="lazy">
+    <div class="over"><b style="--x:50%;--y:15.6%;--s:3.2cqw">岩石的循環</b><span class="flag" style="--x:17.6%;--y:19.5%">大型火成岩地<small>Large Igneous</small><small>Province</small></span><span class="flag" style="--x:32.8%;--y:34.5%">克拉通<small>Craton</small></span><span class="flag" style="--x:45.8%;--y:32.5%">張裂地殼<small>Horst 地壘</small><small>Graben 地塹</small></span><span class="flag" style="--x:63.5%;--y:31%">造山帶<small>Orogen</small></span><span class="flag" style="--x:84.4%;--y:37%">中洋脊<small>Mid-ocean Ridge</small></span><span class="wee" style="--x:51.3%;--y:88.9%">赤鐵礦</span><span class="wee" style="--x:58.5%;--y:88.9%">青金石</span><span class="wee" style="--x:65.7%;--y:88.9%">黑曜岩</span><span class="wee" style="--x:72.8%;--y:88.9%">花崗岩</span><span class="wee" style="--x:80.0%;--y:88.9%">綠松石</span><span class="wee" style="--x:87.1%;--y:88.9%">粉晶</span></div><div class="veil"><img src="assets/m05_tectonic_rock_cycle.webp" alt="" loading="lazy"></div><div class="pull" aria-hidden="true"></div></div>
+  <div class="under"><label><span>素描</span><input type="range" class="veilrange" min="0" max="100" value="0" aria-label="拉開布簾看彩圖"><span>彩圖</span></label></div>
+  <ul class="crib"><li>大型火成岩地｜克拉通｜張裂地殼</li><li>造山帶｜中洋脊</li><li>赤鐵礦、青金石、黑曜岩、花崗岩、綠松石、粉晶</li></ul>
+</div><div class="stage3 dialbox">
+  <div class="dialrow">
+    <div class="dial" role="group" aria-label="岩石循環轉盤">
+      <svg viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="95" fill="#2B3540"/><g fill="none" stroke="#DDA84F" stroke-width="5"><path d="M150 34A95 95 0 0 1 216 100" transform="rotate(0 125 125)"/><path d="M208 92l9 12 6-14z" fill="#DDA84F" stroke="none" transform="rotate(0 125 125)"/><path d="M150 34A95 95 0 0 1 216 100" transform="rotate(90 125 125)"/><path d="M208 92l9 12 6-14z" fill="#DDA84F" stroke="none" transform="rotate(90 125 125)"/><path d="M150 34A95 95 0 0 1 216 100" transform="rotate(180 125 125)"/><path d="M208 92l9 12 6-14z" fill="#DDA84F" stroke="none" transform="rotate(180 125 125)"/><path d="M150 34A95 95 0 0 1 216 100" transform="rotate(270 125 125)"/><path d="M208 92l9 12 6-14z" fill="#DDA84F" stroke="none" transform="rotate(270 125 125)"/></g><g class="needle"><path d="M125 52l12 62h-24z" fill="#DDA84F"/><path d="M125 176l7-40h-14z" fill="#8C6B35"/></g><circle cx="125" cy="125" r="17" fill="#8C6B35" stroke="#FFE0A0" stroke-width="3"/></svg>
+      <button type="button" data-act="4" style="--x:50%;--y:9%;--c:#FF9A5C" aria-pressed="false">岩漿</button><button type="button" data-act="1" style="--x:85%;--y:50%;--c:#F2A649" aria-pressed="true">火成岩</button><button type="button" data-act="2" style="--x:50%;--y:91%;--c:#5CD6A9" aria-pressed="false">沉積岩</button><button type="button" data-act="3" style="--x:15%;--y:50%;--c:#D49EFF" aria-pressed="false">變質岩</button>
+    </div>
+    <ul class="ways"><li data-way="1">岩漿冷掉 → 火成岩</li><li data-way="2">碎石壓緊 → 沉積岩</li><li data-way="3">又熱又擠 → 變質岩</li><li data-way="4">燙到熔化 → 岩漿</li></ul>
+  </div>
+</div></div><div class="stage3">
+  <h4>立體剪紙三岩劇場</h4>
+  <div class="show"><svg id="theatre" viewBox="0 0 600 360" role="img" aria-label="剪紙舞台：火山噴發、風雨壓緊、地底擠壓"></svg></div>
+  <div class="sbtns"><button class="sbtn scene-go" type="button" data-act="1" aria-pressed="true">火山噴發</button><button class="sbtn scene-go" type="button" data-act="2" aria-pressed="false">風雨壓緊</button><button class="sbtn scene-go" type="button" data-act="3" aria-pressed="false">地底擠壓</button></div>
+  <p class="rockout" id="rockOut" aria-live="polite"></p>
+</div></div>
+</div>
+<div class="leaf" id="leaf5" role="tabpanel" aria-labelledby="tab5" data-motion="wmot-story-slip-unfold" hidden>
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="leaftop"><div><h3>四大主題網與元素尋寶</h3><ul class="todo"><li>先畫四個大圈圈</li><li>從圈圈長出分支</li><li>用彩帶把四區連起來</li></ul></div></div><button class="seal" type="button" aria-pressed="false" aria-label="畫完了，蓋上蠟封章" data-motion="wmot-passport-stamp-collect wmot-postmark-ink-press"><span class="slot">畫完蓋<br>寶網章</span><span class="wax"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-seal"/><text x="60" y="75" text-anchor="middle" font-size="45" font-weight="800" fill="#F7C9BC" stroke="#6B1A0E" stroke-width="1.4">網</text></svg></span></button>
+  <div style="margin-top:14px"><div class="sheetbox">
+  <div class="sheet" style="--ar:16/9"><img src="assets/v2_sketch_05_web.webp" alt="四孔折頁紙素描：礦石、岩石、地形、化石四個大圈用彩帶相連" loading="lazy">
+    <div class="over"><b style="--x:34.0%;--y:30.8%;--s:3.3cqw">礦石</b><b style="--x:68.2%;--y:30.6%;--s:3.3cqw">岩石</b><b style="--x:33.9%;--y:70.0%;--s:3.3cqw">化石</b><b style="--x:68.8%;--y:69.0%;--s:3.3cqw">地形</b></div></div>
+  
+  <ul class="crib"><li>四個大圈：礦石、岩石、地形、化石</li></ul>
+</div><div class="stage3 elem">
+  <h4>發光礦石點亮元素石板</h4>
+  <div class="ores" role="group" aria-label="選一顆礦石"><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#BFD9E6" d="M32 3l11 12v41H21V15z"/><path fill="#F4FBFF" d="M32 3v53H21V15z"/><path fill="#8FB4C6" d="M43 15v41h-6V18z"/><path fill="#D7E9F1" d="M14 24l8 8v24H8V32zM52 26l7 9v21H44V34z"/></svg>水晶<small>SiO₂</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#DDF0F3" d="M32 3l26 26-26 26L6 29z"/><path fill="#FFFFFF" d="M32 3v30L6 29z"/><path fill="#9CC4CD" d="M32 55V33l26-4z"/></svg>明礬<small>KAl(SO₄)₂</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#C79A34" d="M10 18l18-8 18 6v24l-18 9-18-8z"/><path fill="#F5DA7C" d="M10 18l18-8 18 6-18 8z"/><path fill="#8E6A1E" d="M28 24l18-8v24l-18 9z"/><path fill="#E0B94E" d="M40 34l10-4 9 4v14l-9 5-10-5z"/><path fill="#FBE9A6" d="M40 34l10-4 9 4-9 4z"/></svg>黃鐵礦<small>FeS₂</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#E9E5DC" d="M6 40L14 16 36 8l20 12 3 22-20 12H16z"/><path fill="none" stroke="#9BA3A0" stroke-width="3" d="M10 34q14-14 24-6t24-6M12 46q16-12 26-5t20-7"/><path fill="#fff" fill-opacity=".7" d="M14 16l22-8-6 10-14 6z"/></svg>大理岩<small>CaCO₃</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#3E9C7B" d="M32 3l26 26-26 26L6 29z"/><path fill="#9FE3C8" d="M32 3v30L6 29z"/><path fill="#1F6B50" d="M32 55V33l26-4z"/></svg>螢石<small>CaF₂</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#1C7A55" d="M6 34Q6 10 32 8t27 22-24 26T6 34z"/><g fill="none" stroke="#7FE0B4" stroke-width="3"><ellipse cx="25" cy="30" rx="13" ry="11"/><ellipse cx="25" cy="30" rx="6" ry="5"/><path d="M42 18q12 12 2 28M48 16q14 14 3 30"/></g></svg>孔雀石<small>Cu₂CO₃(OH)₂</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#F0DCD6" d="M12 18l20-10 20 10v24L32 53 12 42z"/><path fill="#fff" d="M12 18l20-10 20 10-20 10z"/><path fill="#D6B5AC" d="M32 28l20-10v24L32 53z"/></svg>岩鹽<small>NaCl</small></button><button class="ore" type="button" aria-pressed="false"><svg viewBox="0 0 64 58" aria-hidden="true"><path fill="#B3241C" d="M8 42l8-22 16-12 16 8 10 24-14 14H20z"/><path fill="#EE6A54" d="M16 20l16-12 2 18-14 8z"/><path fill="#7C130E" d="M34 26l14-10 10 24-14 14z"/><path fill="#D64132" d="M20 34l14-8 10 28H20z"/></svg>辰砂<small>HgS</small></button></div>
+  <div class="slab"><div class="cell" data-el="H"><small>1</small><b>H</b><span>氫</span></div><div class="cell" data-el="C"><small>6</small><b>C</b><span>碳</span></div><div class="cell" data-el="O"><small>8</small><b>O</b><span>氧</span></div><div class="cell" data-el="F"><small>9</small><b>F</b><span>氟</span></div><div class="cell" data-el="Na"><small>11</small><b>Na</b><span>鈉</span></div><div class="cell" data-el="Al"><small>13</small><b>Al</b><span>鋁</span></div><div class="cell" data-el="Si"><small>14</small><b>Si</b><span>矽</span></div><div class="cell" data-el="S"><small>16</small><b>S</b><span>硫</span></div><div class="cell" data-el="Cl"><small>17</small><b>Cl</b><span>氯</span></div><div class="cell" data-el="K"><small>19</small><b>K</b><span>鉀</span></div><div class="cell" data-el="Ca"><small>20</small><b>Ca</b><span>鈣</span></div><div class="cell" data-el="Fe"><small>26</small><b>Fe</b><span>鐵</span></div><div class="cell" data-el="Cu"><small>29</small><b>Cu</b><span>銅</span></div><div class="cell" data-el="Hg"><small>80</small><b>Hg</b><span>汞</span></div></div>
+  <div class="found" id="found" aria-live="polite"></div>
+</div></div>
+</div>
+  <p class="finale" id="finale" hidden>五枚蠟封全部收齊，你是地下寶藏探險家！</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>諾瓦中年級・連假地質踏查</p></div></footer>
+
+<dialog id="ask" aria-labelledby="t-ask"><form class="signin" id="askForm">
+  <h2 id="t-ask">先簽到，寶石才知道是誰的</h2>
+  <div class="teams" role="group" aria-label="你是哪一組"><button class="team" type="button" data-team="1" style="--tc:#D49EFF" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第一組</span><span>紫晶隊</span></button><button class="team" type="button" data-team="2" style="--tc:#F2A649" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第二組</span><span>琥珀隊</span></button><button class="team" type="button" data-team="3" style="--tc:#5CD6A9" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第三組</span><span>孔雀石隊</span></button><button class="team" type="button" data-team="4" style="--tc:#66CBE0" aria-pressed="false"><svg viewBox="0 0 40 38" aria-hidden="true"><use href="#i-cut"/></svg><span>第四組</span><span>松石隊</span></button></div>
+  <div class="namebar"><input class="field" name="who" maxlength="10" autocomplete="off" aria-label="名字" placeholder="你的名字或小名"><button class="brass" type="submit">出發</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="application/json" id="treasure-data">{"teams":{"1":{"n":"第一組","g":"紫晶隊","c":"#D49EFF"},"2":{"n":"第二組","g":"琥珀隊","c":"#F2A649"},"3":{"n":"第三組","g":"孔雀石隊","c":"#5CD6A9"},"4":{"n":"第四組","g":"松石隊","c":"#66CBE0"}},"realms":[{"id":"m-root","realm":"mineral","label":"礦石","spark":"閃閃發亮的天然晶體寶藏！點任何分支種下你發現的新單詞","cx":-620,"cy":-280,"children":[{"id":"m-app","label":"外觀","spark":"眼睛看得到的顏色、亮光與花紋","children":[{"id":"m-luster","label":"光澤","children":[{"id":"m-color","label":"顏色"},{"id":"m-reflect","label":"反光"},{"id":"m-trans","label":"透明"},{"id":"m-fluor","label":"螢光"}]},{"id":"m-grain","label":"顆粒","children":[{"id":"m-grain-size","label":"粗細"},{"id":"m-gravel","label":"礫"},{"id":"m-sand","label":"砂"},{"id":"m-mud","label":"泥"}]},{"id":"m-hollow","label":"空心","children":[{"id":"m-geode","label":"晶洞"},{"id":"m-vesicle","label":"氣孔"},{"id":"m-pumice","label":"浮石"}]},{"id":"m-pattern","label":"紋路","children":[{"id":"m-stripe","label":"條紋"},{"id":"m-concentric","label":"同心圓"},{"id":"m-spot","label":"斑點"}]},{"id":"m-touch","label":"觸感","children":[{"id":"m-smooth","label":"光滑"},{"id":"m-rough","label":"粗糙"},{"id":"m-cool","label":"冰涼"},{"id":"m-powder","label":"掉粉"}]},{"id":"m-shape","label":"形狀","children":[{"id":"m-size","label":"大小"},{"id":"m-sharp","label":"尖"},{"id":"m-blunt","label":"鈍"}]},{"id":"m-crack","label":"裂縫"}]},{"id":"m-use","label":"功用","spark":"生活與科技裡的礦石魔法","children":[{"id":"m-sci","label":"科學","children":[{"id":"m-ind","label":"工業"},{"id":"m-energy-use","label":"能源"},{"id":"m-chip","label":"晶片"}]},{"id":"m-life","label":"生活","children":[{"id":"m-build","label":"建築"},{"id":"m-food","label":"食物"},{"id":"m-med","label":"醫藥"}]},{"id":"m-collect","label":"收藏","children":[{"id":"m-museum","label":"博物館"},{"id":"m-specimen","label":"標本"},{"id":"m-naming","label":"命名"}]},{"id":"m-trade","label":"交易"},{"id":"m-religion","label":"宗教"}]},{"id":"m-comp","label":"組成","spark":"七種排隊形狀與元素密碼","children":[{"id":"m-sys","label":"晶系","children":[{"id":"m-sys-iso","label":"等軸"},{"id":"m-sys-tet","label":"四方"},{"id":"m-sys-hex","label":"六方"},{"id":"m-sys-tri","label":"三方"},{"id":"m-sys-ort","label":"斜方"},{"id":"m-sys-mon","label":"單斜"},{"id":"m-sys-trc","label":"三斜"}]},{"id":"m-habit","label":"晶癖","children":[{"id":"m-hab-cube","label":"立方"},{"id":"m-hab-oct","label":"八面體"},{"id":"m-hab-col","label":"柱狀"},{"id":"m-hab-ndl","label":"針狀"},{"id":"m-hab-den","label":"樹枝狀"}]},{"id":"m-chem","label":"化學","children":[{"id":"m-elem","label":"元素","children":[{"id":"m-poison","label":"毒"}]},{"id":"m-family","label":"家族"}]},{"id":"m-sound","label":"聲音","children":[{"id":"m-inst","label":"樂器"}]}]},{"id":"m-meas","label":"測量","spark":"秤重量、測硬度、看長大速度","children":[{"id":"m-vol","label":"體積","children":[{"id":"m-lwh","label":"長寬高"},{"id":"m-disp","label":"排水法"}]},{"id":"m-weight","label":"重量","children":[{"id":"m-scale","label":"秤重"},{"id":"m-unit","label":"單位","children":[{"id":"m-gram","label":"公克"},{"id":"m-carat","label":"克拉"}]}]},{"id":"m-dens","label":"密度","children":[{"id":"m-float","label":"浮沉"}]},{"id":"m-hard","label":"硬度","children":[{"id":"m-mohs","label":"莫氏"}]},{"id":"m-time","label":"時間","children":[{"id":"m-fast","label":"快","children":[{"id":"m-snow","label":"雪花"},{"id":"m-alum","label":"明礬"}]},{"id":"m-slow","label":"慢","children":[{"id":"m-quartz-slow","label":"水晶"}]},{"id":"m-instant","label":"瞬間","children":[{"id":"m-glass","label":"玻璃"}]}]},{"id":"m-energy","label":"能量","children":[{"id":"m-cond","label":"導電"},{"id":"m-mag","label":"磁性"},{"id":"m-rad","label":"輻射"}]}]},{"id":"m-origin","label":"成因","spark":"礦石誕生的地方，直接連通岩石與化石！","children":[{"id":"m-hydro","label":"熱液","children":[{"id":"m-vein","label":"礦脈"}]},{"id":"m-bio","label":"生物","children":[{"id":"m-fossil-link","label":"化石"}]},{"id":"m-weather","label":"風化"},{"id":"m-space","label":"太空","children":[{"id":"m-meteor-m","label":"隕石"}]}]}]},{"id":"r-root","realm":"rock","label":"岩石","spark":"大地骨頭與億萬年的地球記憶","cx":620,"cy":-280,"children":[{"id":"r-class","label":"分類","spark":"火成、沉積、變質三大家族","children":[{"id":"r-ign","label":"火成","children":[{"id":"r-granite","label":"花崗岩"},{"id":"r-basalt","label":"玄武岩"},{"id":"r-andesite","label":"安山岩"},{"id":"r-obsidian","label":"黑曜岩"}]},{"id":"r-sed","label":"沉積","children":[{"id":"r-cong","label":"礫岩"},{"id":"r-sandstone","label":"砂岩"},{"id":"r-mudstone","label":"泥岩"},{"id":"r-limestone","label":"石灰岩"}]},{"id":"r-met","label":"變質","children":[{"id":"r-marble","label":"大理岩"},{"id":"r-schist","label":"片岩"},{"id":"r-slate","label":"板岩"}]}]},{"id":"r-strata","label":"岩層","children":[{"id":"r-stack","label":"堆疊"},{"id":"r-fold","label":"褶皺","children":[{"id":"r-squeeze","label":"擠壓"},{"id":"r-bend","label":"彎曲"}]},{"id":"r-fault","label":"斷層","children":[{"id":"r-quake","label":"地震"}]}]},{"id":"r-force","label":"作用力","spark":"雕刻大地山海的內外力量","children":[{"id":"r-exo","label":"外營力","children":[{"id":"r-water","label":"水","children":[{"id":"r-erode","label":"侵蝕"},{"id":"r-trans","label":"搬運"},{"id":"r-depos","label":"堆積"},{"id":"r-compact","label":"壓緊"}]},{"id":"r-wind","label":"風","children":[{"id":"r-wind-w","label":"風化"}]},{"id":"r-grav","label":"重力","children":[{"id":"r-collapse","label":"崩塌"}]},{"id":"r-meteor","label":"隕石","children":[{"id":"r-impact","label":"撞擊"}]},{"id":"r-biota","label":"動植物"},{"id":"r-temp","label":"溫度"},{"id":"r-human","label":"人類","children":[{"id":"r-mine","label":"挖礦"},{"id":"r-dam","label":"水壩"}]}]},{"id":"r-endo","label":"內營力","children":[{"id":"r-plate","label":"板塊","children":[{"id":"r-collide","label":"碰撞"},{"id":"r-uplift","label":"抬升"}]},{"id":"r-magma","label":"岩漿","children":[{"id":"r-heat","label":"加熱"},{"id":"r-cool","label":"冷卻"},{"id":"r-melt","label":"熔化"}]}]}]},{"id":"r-era","label":"年代","children":[{"id":"r-precamb","label":"前寒武紀"},{"id":"r-paleo","label":"古生代","children":[{"id":"r-camb","label":"寒武紀","children":[{"id":"r-trilo","label":"三葉蟲"}]},{"id":"r-carb","label":"石炭紀","children":[{"id":"r-coal","label":"煤炭"}]}]},{"id":"r-meso","label":"中生代","children":[{"id":"r-trias","label":"三疊紀"},{"id":"r-jura","label":"侏羅紀","children":[{"id":"r-dino","label":"恐龍"}]},{"id":"r-cret","label":"白堊紀","children":[{"id":"r-extinct","label":"滅絕"}]}]},{"id":"r-ceno","label":"新生代","children":[{"id":"r-pleist","label":"更新世","children":[{"id":"r-iceage","label":"冰河"},{"id":"r-mammoth","label":"長毛象"}]},{"id":"r-holo","label":"全新世","children":[{"id":"r-civ","label":"文明"}]}]}]}]},{"id":"l-root","realm":"landform","label":"地形","spark":"高山、火山、河谷、海岸、沙丘與神祕洞穴","cx":620,"cy":520,"children":[{"id":"l-mtn","label":"山脈","children":[{"id":"l-orogeny","label":"造山","children":[{"id":"l-plate-m","label":"板塊"}]},{"id":"l-peak","label":"山峰"},{"id":"l-valley","label":"山谷","children":[{"id":"l-v-val","label":"V形谷"},{"id":"l-u-val","label":"U形谷"}]}]},{"id":"l-volc","label":"火山","children":[{"id":"l-magma-v","label":"岩漿","children":[{"id":"l-lava","label":"熔岩"},{"id":"l-crater","label":"火山口"}]},{"id":"l-ash","label":"火山灰","children":[{"id":"l-fertile","label":"沃土"}]},{"id":"l-fumarole","label":"噴氣孔","children":[{"id":"l-sulfur","label":"硫磺"}]},{"id":"l-hotspring","label":"溫泉","children":[{"id":"l-geotherm","label":"地熱"}]}]},{"id":"l-river","label":"河谷","children":[{"id":"l-upper","label":"上游","children":[{"id":"l-glacier","label":"冰河","children":[{"id":"l-cirque","label":"冰斗"}]},{"id":"l-gorge","label":"峽谷","children":[{"id":"l-downcut","label":"下切"},{"id":"l-cliff","label":"岩壁"},{"id":"l-fjord","label":"峽灣"}]},{"id":"l-fall","label":"瀑布","children":[{"id":"l-pothole","label":"壺穴"}]}]},{"id":"l-mid","label":"中游","children":[{"id":"l-meander","label":"曲流"},{"id":"l-terrace","label":"河階"},{"id":"l-fan","label":"沖積扇"}]},{"id":"l-lower","label":"下游","children":[{"id":"l-plain","label":"平原"},{"id":"l-delta","label":"三角洲"},{"id":"l-mouth","label":"河口"}]}]},{"id":"l-ocean","label":"海洋","children":[{"id":"l-coast","label":"海岸","children":[{"id":"l-wave","label":"海浪"},{"id":"l-tide","label":"潮汐"},{"id":"l-beach","label":"沙灘"},{"id":"l-seacave","label":"海蝕洞"}]},{"id":"l-marineterr","label":"海階","children":[{"id":"l-uplift-o","label":"抬升"},{"id":"l-step","label":"階梯"}]}]},{"id":"l-dune","label":"沙丘","children":[{"id":"l-winddir","label":"風向","children":[{"id":"l-windward","label":"迎風面"},{"id":"l-leeward","label":"背風面"}]},{"id":"l-ripple-cat","label":"沙紋","children":[{"id":"l-ripple","label":"波痕"}]},{"id":"l-grain-d","label":"沙粒","children":[{"id":"l-quartz-d","label":"石英"},{"id":"l-shell-d","label":"貝殼"}]},{"id":"l-desert","label":"沙漠","children":[{"id":"l-oasis","label":"綠洲"}]}]},{"id":"l-cave","label":"洞穴","children":[{"id":"l-gw","label":"地下水","children":[{"id":"l-lime-c","label":"石灰岩"},{"id":"l-ugriver","label":"地下河"}]},{"id":"l-stalac","label":"鐘乳石","children":[{"id":"l-drip","label":"滴水"},{"id":"l-stalag","label":"石筍"},{"id":"l-column","label":"石柱"}]},{"id":"l-lavatube","label":"熔岩洞","children":[{"id":"l-cool-c","label":"冷卻"},{"id":"l-pipe","label":"管道"}]}]}]},{"id":"f-root","realm":"fossil","label":"化石","spark":"打開遠古海洋與古生物的時光膠囊","cx":-620,"cy":520,"children":[{"id":"f-cause","label":"成因","children":[{"id":"f-death","label":"生物死亡與分解","children":[{"id":"f-shell","label":"硬殼"}]},{"id":"f-bury","label":"埋藏","children":[{"id":"f-silt","label":"泥沙"},{"id":"f-rate","label":"速率"},{"id":"f-vash","label":"火山灰"},{"id":"f-bottom","label":"水底"}]},{"id":"f-press","label":"壓緊","children":[{"id":"f-bed","label":"岩層","children":[{"id":"f-bed-stack","label":"堆疊"}]}]},{"id":"f-petri","label":"石化","children":[{"id":"f-gw-f","label":"地下水","children":[{"id":"f-mineralize","label":"礦化"}]}]}]},{"id":"f-type","label":"種類","children":[{"id":"f-body","label":"實體","children":[{"id":"f-bone","label":"骨骼"},{"id":"f-amber","label":"琥珀"},{"id":"f-ice","label":"冰"},{"id":"f-fiber","label":"纖維","children":[{"id":"f-carbon","label":"碳化"}]}]},{"id":"f-trace","label":"生痕","children":[{"id":"f-track","label":"足跡／爬痕"},{"id":"f-bore","label":"鑽孔"},{"id":"f-nest","label":"巢穴"},{"id":"f-dung","label":"排泄"}]}]},{"id":"f-bio","label":"生物","children":[{"id":"f-shellfish","label":"貝類"},{"id":"f-coral","label":"珊瑚"},{"id":"f-urchin","label":"海膽"},{"id":"f-mammal","label":"哺乳類","children":[{"id":"f-eleph","label":"象"},{"id":"f-rhino","label":"犀牛"}]},{"id":"f-plant","label":"植物","children":[{"id":"f-leaf","label":"葉子"},{"id":"f-wood","label":"木頭"},{"id":"f-seed","label":"種子"}]}]},{"id":"f-expose","label":"出露","children":[{"id":"f-endo-e","label":"內營力","children":[{"id":"f-plate-e","label":"板塊運動","children":[{"id":"f-uplift-e","label":"抬升"}]}]},{"id":"f-exo-e","label":"外營力","children":[{"id":"f-erode-e","label":"侵蝕作用"},{"id":"f-collapse-e","label":"崩塌作用"},{"id":"f-trans-e","label":"搬運"}]}]},{"id":"f-age","label":"年代","children":[{"id":"f-rel-age","label":"相對定年","children":[{"id":"f-index","label":"指準化石"},{"id":"f-layer-a","label":"地層","children":[{"id":"f-superpos","label":"疊置律"}]}]},{"id":"f-abs-age","label":"數值定年","children":[{"id":"f-radio","label":"放射"},{"id":"f-c14","label":"碳14"}]}]},{"id":"f-env","label":"環境","children":[{"id":"f-shallow","label":"淺海","children":[{"id":"f-swave","label":"海浪"},{"id":"f-csand","label":"粗沙"}]},{"id":"f-deep","label":"深海","children":[{"id":"f-fsand","label":"細泥"},{"id":"f-nowave","label":"無海浪"}]},{"id":"f-rbed","label":"河床","children":[{"id":"f-flood","label":"氾濫"}]},{"id":"f-land","label":"陸地","children":[{"id":"f-lake","label":"湖泊"},{"id":"f-swamp","label":"沼澤"}]},{"id":"f-read","label":"判讀","children":[{"id":"f-sediment","label":"沉積物"}]},{"id":"f-pres","label":"保存","children":[{"id":"f-insitu","label":"原地／異地"},{"id":"f-sedrate","label":"沉積速率"},{"id":"f-flowE","label":"水流能量"},{"id":"f-oxygen","label":"氧氣量"},{"id":"f-biodest","label":"生物破壞"},{"id":"f-complete","label":"完整度"}]}]}]}],"bridges":[{"from":"m-origin","to":"r-ign","label":"火成結晶"},{"from":"m-origin","to":"r-sed","label":"沉積礦物"},{"from":"m-origin","to":"r-met","label":"變質結晶"},{"from":"m-fossil-link","to":"f-root","label":"生物成礦"},{"from":"r-force","to":"l-root","label":"塑造地貌"},{"from":"r-sed","to":"f-cause","label":"岩層封存"},{"from":"r-era","to":"f-age","label":"地球時光"},{"from":"f-env","to":"l-ocean","label":"遠古海洋"},{"from":"f-expose","to":"l-river","label":"溪流沖出"}],"gems":[{"name":"紫水晶","look":"紫色半透明・六角尖柱簇","feel":"柱面冰涼滑順・尖端微刺","nick":"葡萄石"},{"name":"黑曜岩","look":"烏黑發亮・貝殼弧形斷口","feel":"切面超滑冰涼・邊緣微利","nick":"黑巧石／鋁箔紙石"},{"name":"拉長石","look":"灰綠石身・轉角度閃藍綠光","feel":"打磨面滑順・側面有裂紋","nick":"珠光石"},{"name":"螢石","look":"翠綠透明・雙金字塔八面體","feel":"平滑冰涼・八面稜角分明","nick":"綠寶石／青蘋果"},{"name":"紅瑪瑙","look":"橘紅金黃一圈一圈同心圓紋","feel":"拋光面圓潤・原石外皮粗糙","nick":"日出石"},{"name":"粉晶","look":"淡粉紅半透明・內有白雲霧紋","feel":"塊狀微凹凸・摸起來溫潤冰涼","nick":"蜜桃軟糖"}],"ores":[{"name":"水晶・石英","els":["Si","O"],"tag":"矽＋氧 → 透明六角晶柱與電腦晶片","sparks":["矽","氧","矽酸鹽"]},{"name":"明礬晶體","els":["K","Al","S","O","H"],"tag":"鉀＋鋁＋硫＋氧 → 培養瓶裡的透明八面體","sparks":["鉀","鋁","硫"]},{"name":"黃鐵礦","els":["Fe","S"],"tag":"鐵＋硫 → 金黃色正立方體愚人金","sparks":["鐵","硫","黃鐵礦"]},{"name":"大理岩・方解石","els":["Ca","C","O"],"tag":"鈣＋碳＋氧 → 貝殼、珊瑚礁與太魯閣峽谷","sparks":["鈣","碳","方解石"]},{"name":"螢石","els":["Ca","F"],"tag":"鈣＋氟 → 翠綠八面體與防蛀牙的氟","sparks":["氟","鈣"]},{"name":"孔雀石","els":["Cu","C","O","H"],"tag":"銅 → 岩石上鮮豔的翠綠同心圓花紋","sparks":["銅","孔雀石","藍銅礦"]},{"name":"岩鹽（食鹽）","els":["Na","Cl"],"tag":"鈉＋氯 → 海水蒸發結晶、餐桌上的美味礦物","sparks":["鈉","氯","岩鹽"]},{"name":"辰砂（朱砂）","els":["Hg","S"],"tag":"汞（水銀）＋硫 → 鮮紅印泥礦石，有毒性不可碰口","sparks":["汞","辰砂"]}],"elements":[{"n":1,"sym":"H","zh":"氫"},{"n":6,"sym":"C","zh":"碳"},{"n":8,"sym":"O","zh":"氧"},{"n":9,"sym":"F","zh":"氟"},{"n":11,"sym":"Na","zh":"鈉"},{"n":13,"sym":"Al","zh":"鋁"},{"n":14,"sym":"Si","zh":"矽"},{"n":16,"sym":"S","zh":"硫"},{"n":17,"sym":"Cl","zh":"氯"},{"n":19,"sym":"K","zh":"鉀"},{"n":20,"sym":"Ca","zh":"鈣"},{"n":26,"sym":"Fe","zh":"鐵"},{"n":29,"sym":"Cu","zh":"銅"},{"n":80,"sym":"Hg","zh":"汞"}]}</script>
+<script src="./sync_config.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const put = (node, attrs, kids) => {
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v === false || v == null) continue;
+    if (k === 'on') for (const e in v) node.addEventListener(e, v[e]);
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of [].concat(kids ?? [])) if (c != null) node.append(c);
+  return node;
+};
+const el = (tag, attrs, kids) => put(document.createElement(tag), attrs, kids);
+const sv = (tag, attrs, kids) => put(document.createElementNS(NS, tag), attrs, kids);
+const icon = (id, box) => sv('svg', { viewBox: box || '0 0 66 66', 'aria-hidden': 'true' }, sv('use', { href: '#' + id }));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ramp = (t, a, b) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(clamp(lerp(v, q[i], t), 0, 255)).toString(16).padStart(2, '0')).join(''); };
+const seeded = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+
+/* 看得見才動，離開畫面就休息 */
+function loop(target, step) {
+  let seen = false, id = 0, last = 0, awake = true;
+  const run = (now) => {
+    id = 0;
+    const dt = Math.min(0.034, last ? (now - last) / 1000 : 0.016);
+    last = now;
+    if (step(dt, now / 1000) === false) awake = false;
+    kick();
+  };
+  const kick = () => { if (!id && seen && awake && !still.matches && !document.hidden) id = requestAnimationFrame(run); };
+  new IntersectionObserver((es) => {
+    seen = es[es.length - 1].isIntersecting;
+    last = 0;
+    if (!seen && id) { cancelAnimationFrame(id); id = 0; }
+    kick();
+  }).observe(target);
+  document.addEventListener('visibilitychange', () => { last = 0; kick(); });
+  return { wake() { awake = true; kick(); }, get seen() { return seen; } };
+}
+/* 依螢幕密度撐開畫布，畫圖時永遠用邏輯座標 */
+function fit(cv, W, H) {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width * d));
+  const k = w / (W || r.width || 1);
+  const h = Math.max(1, Math.round((H || r.height || 1) * k));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const g = cv.getContext('2d');
+  g.setTransform(k, 0, 0, k, 0, 0);
+  return g;
+}
+
+const DATA = JSON.parse($('#treasure-data').textContent);
+const TEAMS = DATA.teams;
+const REALM = {
+  mineral: { c: '#F2A649', icon: 'i-mineral' }, rock: { c: '#5CD6A9', icon: 'i-rock' },
+  landform: { c: '#66CBE0', icon: 'i-landform' }, fossil: { c: '#D49EFF', icon: 'i-fossil' },
+};
+
+/* ---------- 記憶 ---------- */
+const KEY = 'nova-treasure-v2';
+const st = { team: '', name: '', words: [], mine: [], seals: [] };
+try {
+  const old = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (TEAMS[old.team]) st.team = String(old.team);
+  if (typeof old.name === 'string') st.name = old.name.slice(0, 10);
+  if (Array.isArray(old.words)) st.words = old.words.map(cleanWord).filter(Boolean);
+  if (Array.isArray(old.mine)) st.mine = old.mine.map(String);
+  if (Array.isArray(old.seals)) st.seals = old.seals.map(Number).filter((n) => n >= 1 && n <= 5);
+} catch (e) { /* 沒有記憶就從頭開始 */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 存不了也能繼續玩 */ } };
+
+function cleanWord(w) {
+  if (!w || typeof w !== 'object') return null;
+  const label = tidy(w.label);
+  if (!label || !w.id) return null;
+  return {
+    id: String(w.id).slice(0, 80), parentId: String(w.parentId || 'm-root').slice(0, 80), label,
+    author: String(w.author || '').trim().slice(0, 10), team: TEAMS[w.team] ? String(w.team) : '1',
+    createdAt: String(w.createdAt || ''), s: w.s ? 1 : 0,
+  };
+}
+function tidy(v) { return String(v ?? '').normalize('NFKC').replace(/\s+/g, ' ').replace(/^[\s=+\-@]+/, '').trim().slice(0, 24); }
+const norm = (v) => String(v).normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('#toast');
+  t.hidden = true; t.textContent = msg; void t.offsetWidth; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3400);
+}
+
+/* ---------- 一張網：全部節點 ---------- */
+const nodes = new Map();
+const taken = new Map();
+const roots = [];
+const claim = (label, id) => { for (const p of [label, ...label.split(/[／/]/)]) if (norm(p) && !taken.has(norm(p))) taken.set(norm(p), id); };
+function graft(raw, parent, realm, depth) {
+  const n = { id: raw.id, label: raw.label, spark: raw.spark, parent, realm, depth, kids: [], cx: raw.cx, cy: raw.cy };
+  nodes.set(n.id, n); claim(n.label, n.id);
+  if (parent) nodes.get(parent).kids.push(n.id); else roots.push(n);
+  for (const k of raw.children || []) graft(k, n.id, realm, depth + 1);
+}
+DATA.realms.forEach((r) => graft(r, null, r.realm, 0));
+function plug(w, orphan) {
+  if (nodes.has(w.id)) return null;
+  const pid = nodes.has(w.parentId) ? w.parentId : orphan ? 'm-root' : null;
+  if (!pid) return null;
+  const p = nodes.get(pid);
+  const n = { id: w.id, label: w.label, parent: pid, realm: p.realm, depth: p.depth + 1, kids: [], word: w };
+  nodes.set(n.id, n); p.kids.push(n.id); claim(n.label, n.id);
+  return n;
+}
+/* 先接得上的先接，父詞還沒到的最後掛回礦石核心 */
+function plugAll(list) {
+  let left = list.slice(); const done = [];
+  for (let moved = true; moved && left.length;) {
+    moved = false;
+    left = left.filter((w) => { const n = plug(w); if (n) { done.push(n); moved = true; } return !n; });
+  }
+  left.forEach((w) => { const n = plug(w, true); if (n) done.push(n); });
+  return done;
+}
+plugAll(st.words);
+const pathOf = (id) => { const out = []; for (let n = nodes.get(id); n; n = nodes.get(n.parent)) out.unshift(n.label); return out; };
+const mine = (n) => n.word && st.mine.includes(n.id) && !(SYNC_URL && n.word.s);
+
+/* ---------- 連線網址與排程開跑鎖 ---------- */
+const asked = (new URLSearchParams(location.search).get('sync')) || window.RENOIR_SYNC_URL || '';
+const SYNC_URL = /^https:\/\//i.test(asked) || /^http:\/\/(localhost|127\.0\.0\.1)[:/]/i.test(asked) ? asked : '';
+const askedUnlock = (new URLSearchParams(location.search).get('unlock')) || window.RENOIR_UNLOCK_AT || '';
+let unlockMs = askedUnlock ? Date.parse(askedUnlock) : NaN;
+let clockSkew = 0;
+let serverForceMode = 'AUTO';
+function isUnlocked() {
+  if (serverForceMode === 'OPEN') return true;
+  if (serverForceMode === 'LOCKED') return false;
+  if (!Number.isFinite(unlockMs)) return true;
+  return (Date.now() + clockSkew) >= unlockMs;
+}
+function fmtRemain(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return hh + ':' + mm + ':' + ss;
+}
+let wasLocked = !isUnlocked();
+function tickGate() {
+  const open = isUnlocked();
+  document.body.classList.toggle('race-locked', !open);
+  const g = $('#raceGate');
+  if (!Number.isFinite(unlockMs) && serverForceMode === 'AUTO') { g.hidden = true; return; }
+  if (open) {
+    if (wasLocked) {
+      wasLocked = false;
+      toast('中午 12:00 到了！百詞搶寶賽正式開搶！');
+      paintFound();
+    }
+    g.hidden = true;
+  } else {
+    wasLocked = true;
+    g.hidden = false;
+    const left = Number.isFinite(unlockMs) ? (unlockMs - (Date.now() + clockSkew)) : 0;
+    $('#gateClock').textContent = serverForceMode === 'LOCKED' ? '準備中' : '倒數 ' + fmtRemain(left);
+  }
+}
+tickGate();
+setInterval(tickGate, 1000);
+
+/* ---------- 簽到 ---------- */
+let afterSign = null;
+function paintSign() {
+  const t = TEAMS[st.team];
+  $('#meText').textContent = t ? t.n + '・' + (st.name || '還沒寫名字') : '還沒簽到';
+  $('#me').style.setProperty('--tc', t ? t.c : '#8C6B35');
+  $('#vial').style.setProperty('--tc', t ? t.c : '#8C6B35');
+  $$('.team').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.team === st.team)));
+  $$('.signin input').forEach((i) => { if (document.activeElement !== i) i.value = st.name; });
+  counts();
+}
+$$('.signin').forEach((f) => {
+  f.addEventListener('click', (e) => {
+    const b = e.target.closest('.team');
+    if (!b) return;
+    st.team = b.dataset.team; save(); paintSign();
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = tidy(f.elements.who.value).slice(0, 10);
+    if (!st.team) { toast('先選一組，再簽到！'); return; }
+    if (!name) { toast('寫下你的名字或小名吧！'); f.elements.who.focus(); return; }
+    st.name = name; save(); paintSign();
+    toast('歡迎' + TEAMS[st.team].g + '的' + name + '！');
+    if ($('#ask').open) { const go = afterSign; afterSign = null; $('#ask').close(); if (go) go(); }
+  });
+});
+const signed = (go) => { if (st.team && st.name) return go(); afterSign = go; paintSign(); $('#ask').showModal(); };
+$('#ask').addEventListener('close', () => { afterSign = null; });
+$('#me').addEventListener('click', () => { afterSign = null; paintSign(); $('#ask').showModal(); });
+
+function counts() {
+  const by = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  st.words.forEach((w) => { by[w.team]++; });
+  for (const t in by) { $('#n' + t).textContent = by[t]; tubes.want(t, by[t]); }
+  $('#sumGems').textContent = st.words.length;
+  $('#sumSeals').textContent = st.seals.length + ' / 5';
+  const mineN = by[st.team] || 0;
+  $('#vialN').textContent = mineN;
+  $('#vial').style.setProperty('--fill', Math.min(1, mineN / 100));
+  $('#vial').setAttribute('aria-label', '我的隊伍有' + mineN + '顆寶石');
+}
+
+/* ---------- 種下、改字、拿掉 ---------- */
+const fresh = new Set();
+function sow(pid, text) {
+  if (!isUnlocked()) {
+    toast('明天中午 12:00 準時開搶！先看主題版面準備好你的秘密單詞吧！');
+    return { added: [], dup: [] };
+  }
+  const added = [], dup = [];
+  for (const piece of String(text).split(/[、,，;；\n]+/)) {
+    const label = tidy(piece);
+    if (!label) continue;
+    if (taken.has(norm(label))) { dup.push(label); continue; }
+    const w = {
+      id: 'w-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), parentId: pid, label,
+      author: st.name, team: st.team, createdAt: new Date().toISOString(), s: 0,
+    };
+    st.words.push(w); st.mine.push(w.id); plug(w); fresh.add(w.id); added.push(w);
+  }
+  if (added.length) {
+    save();
+    grown(added.map((w) => nodes.get(w.id)));
+    send(added);
+  }
+  return { added, dup };
+}
+function grown(list) {
+  list.forEach((n) => treeAdd(n));
+  counts(); paintBag(); sky.refresh(); paintFound();
+}
+function pluck(id, quiet) {
+  const n = nodes.get(id);
+  if (!n || !n.word) return;
+  const p = nodes.get(n.parent);
+  p.kids = p.kids.filter((k) => k !== id);
+  n.kids.forEach((k) => { const c = nodes.get(k); c.parent = p.id; p.kids.push(k); if (!c.word.s) c.word.parentId = p.id; });
+  const deepen = (c, d) => { c.depth = d; c.kids.forEach((k) => deepen(nodes.get(k), d + 1)); };
+  n.kids.forEach((k) => deepen(nodes.get(k), p.depth + 1));
+  nodes.delete(id); fresh.delete(id);
+  st.words = st.words.filter((w) => w.id !== id);
+  st.mine = st.mine.filter((w) => w !== id);
+  reclaim();
+  treeRedo(p.id);
+  if (!quiet) { save(); counts(); paintBag(); sky.refresh(); paintFound(); }
+}
+function reclaim() { taken.clear(); nodes.forEach((n) => claim(n.label, n.id)); }
+function rename(id, text) {
+  const n = nodes.get(id), label = tidy(text);
+  if (!label) return '寫一個詞再送出喔！';
+  const owner = taken.get(norm(label));
+  if (owner && owner !== id) return DUP;
+  n.label = n.word.label = label;
+  reclaim(); save(); treeRedo(n.parent); paintBag(); sky.refresh(); paintFound();
+  return '';
+}
+const DUP = '這顆詞已經在網上了，換一顆新寶貝吧！';
+
+/* 一張可以搬來搬去的小種子箋 */
+function slip(id, opts) {
+  const n = nodes.get(id), edit = opts && opts.edit;
+  const msg = el('p', { role: 'status' }, edit ? '改好按一下就換上新字。' : '一次種好幾個？中間加頓號「、」');
+  const input = el('input', { class: 'field', autocomplete: 'off', enterkeyhint: 'done', maxlength: edit ? 24 : 120, 'aria-label': edit ? '改成' : '新單詞', placeholder: edit ? '' : '寫下新單詞' });
+  if (edit) input.value = n.label;
+  const form = el('form', { class: 'sow' }, [
+    el('label', {}, edit ? '把「' + n.label + '」改成' : '在「' + n.label + '」種下新單詞'),
+    el('div', {}, [input, el('button', { class: 'brass', type: 'submit' }, edit ? '改好了' : '種下'),
+      opts && opts.fixed ? null : el('button', { class: 'shut', type: 'button', 'aria-label': '收起來', on: { click: () => closeSlip(true) } }, '✕')]),
+    msg,
+  ]);
+  const say = (t, c) => { msg.className = c; msg.textContent = t; };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (edit) {
+      const bad = rename(id, input.value);
+      if (bad) say(bad, 'oops'); else { closeSlip(); toast('換好新字了！'); }
+      return;
+    }
+    if (!tidy(input.value)) { say('寫一個詞再送出喔！', 'oops'); input.focus(); return; }
+    signed(() => {
+      const r = sow(id, input.value);
+      if (r.added.length) input.value = '';
+      if (r.dup.length) say((r.added.length ? '種下 ' + r.added.length + ' 顆！「' + r.dup.join('、') + '」：' : '') + DUP, 'oops');
+      else say('種下 ' + r.added.length + ' 顆寶石，掉進' + TEAMS[st.team].g + '的玻璃管了！', 'yay');
+      input.focus({ preventScroll: true });
+    });
+  });
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !(opts && opts.fixed)) closeSlip(true); });
+  return { form, input };
+}
+
+/* ---------- 大字樹卡 ---------- */
+const lis = new Map();
+const opened = new Set();
+let slipAt = null;
+nodes.forEach((n) => { if (n.depth < 2) opened.add(n.id); });
+const BR = new Map();
+DATA.bridges.forEach((b, i) => { for (const [a, z] of [[b.from, b.to], [b.to, b.from]]) { if (!BR.has(a)) BR.set(a, []); BR.get(a).push({ i, to: z, label: b.label }); } });
+
+function closeSlip(back) {
+  if (!slipAt) return;
+  const { id, form } = slipAt; form.remove(); slipAt = null;
+  const li = lis.get(id);
+  if (li) { widen(id); if (back) { const b = $('.plus', li) || $('button', li); if (b) b.focus({ preventScroll: true }); } }
+}
+function openSlip(id, edit) {
+  if (!edit && !isUnlocked()) {
+    toast('明天中午 12:00 準時開搶！現在先翻閱主題版面做準備喔！');
+    return;
+  }
+  const same = slipAt && slipAt.id === id && slipAt.edit === !!edit;
+  closeSlip(same);
+  if (same) return;
+  const s = slip(id, { edit });
+  slipAt = { id, edit: !!edit, form: s.form };
+  const li = lis.get(id);
+  $(':scope > .row, :scope > .realm-top', li).after(s.form);
+  widen(id);
+  s.input.focus({ preventScroll: true });
+  s.form.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+}
+const widen = (id) => { const li = lis.get(id); if (li) li.classList.toggle('wide', opened.has(id) && nodes.get(id).kids.length > 0 || !!(slipAt && slipAt.id === id)); };
+
+function rowOf(n) {
+  const kids = n.kids.length, w = n.word;
+  const term = el('button', { class: 'term', type: 'button', 'aria-expanded': kids ? String(opened.has(n.id)) : null, on: { click: () => (n.kids.length ? toggle(n.id) : openSlip(n.id)) } },
+    [w ? '✦ ' + n.label + (w.author ? ' · ' + w.author : '') : n.label, kids ? el('i', { 'aria-hidden': 'true' }, String(kids)) : null]);
+  const cap = el('span', { class: 'cap' + (w ? ' won' : '') }, [term, el('button', { class: 'plus', type: 'button', 'aria-label': '在「' + n.label + '」種新詞', on: { click: () => openSlip(n.id) } })]);
+  if (w) cap.style.setProperty('--tc', TEAMS[w.team].c);
+  if (mine(n)) {
+    cap.append(el('button', { class: 'mini', type: 'button', 'aria-label': '改「' + n.label + '」', on: { click: () => openSlip(n.id, true) } }, '✎'),
+      el('button', { class: 'mini', type: 'button', 'aria-label': '拿掉「' + n.label + '」', on: { click: () => { pluck(n.id); toast('拿掉「' + n.label + '」了'); } } }, '✕'));
+  }
+  return el('div', { class: 'row' }, [cap, ...tolls(n)]);
+}
+const tolls = (n) => (BR.get(n.id) || []).map((b) => el('button', { class: 'toll', type: 'button', 'aria-label': '過橋到' + pathOf(b.to).join('・'), on: { click: () => reveal(b.to, [n.id]) } }, '⟷ ' + b.label));
+function kidsOf(n) {
+  const box = el('div', { class: 'kids' }, el('ul', {}, n.kids.map((k) => liOf(nodes.get(k)))));
+  if (opened.has(n.id)) box.classList.add('on'); else box.inert = true;
+  return box;
+}
+function liOf(n) {
+  const li = el('li', { class: n.depth === 1 && !n.word ? 'bough' : 'nd' }, rowOf(n));
+  lis.set(n.id, li);
+  if (n.kids.length && opened.has(n.id)) li.append(kidsOf(n));
+  widen(n.id);
+  return li;
+}
+function realmOf(r) {
+  const top = el('div', { class: 'realm-top' }, [icon(REALM[r.realm].icon), el('h3', {}, r.label),
+    el('button', { class: 'plus', type: 'button', 'aria-label': '在「' + r.label + '」種新詞', on: { click: () => openSlip(r.id) } }), ...tolls(r)]);
+  const box = el('div', { class: 'realm', 'data-realm': r.realm, style: '--rc:' + REALM[r.realm].c }, [top, el('div', { class: 'boughs' })]);
+  lis.set(r.id, box); fillBoughs(r, box);
+  return box;
+}
+/* 三直欄各自往下長，展開一張不會把旁邊推出大洞 */
+function fillBoughs(r, box) {
+  const cols = [0, 1, 2].map(() => el('ul', { class: 'col' }));
+  r.kids.forEach((k, i) => cols[i % 3].append(liOf(nodes.get(k))));
+  $('.boughs', box).replaceChildren(...cols);
+}
+function toggle(id, force) {
+  const n = nodes.get(id), li = lis.get(id), on = force ?? !opened.has(id);
+  if (on) opened.add(id); else opened.delete(id);
+  if (!li || !n.kids.length || !n.depth) return;
+  let box = $(':scope > .kids', li);
+  if (on && !box) { opened.delete(id); box = kidsOf(n); opened.add(id); li.append(box); void box.offsetHeight; }
+  if (box) { box.classList.toggle('on', on); box.inert = !on; }
+  const t = $(':scope > .row .term', li); if (t) t.setAttribute('aria-expanded', String(on));
+  widen(id);
+}
+function treeRedo(id) {
+  const n = nodes.get(id), li = lis.get(id);
+  if (!n || !li) return;
+  if (slipAt && li.contains(slipAt.form) && !(slipAt.id === id)) closeSlip();
+  if (!n.depth) { fillBoughs(n, li); return; }
+  $(':scope > .row', li).replaceWith(rowOf(n));
+  $(':scope > .kids', li)?.remove();
+  if (n.kids.length && opened.has(id)) li.append(kidsOf(n));
+  widen(id);
+}
+function rowRedo(id) { const li = lis.get(id); if (li) $(':scope > .row', li).replaceWith(rowOf(nodes.get(id))); }
+function treeAdd(n) {
+  const p = nodes.get(n.parent), pl = lis.get(p.id);
+  if (!pl) return;
+  const local = fresh.has(n.id);
+  if (local) opened.add(p.id);
+  const there = lis.get(n.id);
+  if (there && pl.contains(there)) { /* 展開父詞時已經一起畫好 */ }
+  else if (!p.depth) $$('.col', pl)[(p.kids.length - 1) % 3].append(liOf(n));
+  else {
+    const box = $(':scope > .kids', pl);
+    if (box) box.firstChild.append(liOf(n));
+    $(':scope > .row', pl).replaceWith(rowOf(p));
+    if (local) toggle(p.id, true);
+  }
+  const li = lis.get(n.id);
+  if (li) li.classList.add('bloom');
+}
+let only = '';
+function filterRealm(r) {
+  only = r;
+  $$('.core').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.realm === r)));
+  $$('.realm').forEach((b) => { b.hidden = !!r && b.dataset.realm !== r; });
+}
+let glowTimer = 0;
+function reveal(id, also) {
+  setView('tree');
+  const n = nodes.get(id);
+  if (only && only !== n.realm) filterRealm('');
+  const up = []; for (let p = nodes.get(n.parent); p; p = nodes.get(p.parent)) up.unshift(p.id);
+  up.forEach((p) => toggle(p, true));
+  $$('.glow').forEach((x) => x.classList.remove('glow'));
+  const lit = [id, ...(also || [])].map((k) => lis.get(k)).filter(Boolean);
+  void document.body.offsetWidth;
+  lit.forEach((x) => x.classList.add('glow'));
+  clearTimeout(glowTimer); glowTimer = setTimeout(() => lit.forEach((x) => x.classList.remove('glow')), 2600);
+  const li = lis.get(id), aim = $(':scope > .row, :scope > .realm-top', li);
+  const go = () => aim.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+  setTimeout(go, still.matches ? 0 : 60);
+  const b = $('.term, .plus', aim); if (b) b.focus({ preventScroll: true });
+}
+$('#realms').append(...roots.map(realmOf));
+$$('.core').forEach((b) => b.addEventListener('click', () => filterRealm(only === b.dataset.realm ? '' : b.dataset.realm)));
+$('#seeAll').addEventListener('click', () => filterRealm(''));
+$('#openAll').addEventListener('click', () => { const go = (id) => { const n = nodes.get(id); if (n.kids.length) { toggle(id, true); n.kids.forEach(go); } }; roots.forEach((r) => go(r.id)); });
+$('#shutAll').addEventListener('click', () => { closeSlip(); nodes.forEach((n) => { if (n.depth && n.kids.length) toggle(n.id, false); }); });
+const ends = (id) => pathOf(id).filter((p, i, a) => i === 0 || i === a.length - 1).join('▸');
+$('#spans').append(...DATA.bridges.map((b) => el('button', { class: 'span', type: 'button', on: { click: () => reveal(b.from, [b.to]) } }, [el('b', {}, b.label), ends(b.from) + ' ⟷ ' + ends(b.to)])));
+
+/* 找詞 */
+const find = $('#find'), hits = $('#hits');
+function search() {
+  const q = norm(find.value);
+  hits.hidden = !q;
+  if (!q) return;
+  const got = [...nodes.values()].filter((n) => norm(n.label).includes(q)).sort((a, b) => a.label.length - b.label.length).slice(0, 12);
+  hits.replaceChildren(...(got.length ? got.map((n) => el('button', { type: 'button', on: { click: () => { hits.hidden = true; find.value = ''; reveal(n.id); } } }, [n.label, el('small', {}, pathOf(n.parent).join('▸') || '核心')]))
+    : [el('p', {}, '還沒有人種過這顆，快去種！')]));
+}
+find.addEventListener('input', search);
+find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('button', hits); if (b && !hits.hidden) b.click(); } if (e.key === 'Escape') hits.hidden = true; });
+document.addEventListener('click', (e) => { if (!e.target.closest('.finder')) hits.hidden = true; });
+
+/* ---------- 寶藏袋 ---------- */
+function paintBag() {
+  const list = $('#bagList');
+  if (!st.words.length) { list.replaceChildren(el('p', { class: 'empty' }, '袋子還空空的，去網上種下第一顆吧！')); return; }
+  list.replaceChildren(...Object.keys(TEAMS).map((t) => {
+    const ws = st.words.filter((w) => w.team === t);
+    if (!ws.length) return null;
+    const row = el('div', { class: 'bagrow', style: '--tc:' + TEAMS[t].c }, el('b', {}, TEAMS[t].g + ' ' + ws.length + ' 顆'));
+    ws.forEach((w) => {
+      const n = nodes.get(w.id);
+      const cap = el('span', { class: 'cap won' }, el('button', { class: 'term', type: 'button', 'aria-label': '去看「' + w.label + '」', on: { click: () => reveal(w.id) } }, '✦ ' + w.label + (w.author ? ' · ' + w.author : '')));
+      if (n && mine(n)) cap.append(el('button', { class: 'mini', type: 'button', 'aria-label': '改掉「' + w.label + '」', on: { click: () => { reveal(w.id); openSlip(w.id, true); } } }, '✎'),
+        el('button', { class: 'mini', type: 'button', 'aria-label': '從袋子拿掉「' + w.label + '」', on: { click: () => pluck(w.id) } }, '✕'));
+      row.append(cap);
+    });
+    return row;
+  }).filter(Boolean));
+}
+$('#bagCopy').addEventListener('click', async () => {
+  if (!st.words.length) return toast('袋子還是空的喔！');
+  const text = Object.keys(TEAMS).map((t) => {
+    const ws = st.words.filter((w) => w.team === t);
+    return ws.length ? TEAMS[t].n + '・' + TEAMS[t].g + '（' + ws.length + '）\n' + ws.map((w) => '・' + w.label + '｜' + (w.author || '隊友') + '｜' + pathOf(w.id).slice(0, -1).join('▸')).join('\n') : '';
+  }).filter(Boolean).join('\n\n');
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const ta = el('textarea', { class: 'vh' }); ta.value = text; document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    if (!ok) return toast('這台電腦不讓我複製，改用手帖檔吧！');
+  }
+  toast('清單複製好了，可以貼給隊友！');
+});
+$('#bagSave').addEventListener('click', () => {
+  if (!st.words.length) return toast('先種下幾顆，再存手帖！');
+  const blob = new Blob([JSON.stringify({ kind: 'renoir-notebook', words: st.words })], { type: 'text/plain;charset=utf-8' });
+  const a = el('a', { href: URL.createObjectURL(blob), download: ['寶藏手帖', st.team ? TEAMS[st.team].n : '', st.name.replace(/[\\/:*?"<>|]/g, '')].filter(Boolean).join('_') + '.renoir.txt' });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('手帖存好了！');
+});
+$('#bagOpen').addEventListener('click', () => {
+  if (!isUnlocked()) { toast('明天中午 12:00 準時開搶後才能放進手帖單詞喔！'); return; }
+  $('#bagFile').click();
+});
+$('#bagFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  let list;
+  try { const d = JSON.parse(await f.text()); if (d.kind !== 'renoir-notebook' || !Array.isArray(d.words)) throw 0; list = d.words.map(cleanWord).filter(Boolean); } catch (err) { return toast('這不是探險手帖，換一個檔案試試！'); }
+  const swap = new Map(), add = [], batch = new Set();
+  list.forEach((w) => {
+    const k = norm(w.label);
+    if (taken.has(k)) { swap.set(w.id, taken.get(k)); return; }
+    if (batch.has(k) || nodes.has(w.id)) return;
+    batch.add(k); w.s = 0; add.push(w);
+  });
+  add.forEach((w) => { if (swap.has(w.parentId)) w.parentId = swap.get(w.parentId); });
+  const grownUp = plugAll(add);
+  st.words.push(...grownUp.map((n) => n.word)); save(); grown(grownUp); send(add);
+  toast(grownUp.length ? '隊友帶來 ' + grownUp.length + ' 顆新寶石！' : '這些詞網上都有了！');
+});
+
+/* ---------- 全班連線 ---------- */
+let busy = false;
+const lamp = (on) => {
+  $('#lamp').hidden = false;
+  $('#lamp').classList.toggle('dim', !on);
+  $('#lamp').textContent = !on ? '重新找隊友中…' : (isUnlocked() ? '全班連線搶詞中' : '明天 12:00 準時開搶');
+};
+async function send(list) {
+  if (!SYNC_URL || !list.length || !isUnlocked()) return;
+  const newlyAdded = list.map(({ id, parentId, label, author, team, createdAt }) => ({ id, parentId, label, author, team, createdAt }));
+  try {
+    const res = await (await fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ words: newlyAdded }) })).json();
+    if (res && res.locked) {
+      if (res.unlockAt) unlockMs = Date.parse(res.unlockAt);
+      if (Number.isFinite(res.serverNowMs)) clockSkew = res.serverNowMs - Date.now();
+      newlyAdded.forEach((w) => pluck(w.id, true));
+      save(); counts(); paintBag(); sky.refresh(); paintFound(); tickGate();
+      toast(res.error || '明天中午 12:00 準時開搶！');
+      return;
+    }
+    pull();
+  } catch (e) { lamp(false); }
+}
+async function pull(first) {
+  if (!SYNC_URL || busy) return;
+  busy = true;
+  let retry = [];
+  try {
+    const u = new URL(SYNC_URL); u.searchParams.set('t', Date.now());
+    const waiting = new Set(st.words.filter((w) => !w.s).map((w) => w.id));
+    const d = await (await fetch(u)).json();
+    if (!d || !Array.isArray(d.words)) throw 0;
+    if (d.unlockAt) unlockMs = Date.parse(d.unlockAt);
+    if (Number.isFinite(d.serverNowMs)) clockSkew = d.serverNowMs - Date.now();
+    if (d.mode) serverForceMode = String(d.mode).toUpperCase();
+    tickGate();
+    lamp(true);
+    const server = d.words.map(cleanWord).filter(Boolean);
+    const ids = new Set(server.map((w) => w.id)), names = new Map(server.map((w) => [norm(w.label), w]));
+    let touched = false; const lost = [];
+    for (const w of st.words.slice()) {
+      const n = names.get(norm(w.label));
+      if (ids.has(w.id)) { if (!w.s) { w.s = 1; touched = true; rowRedo(w.id); } }
+      else if (w.s) { pluck(w.id, true); touched = true; }
+      else if (n) { lost.push(w.label); pluck(w.id, true); touched = true; }
+      else if (waiting.has(w.id)) retry.push(w);
+    }
+    const seen = new Set();
+    const news = server.filter((w) => { const k = norm(w.label); if (nodes.has(w.id) || taken.has(k) || seen.has(k)) return false; seen.add(k); w.s = 1; return true; });
+    const came = plugAll(news);
+    st.words.push(...came.map((n) => n.word));
+    if (came.length || touched) { save(); grown(came); }
+    if (lost.length) toast('「' + lost.join('、') + '」被同學先搶到了，再想一顆！');
+    else if (came.length) toast('同學種下 ' + came.length + ' 顆新寶石！');
+  } catch (e) { lamp(false); retry = []; }
+  busy = false;
+  if (retry.length) send(retry);
+}
+
+/* ---------- 四組百晶玻璃管：重力、碰撞、堆疊 ---------- */
+const tubes = (() => {
+  const cv = $('#tubes'), H = 270, TOP = 20, BASE = 34, CAP = 100;
+  let W = 0, r = 7, half = 40, art = {}, eng = null;
+  const T = {};
+  for (const t of Object.keys(TEAMS)) T[t] = { t, goal: 0, wait: 0, gap: 0, gems: [], calm: 0, asleep: true, cx: 0 };
+  const floor = H - BASE - 6;
+  function sprite(color, kind) {
+    const d = Math.min(2, devicePixelRatio || 1), R = r * 1.12, S = Math.ceil(R * 2 + 4), c = el('canvas');
+    c.width = c.height = S * d;
+    const g = c.getContext('2d'); g.scale(d, d); g.translate(S / 2, S / 2);
+    const m = [6, 8, 7][kind], P = [];
+    for (let i = 0; i < m; i++) { const a = i / m * Math.PI * 2 + kind; P.push([Math.cos(a) * R, Math.sin(a) * R]); }
+    P.forEach((p, i) => {
+      const q = P[(i + 1) % m], lit = (Math.cos((i + .5) / m * Math.PI * 2 + kind + 2.2) + 1) / 2;
+      g.fillStyle = mix(mix(color, '#1A1030', .5), mix(color, '#FFFFFF', .55), lit);
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(...p); g.lineTo(...q); g.fill();
+    });
+    g.fillStyle = mix(color, '#FFFFFF', .22); g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p[0] * .52, p[1] * .52)); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.moveTo(-R * .4, -R * .22); g.lineTo(-R * .02, -R * .42); g.lineTo(-R * .12, -R * .1); g.fill();
+    return { c, S };
+  }
+  function size() {
+    const w = cv.clientWidth; if (!w || w === W) return;
+    W = w; half = Math.min(46, W / 8 - 9);
+    r = Math.sqrt(.8 * (half * 2) * (floor - TOP - 8) / (CAP * Math.PI));
+    Object.values(T).forEach((o, i) => { o.cx = W * (i + .5) / 4; o.gems = []; o.wait = Math.min(CAP, o.goal); o.asleep = !o.wait; art[o.t] = [0, 1, 2].map((k) => sprite(TEAMS[o.t].c, k)); });
+    /* 舊寶石先安靜放好，新的才從管口掉 */
+    Object.values(T).forEach(settle);
+    draw();
+  }
+  function birth(o, y) { o.wait--; o.asleep = false; o.calm = 0; o.gems.push({ x: (Math.random() - .5) * half * .9, y, vx: (Math.random() - .5) * 70, vy: 40, a: Math.random() * 6, w: 0, k: o.gems.length % 3 }); }
+  function settle(o) {
+    let i = 0; const perRow = Math.max(1, Math.floor(half * 2 / (r * 2.1)));
+    while (o.wait > 0) { birth(o, floor - r - Math.floor(i / perRow) * r * 2.02); const b = o.gems[o.gems.length - 1]; b.x = -half + r + (i % perRow) * r * 2.1 + (Math.floor(i / perRow) % 2) * r * .5; b.vx = b.vy = 0; i++; }
+    for (let s = 0; s < 260 && !o.asleep; s++) step(o, 1 / 90);
+    o.asleep = true;
+  }
+  function step(o, dt) {
+    const G = o.gems; let top = 0;
+    for (const b of G) { b.vy += 900 * dt; b.vx *= .996; b.x += b.vx * dt; b.y += b.vy * dt; b.w = b.w * .97 + b.vx / r * .03; b.a += b.w * dt; }
+    for (let it = 0; it < 4; it++) {
+      for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
+        const a = G[i], b = G[j], dx = b.x - a.x, dy = b.y - a.y, dd = dx * dx + dy * dy, m = r * 2;
+        if (dd >= m * m || dd === 0) continue;
+        const d = Math.sqrt(dd), nx = dx / d, ny = dy / d, fix = (m - d) * .42;
+        a.x -= nx * fix; a.y -= ny * fix; b.x += nx * fix; b.y += ny * fix;
+        const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (vn < 0) { const J = vn * (vn < -70 ? 1.38 : 1) / 2; a.vx += nx * J; a.vy += ny * J; b.vx -= nx * J; b.vy -= ny * J; }
+      }
+      for (const b of G) {
+        const L = half - r;
+        if (b.x < -L) { b.x = -L; if (b.vx < 0) b.vx *= -.4; } else if (b.x > L) { b.x = L; if (b.vx > 0) b.vx *= -.4; }
+        if (b.y > floor - r) { b.y = floor - r; if (b.vy > 0) b.vy *= b.vy > 90 ? -.42 : 0; b.vx *= .94; }
+      }
+    }
+    for (const b of G) { const v = Math.abs(b.vx) + Math.abs(b.vy); if (v > top) top = v; if (v < 26) { b.vx *= .8; b.vy *= .8; } }
+    o.calm = top < 34 ? o.calm + 1 : 0;
+    if (o.calm > 40) o.asleep = true;
+  }
+  function draw() {
+    const g = fit(cv, W, H); g.clearRect(0, 0, W, H);
+    for (const o of Object.values(T)) {
+      const x = o.cx, L = x - half - 3, R = x + half + 3, B = floor + 3;
+      const tube = () => { g.beginPath(); g.moveTo(L, TOP); g.lineTo(L, B - 12); g.quadraticCurveTo(L, B, L + 12, B); g.lineTo(R - 12, B); g.quadraticCurveTo(R, B, R, B - 12); g.lineTo(R, TOP); };
+      tube(); g.fillStyle = 'rgba(190,230,220,.09)'; g.fill();
+      for (const b of o.gems) { const s = art[o.t][b.k]; g.save(); g.translate(x + b.x, b.y); g.rotate(b.a); g.drawImage(s.c, -s.S / 2, -s.S / 2, s.S, s.S); g.restore(); }
+      g.strokeStyle = 'rgba(244,239,228,.75)'; g.lineWidth = 1.5;
+      for (let i = 1; i < 4; i++) { const y = lerp(floor, TOP + 8, i / 4); g.beginPath(); g.moveTo(R - 2, y); g.lineTo(R - 13, y); g.stroke(); }
+      tube(); g.strokeStyle = 'rgba(214,238,232,.85)'; g.lineWidth = 3; g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(L + 6, TOP + 12, 4, B - TOP - 48); g.fillRect(L + 13, TOP + 12, 1.5, B - TOP - 90);
+      g.beginPath(); g.ellipse(x, TOP, half + 7, 6, 0, 0, 7); g.strokeStyle = '#EFFAF7'; g.lineWidth = 2.5; g.stroke();
+      g.fillStyle = '#8C6B35'; g.fillRect(L - 7, B, half * 2 + 20, 9);
+      g.fillStyle = '#DDA84F'; g.fillRect(L - 7, B, half * 2 + 20, 4); g.fillRect(L - 12, B + 9, half * 2 + 30, 14);
+      g.fillStyle = '#FFE0A0'; g.fillRect(L - 12, B + 9, half * 2 + 30, 2.5); g.fillStyle = '#8C6B35'; g.fillRect(L - 12, B + 20, half * 2 + 30, 3);
+    }
+  }
+  function frame(dt) {
+    let live = false;
+    for (const o of Object.values(T)) {
+      if (o.wait > 0) { o.gap -= dt; if (o.gap <= 0) { birth(o, -r); o.gap = .11; } }
+      if (!o.asleep) { step(o, dt / 2); step(o, dt / 2); }
+      if (!o.asleep || o.wait > 0) live = true;
+    }
+    draw();
+    return live;
+  }
+  addEventListener('resize', () => { size(); });
+  cv.addEventListener('click', (e) => {
+    const o = Object.values(T)[clamp(Math.floor(e.offsetX / cv.clientWidth * 4), 0, 3)];
+    if (still.matches || !o.gems.length) return;
+    o.asleep = false; o.calm = 0;
+    o.gems.forEach((b) => { b.vy -= 150 + Math.random() * 260; b.vx += (Math.random() - .5) * 260; b.w += (Math.random() - .5) * 20; });
+    eng.wake();
+  });
+  let begun = false;
+  return {
+    want(t, n) {
+      const o = T[t]; o.goal = n; const need = Math.min(CAP, n);
+      if (!begun) return;
+      const have = o.gems.length + o.wait;
+      if (need > have) o.wait += need - have;
+      else for (let i = have - need; i > 0; i--) if (o.wait) o.wait--; else { o.gems.pop(); o.asleep = false; o.calm = 0; }
+      if (still.matches) { settle(o); draw(); } else eng.wake();
+    },
+    begin() { begun = true; size(); eng = loop(cv, frame); },
+    peek: () => Object.values(T).map((o) => [o.gems.length, o.wait, o.asleep]),
+  };
+})();
+
+/* ---------- 星盤地圖 ---------- */
+const sky = (() => {
+  const svg = $('#stars'), FS = [46, 29, 24, 22];
+  let cam = { x: -992, y: -406, k: .75 }, world, W = 800, H = 600, now = new Map(), shapes = [], wires = [], arches = [], sel = '', built = false, fly = 0, slide = 0;
+  const wide = new Set();
+  const see = (n) => { if (!n.depth || (!n.word && n.depth <= 2)) return true; if (n.word && fresh.has(n.id)) return see(nodes.get(n.parent)); return wide.has(n.parent) && see(nodes.get(n.parent)); };
+  const wOf = (n) => [...nLabel(n)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : .58), 0) * FS[Math.min(3, n.depth)];
+  const nLabel = (n) => (n.word ? '✦ ' : '') + n.label;
+  const RINGS = [0, 250, 480, 680, 860, 1020, 1160];
+  const centre = (r) => [r.cx * 1.6, r.cy * 1.45];
+  const facing = new Map();
+  roots.forEach((r) => {
+    const size = (k) => Math.max(1, nodes.get(k).kids.filter((x) => !nodes.get(x).word).length) + .4;
+    const ks = r.kids.filter((k) => !nodes.get(k).word), all = ks.reduce((s, k) => s + size(k), 0), pulls = [];
+    let run = 0; const mids = ks.map((k) => { const s = size(k) / all * Math.PI * 2, m = run + s / 2; run += s; return m; });
+    DATA.bridges.forEach((b) => [[b.from, b.to], [b.to, b.from]].forEach(([a, z]) => {
+      let n = nodes.get(a); const o = roots.find((x) => x.realm === nodes.get(z).realm);
+      if (n.realm !== r.realm || !n.depth) return;
+      while (n.depth > 1) n = nodes.get(n.parent);
+      pulls.push([mids[ks.indexOf(n.id)], Math.atan2(centre(o)[1] - centre(r)[1], centre(o)[0] - centre(r)[0])]);
+    }));
+    let best = [-9, 0, 1];
+    for (const dir of [1, -1]) for (let i = 0; i < 72; i++) { const a0 = i * Math.PI / 36, s = pulls.reduce((t, [m, w]) => t + Math.cos(a0 + dir * m - w), 0); if (s > best[0] + 1e-6) best = [s, a0, dir]; }
+    facing.set(r.id, best);
+  });
+  function plan() {
+    const items = [];
+    for (const r of roots) {
+      const [cx, cy] = centre(r), [, turn0, dir] = facing.get(r.id), put = (n, x, y) => {
+        const more = n.kids.filter((k) => !see(nodes.get(k))).length, tw = wOf(n);
+        const it = { n, more, tw, w: n.depth ? tw + 30 + (more || wide.has(n.id) ? 44 : 0) : 150, h: n.depth ? (n.depth === 1 ? 54 : 46) : 150, x, y, ix: x, iy: y };
+        items.push(it); return it;
+      };
+      put(r, cx, cy);
+      const load = (n) => { const ks = n.kids.map((k) => nodes.get(k)).filter(see); return ks.length ? Math.max(1, ks.reduce((s, k) => s + load(k), 0)) : 1; };
+      const fan = (n, a0, a1) => {
+        const ks = n.kids.map((k) => nodes.get(k)).filter(see), all = ks.reduce((s, k) => s + load(k) + .4, 0); let a = a0;
+        ks.forEach((k, i) => {
+          const span = (a1 - a0) * (load(k) + .4) / all, mid = turn0 + dir * (a + span / 2), R = RINGS[Math.min(6, k.depth)] + (k.depth === 2 && i % 2 ? 84 : 0);
+          put(k, cx + Math.cos(mid) * R * 1.32, cy + Math.sin(mid) * R); fan(k, a, a + span); a += span;
+        });
+      };
+      fan(r, 0, Math.PI * 2);
+    }
+    for (let it = 0; it < 220; it++) {
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j], ox = (a.w + b.w) / 2 + 14 - Math.abs(a.x - b.x); if (ox <= 0) continue;
+        const oy = (a.h + b.h) / 2 + 12 - Math.abs(a.y - b.y); if (oy <= 0) continue;
+        const ma = a.n.depth ? (a.n.depth === 1 ? .4 : 1) : 0, mb = b.n.depth ? (b.n.depth === 1 ? .4 : 1) : 0, m = ma + mb; if (!m) continue;
+        if (ox < oy) { const s = (a.x < b.x ? 1 : -1) * ox; a.x -= s * ma / m; b.x += s * mb / m; }
+        else { const s = (a.y < b.y ? 1 : -1) * oy; a.y -= s * ma / m; b.y += s * mb / m; }
+      }
+      if (it < 180) for (const a of items) { a.x += (a.ix - a.x) * .015; a.y += (a.iy - a.y) * .015; }
+    }
+    return items;
+  }
+  const bowed = (p, q, i) => { const side = i % 2 ? 1 : -1, len = Math.hypot(q.x - p.x, q.y - p.y) || 1, bow = side * (70 + (i % 3) * 60); return [(p.x + q.x) / 2 - (q.y - p.y) / len * bow, (p.y + q.y) / 2 + (q.x - p.x) / len * bow]; };
+  const onArc = (p, q, c, t) => { const u = 1 - t; return [u * u * p.x + 2 * u * t * c[0] + t * t * q.x, u * u * p.y + 2 * u * t * c[1] + t * t * q.y]; };
+  function render() {
+    const items = plan(), at = new Map(items.map((i) => [i.n.id, i])), old = now, live = document.activeElement?.closest?.('.sn')?.dataset.id;
+    now = new Map();
+    world = sv('g', {});
+    const wireG = sv('g', { fill: 'none' }), archG = sv('g', {}), nodeG = sv('g', {});
+    wires = []; arches = []; shapes = [];
+    items.forEach((it) => {
+      const n = it.n, c = REALM[n.realm].c, p = n.parent && at.get(n.parent), from = old.get(n.id) || old.get(n.parent) || { x: it.x, y: it.y };
+      const pos = { x: from.x, y: from.y, fx: from.x, fy: from.y, tx: it.x, ty: it.y }; now.set(n.id, pos);
+      if (p) { const l = sv('path', { stroke: n.word ? TEAMS[n.word.team].c : c, 'stroke-width': n.depth === 1 ? 5 : 3, 'stroke-opacity': .6, class: n.depth > 1 ? 'w2' : '' }); wireG.append(l); wires.push([l, n.parent, n.id]); }
+      const d = Math.min(3, n.depth), g = sv('g', { class: 'sn' + (n.id === sel ? ' sel' : ''), style: '--rc:' + c, tabindex: 0, role: 'button', 'data-id': n.id, 'aria-label': n.label + (it.more ? '，還藏著 ' + it.more + ' 顆' : '') });
+      if (!n.depth) {
+        g.append(sv('g', { class: 'heart' }, [sv('path', { class: 'pill', d: 'M-38-74H38L76-36V36L38 74H-38L-76 36V-36z', fill: '#1C2E28', stroke: c, 'stroke-width': 4 }), sv('use', { href: '#' + REALM[n.realm].icon, x: -29, y: -64, width: 58, height: 58 }),
+          sv('text', { y: 32, 'font-size': 42, fill: c, class: 'core-t' }, n.label)]));
+      } else {
+        const w = it.w / 2, h = it.h / 2, big = it.more || wide.has(n.id), tag = d === 1 ? ' pill1' : ' d2';
+        g.append(sv('path', { class: 'pill' + tag, d: 'M' + (-w + 14) + ' ' + -h + 'H' + (w - 14) + 'L' + w + ' 0L' + (w - 14) + ' ' + h + 'H' + (-w + 14) + 'L' + -w + ' 0z', fill: n.word ? TEAMS[n.word.team].c : d === 1 ? c : '#1C2E28', stroke: n.word ? '#FFF0CC' : c, 'stroke-width': 2.5 }),
+          sv('text', { x: big ? -21 : 0, 'font-size': FS[d], fill: n.word || d === 1 ? '#13201C' : '#F4EFE4', class: d === 1 ? 't1' : 'd2' }, nLabel(n)));
+        if (big) g.append(sv('text', { x: w - 32, 'font-size': 21, fill: n.word || d === 1 ? '#13201C' : '#F2C675', class: d === 1 ? 'more1' : 'd2' }, it.more ? '+' + it.more : '－'));
+        if (d > 1) g.append(sv('circle', { r: 14, fill: n.word ? TEAMS[n.word.team].c : c, class: 'dot2' }));
+      }
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.id); } });
+      nodeG.append(g); shapes.push([g, n.id]);
+    });
+    const near = (id) => { let n = nodes.get(id); while (!at.has(n.id)) n = nodes.get(n.parent); return n.id; };
+    const tagsAt = [];
+    DATA.bridges.forEach((b, i) => {
+      const g = sv('g', { class: 'br' }), l = sv('path', {}), w = b.label.length * 22 + 26;
+      const lab = sv('g', {}, [sv('path', { class: 'brp', d: 'M' + -w / 2 + '-18H' + w / 2 + 'V18H' + -w / 2 + 'z', fill: '#261A13', stroke: '#DDA84F', 'stroke-width': 1.5 }), sv('text', {}, b.label)]);
+      g.append(l, lab); archG.append(g);
+      const a = at.get(near(b.from)), z = at.get(near(b.to)), c = bowed(a, z, i); let t = .5, best = 1e9;
+      for (let k = 0; k <= 24; k++) {
+        const s = .5 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .03, [x, y] = onArc(a, z, c, s);
+        const hit = items.filter((q) => Math.abs(q.x - x) < (q.w + w) / 2 + 8 && Math.abs(q.y - y) < (q.h + 40) / 2 + 6).length + tagsAt.filter((q) => Math.abs(q[0] - x) < 124 && Math.abs(q[1] - y) < 46).length;
+        if (hit < best) { best = hit; t = s; if (!hit) break; }
+      }
+      tagsAt.push(onArc(a, z, c, t)); arches.push([l, lab, near(b.from), near(b.to), i, t]);
+    });
+    world.append(wireG, archG, nodeG); svg.replaceChildren(world); aim();
+    cancelAnimationFrame(slide);
+    const t0 = performance.now(), go = (t) => { const p = still.matches ? 1 : clamp((t - t0) / 420, 0, 1), e = 1 - (1 - p) ** 3; now.forEach((q) => { q.x = lerp(q.fx, q.tx, e); q.y = lerp(q.fy, q.ty, e); }); place(); if (p < 1) slide = requestAnimationFrame(go); };
+    if (!old.size || still.matches) { now.forEach((q) => { q.x = q.tx; q.y = q.ty; }); place(); } else go(t0);
+    if (live) shapes.find((s) => s[1] === live)?.[0].focus({ preventScroll: true });
+  }
+  function place() {
+    shapes.forEach(([g, id]) => { const p = now.get(id); g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')'); });
+    wires.forEach(([l, a, b]) => { const p = now.get(a), q = now.get(b), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = (q.y - p.y) * .08, dy = (p.x - q.x) * .08; l.setAttribute('d', 'M' + p.x + ' ' + p.y + 'Q' + (mx + dx) + ' ' + (my + dy) + ' ' + q.x + ' ' + q.y); });
+    arches.forEach(([l, lab, a, b, i, t]) => {
+      const p = now.get(a), q = now.get(b), c = bowed(p, q, i);
+      l.setAttribute('d', 'M' + p.x + ' ' + p.y + 'Q' + c[0] + ' ' + c[1] + ' ' + q.x + ' ' + q.y);
+      lab.setAttribute('transform', 'translate(' + onArc(p, q, c, t).join(' ') + ')');
+    });
+  }
+  function aim() {
+    if (!world) return;
+    world.setAttribute('transform', 'translate(' + W / 2 + ' ' + H / 2 + ') scale(' + cam.k + ') translate(' + -cam.x + ' ' + -cam.y + ')');
+    const far = cam.k < .56; world.classList.toggle('far', far);
+    $$('.heart', world).forEach((t) => t.setAttribute('transform', 'scale(' + (far ? clamp(.52 / cam.k, 1, 2) : 1) + ')'));
+    $$('.t1', world).forEach((t) => { t.setAttribute('font-size', far ? clamp(16 / cam.k, 29, 60) : 29); });
+  }
+  function flyTo(x, y, k) {
+    cancelAnimationFrame(fly); const a = { ...cam }, t0 = performance.now();
+    const go = (t) => { const p = still.matches ? 1 : clamp((t - t0) / 600, 0, 1), e = p * p * (3 - 2 * p); cam = { x: lerp(a.x, x, e), y: lerp(a.y, y, e), k: Math.exp(lerp(Math.log(a.k), Math.log(k), e)) }; aim(); if (p < 1) fly = requestAnimationFrame(go); };
+    go(t0);
+  }
+  const zoom = (f, px, py) => { cancelAnimationFrame(fly); const k = clamp(cam.k * f, .12, 1.8), wx = cam.x + (px - W / 2) / cam.k, wy = cam.y + (py - H / 2) / cam.k; cam = { k, x: wx - (px - W / 2) / k, y: wy - (py - H / 2) / k }; aim(); };
+  function whole() { const v = [...now.values()], xs = v.map((p) => p.tx), ys = v.map((p) => p.ty), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys); flyTo((a + b) / 2, (c + d) / 2, clamp(Math.min(W / (b - a + 260), H / (d - c + 160)), .1, .75)); }
+  const nearK = () => (W < 620 ? .66 : .75);
+  function pick(id) {
+    const n = nodes.get(id); if (!n) return;
+    if (n.kids.some((k) => !see(nodes.get(k)))) wide.add(id); else if (wide.has(id) && sel === id) wide.delete(id);
+    sel = id; render();
+    const p = now.get(id); if (cam.k < .56) flyTo(p.tx, p.ty, nearK());
+    if (isUnlocked()) $('#sowbar').replaceChildren(slip(id, { fixed: true }).form);
+    else $('#sowbar').replaceChildren(el('p', {}, '明天中午 12:00 準時開放種新單詞！現在可以先在星盤上逛逛「' + n.label + '」。'));
+  }
+  const fingers = new Map(); let moved = 0, start = null;
+  svg.addEventListener('pointerdown', (e) => { cancelAnimationFrame(fly); if (!fingers.size) { moved = 0; start = e.target.closest('.sn')?.dataset.id || null; } fingers.set(e.pointerId, [e.clientX, e.clientY]); });
+  svg.addEventListener('pointermove', (e) => {
+    const p = fingers.get(e.pointerId); if (!p) return;
+    const box = svg.getBoundingClientRect(), q = [e.clientX, e.clientY], other = [...fingers].find(([k]) => k !== e.pointerId)?.[1];
+    if (other) { const d0 = Math.hypot(p[0] - other[0], p[1] - other[1]), d1 = Math.hypot(q[0] - other[0], q[1] - other[1]); if (d0 > 10) zoom(d1 / d0, (q[0] + other[0]) / 2 - box.left, (q[1] + other[1]) / 2 - box.top); moved = 99; }
+    else { moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); if (moved > 8) { if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); cam.x -= (q[0] - p[0]) / cam.k; cam.y -= (q[1] - p[1]) / cam.k; aim(); } }
+    fingers.set(e.pointerId, q);
+  });
+  const lift = (e) => { if (!fingers.delete(e.pointerId) || fingers.size) return; svg.classList.remove('drag'); if (e.type === 'pointerup' && moved <= 8 && start) pick(start); start = null; };
+  svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
+  svg.addEventListener('pointerleave', (e) => { if (!svg.hasPointerCapture(e.pointerId)) lift(e); });
+  svg.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const b = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .004), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  svg.addEventListener('focusin', (e) => { const g = e.target.closest('.sn'); if (!g || !g.matches(':focus-visible') || fingers.size) return; const p = now.get(g.dataset.id); if (Math.abs(p.x - cam.x) * cam.k > W * .42 || Math.abs(p.y - cam.y) * cam.k > H * .42) flyTo(p.tx, p.ty, cam.k); });
+  $('#skybar').append(...roots.map((r) => el('button', { class: 'ghost', type: 'button', style: '--rc:' + REALM[r.realm].c, on: { click: () => flyTo(now.get(r.id).tx, now.get(r.id).ty, nearK()) } }, '飛到' + r.label)),
+    el('span', { class: 'zoom' }, [['＋', '放大', () => zoom(1.3, W / 2, H / 2)], ['－', '縮小', () => zoom(1 / 1.3, W / 2, H / 2)], ['全景', '看全景', whole]].map(([t, a, f]) => el('button', { class: 'ghost', type: 'button', 'aria-label': a, on: { click: f } }, t))));
+  function measure() { const r = svg.getBoundingClientRect(); if (r.width) { W = r.width; H = r.height; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); aim(); } }
+  new ResizeObserver(measure).observe(svg);
+  return {
+    show() { measure(); if (!built) { built = true; cam.k = nearK(); render(); const r = roots.find((x) => x.realm === only) || roots[0], p = now.get(r.id); cam.x = p.tx; cam.y = p.ty; aim(); } else render(); },
+    refresh() { if (sel && !nodes.has(sel)) { sel = ''; $('#sowbar').replaceChildren(el('p', {}, '點一顆星，就能在它旁邊種下新單詞。')); } if (built && !$('#sky').hidden) render(); },
+  };
+})();
+function setView(v) {
+  const s = v === 'sky';
+  if ($('#sky').hidden === !s) return;
+  $('#sky').hidden = !s; $('#tree').hidden = s;
+  $('#vSky').setAttribute('aria-pressed', String(s)); $('#vTree').setAttribute('aria-pressed', String(!s));
+  if (s) sky.show();
+}
+$('#vSky').addEventListener('click', () => setView('sky'));
+$('#vTree').addEventListener('click', () => setView('tree'));
+
+/* ---------- 抽屜裡的五個小圓點 ---------- */
+const PEEK = ['岩漿冷掉，變成火成岩', '空心石頭裡長滿紫水晶', '河水慢慢切出深深峽谷', '貝殼被泥沙埋成了化石', '海浪敲出一座石頭拱門'];
+$$('.pin').forEach((b, i) => b.addEventListener('click', () => {
+  $$('.pin').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  const p = $('#plaque'); p.classList.remove('peek');
+  p.replaceChildren(el('em', {}, b.getAttribute('aria-label')), el('span', {}, PEEK[i]));
+  p.style.setProperty('--lx', b.style.getPropertyValue('--px')); void p.offsetWidth; p.classList.add('peek');
+}));
+
+/* ---------- 書籤 ---------- */
+(() => {
+  const ribs = $$('.rib'), secs = ribs.map((r) => $(r.getAttribute('href')));
+  const mark = () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) k = i; }); ribs.forEach((r, i) => r.setAttribute('aria-current', String(i === k))); };
+  let q = 0; addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; mark(); }); }, { passive: true }); mark();
+})();
+
+/* ---------- 活頁籤、蠟封、拉簾 ---------- */
+const tabs = $$('.tab'), leaves = $$('.leaf');
+function turn(i, focus) {
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+  leaves.forEach((l, k) => { l.hidden = k !== i; l.classList.remove('unfold'); });
+  void leaves[i].offsetWidth; leaves[i].classList.add('unfold');
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => turn(i));
+  t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn((i + d + 5) % 5, true); } });
+});
+function paintSeals() {
+  $$('.seal').forEach((b, i) => {
+    const on = st.seals.includes(i + 1); b.setAttribute('aria-pressed', String(on)); tabs[i].classList.toggle('done', on);
+    b.setAttribute('aria-label', on ? '已經蓋章，再按一次可以拿掉' : '畫完了，蓋上蠟封章');
+  });
+  $('#finale').hidden = st.seals.length < 5; $('#sumSeals').textContent = st.seals.length + ' / 5';
+}
+$$('.seal').forEach((b, i) => b.addEventListener('click', () => {
+  const on = st.seals.includes(i + 1);
+  st.seals = on ? st.seals.filter((s) => s !== i + 1) : [...st.seals, i + 1];
+  save(); paintSeals(); b.classList.remove('press');
+  if (!on) { void b.offsetWidth; b.classList.add('press'); toast(st.seals.length === 5 ? '五枚蠟封全部收齊了！' : '啪！收到第 ' + st.seals.length + ' 枚蠟封。'); }
+}));
+$$('.sheetbox').forEach((box) => {
+  const sheet = $('.sheet', box), range = $('.veilrange', box), pull = $('.pull', box);
+  const set = (v) => { sheet.style.setProperty('--cut', v + '%'); if (range) range.value = 100 - v; };
+  if (range) {
+    range.addEventListener('input', () => set(100 - range.value));
+    const drag = (e) => { const r = sheet.getBoundingClientRect(); set(clamp((e.clientX - r.left) / r.width * 100, 0, 100)); };
+    pull.addEventListener('pointerdown', (e) => { e.preventDefault(); pull.setPointerCapture(e.pointerId); });
+    pull.addEventListener('pointermove', (e) => { if (pull.hasPointerCapture(e.pointerId)) drag(e); });
+  }
+});
+
+$('#hideWords').addEventListener('click', (e) => { e.currentTarget.setAttribute('aria-pressed', String($('#leaves').classList.toggle('bare'))); });
+$('#enlarge').addEventListener('click', (e) => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(on)); $$('.pair').forEach((p) => p.classList.toggle('big', on));
+});
+
+/* ---------- 會轉的立體石頭 ---------- */
+const Solid = (() => {
+  const part = (v, f, more) => { const c = [0, 1, 2].map((k) => v.reduce((s, p) => s + p[k], 0) / v.length); return f.map((i) => ({ p: i.map((k) => v[k]), c, ...more })); };
+  const ball = (seed, rough, sx, sy, sz) => {
+    const g = (1 + Math.sqrt(5)) / 2, R = seeded(seed), key = new Map(), v = [];
+    const add = (p) => { const l = Math.hypot(...p), q = p.map((x) => x / l), k = q.map((x) => x.toFixed(3)).join(); if (!key.has(k)) { key.set(k, v.length); const m = 1 - rough * R(); v.push([q[0] * sx * m, q[1] * sy * m, q[2] * sz * m]); } return key.get(k); };
+    const b = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]];
+    const f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    const mid = (p, q) => p.map((x, k) => (x + q[k]) / 2), out = [];
+    f.forEach(([a, c, d]) => { const A = b[a], C = b[c], D = b[d], x = mid(A, C), y = mid(C, D), z = mid(D, A); [[A, x, z], [C, y, x], [D, z, y], [x, y, z]].forEach((t) => out.push(t.map(add))); });
+    return part(v, out);
+  };
+  const octa = (r) => part([[0, -r * 1.12, 0], [0, r * 1.12, 0], [r, 0, 0], [0, 0, r], [-r, 0, 0], [0, 0, -r]], [[0, 2, 3], [0, 3, 4], [0, 4, 5], [0, 5, 2], [1, 2, 3], [1, 3, 4], [1, 4, 5], [1, 5, 2]]);
+  const prism = (r, h, tip, dx, dy, dz, lean, turnY) => {
+    const v = [], f = [];
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; v.push([Math.cos(a) * r, 0, Math.sin(a) * r]); }
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; v.push([Math.cos(a) * r, -h, Math.sin(a) * r]); }
+    v.push([0, -h - tip, 0]);
+    for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; f.push([i, j, j + 6, i + 6], [i + 6, j + 6, 12]); } f.push([0, 1, 2, 3, 4, 5]);
+    const cl = Math.cos(lean), sl = Math.sin(lean), ct = Math.cos(turnY), sn = Math.sin(turnY);
+    return part(v.map(([x, y, z]) => { const X = x * cl - y * sl, Y = x * sl + y * cl; return [X * ct + z * sn + dx, Y + dy, -X * sn + z * ct + dz]; }), f);
+  };
+  const cluster = () => [prism(.3, .85, .42, 0, .62, 0, 0, 0), ...[0, 1, 2, 3, 4, 5].map((i) => prism(.17 + (i % 3) * .035, .42 + (i % 2) * .25, .26, Math.cos(i * 1.047) * .34, .64, Math.sin(i * 1.047) * .34, .5 + (i % 2) * .16, -i * 1.047))].flat();
+  const slice = () => {
+    const n = 18, R = seeded(77), wob = [...Array(n)].map(() => .9 + R() * .16), at = (m, z) => wob.map((w, i) => [Math.cos(i / n * 6.283) * w * m * 1.05, Math.sin(i / n * 6.283) * w * m * .86, z]);
+    const F = at(.98, .2), B = at(.98, -.2), out = [];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; out.push({ p: [F[i], F[j], B[j], B[i]], c: [0, 0, 0], col: '#7A4A36' }); }
+    const bands = ['#8A3A22', '#D4623E', '#F0A070', '#C24A2A', '#F6CFA6', '#D4623E', '#F3B27F', '#A83A20', '#FBE6CE', '#D98A5C'];
+    for (const s of [1, -1]) bands.forEach((c, k) => out.push({ p: at(.98 - k * .096, s * .2), c: [0, 0, 0], col: c, rank: k, flat: 1 }));
+    return out;
+  };
+  const L = [-.42, -.68, .6];
+  function draw(g, faces, ry, rx, size, cx, cy, look) {
+    const cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+    const spin = ([x, y, z]) => { const X = x * cy1 + z * sy1, Z = -x * sy1 + z * cy1; return [X, y * cx1 - Z * sx1, y * sx1 + Z * cx1]; };
+    const list = faces.map((f) => {
+      const p = f.p.map(spin), c = spin(f.c), m = [0, 1, 2].map((k) => p.reduce((s, q) => s + q[k], 0) / p.length);
+      const a = p[0], b = p[Math.floor(p.length / 3)] , d = p[Math.floor(p.length * 2 / 3)], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+      let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; n = n.map((q) => q / l);
+      if (n[0] * (m[0] - c[0]) + n[1] * (m[1] - c[1]) + n[2] * (m[2] - c[2]) < 0) n = n.map((q) => -q);
+      return { p, n, z: m[2] + (f.rank || 0) * .002, f };
+    }).filter((q) => look.clear && !q.f.flat || q.n[2] > .01).sort((a, b) => (a.n[2] > 0) - (b.n[2] > 0) && look.solo ? (a.n[2] > 0) - (b.n[2] > 0) : a.z - b.z);
+    while (g.childNodes.length < list.length) g.append(sv('polygon', { 'stroke-linejoin': 'round' }));
+    [...g.childNodes].forEach((node, i) => {
+      const q = list[i]; if (!q) { node.setAttribute('points', ''); return; }
+      const lit = q.n[0] * L[0] + q.n[1] * L[1] + q.n[2] * L[2], back = q.n[2] <= .01, spec = Math.pow(Math.max(0, 2 * lit * q.n[2] - L[2]), 14);
+      let c = q.f.col || look.c;
+      c = lit > 0 ? mix(c, '#FFFFFF', q.f.flat ? lit * .12 : lit * look.shine) : mix(c, look.dark, -lit * .8 + .12);
+      if (look.flash) { const t = Math.sin(q.n[0] * 5 + ry * 2.2 + q.n[1] * 3) * .5 + .5, k = Math.max(0, lit) * .95; c = mix(c, t > .66 ? '#2F8BE8' : t > .33 ? '#35C6B4' : '#D9C24E', k); }
+      c = mix(c, '#FFFFFF', clamp(spec, 0, 1) * .85);
+      node.setAttribute('points', q.p.map((p) => (cx + p[0] * size).toFixed(1) + ',' + (cy + p[1] * size).toFixed(1)).join(' '));
+      node.setAttribute('fill', c); node.setAttribute('fill-opacity', back ? .4 : look.clear || 1);
+      node.setAttribute('stroke', q.f.flat ? 'none' : mix(look.c, '#FFFFFF', look.edge ?? .5)); node.setAttribute('stroke-opacity', back ? .25 : .55); node.setAttribute('stroke-width', .8);
+    });
+  }
+  return { octa, ball, cluster, slice, draw };
+})();
+
+/* ---------- 版面一：旋轉寶石盤 ---------- */
+(() => {
+  const G = DATA.gems, g = $('#bigGem'), stage = $('#wheel');
+  const KIND = [
+    [Solid.cluster(), { c: '#9B6DD6', dark: '#2A1248', shine: .6, clear: .9 }, -.18, 92],
+    [Solid.ball(11, .24, 1, .84, .9), { c: '#39414E', dark: '#05070A', shine: .42, edge: .25 }, -.2, 88],
+    [Solid.ball(5, .1, 1.1, .74, .62), { c: '#4A5A5E', dark: '#12191B', shine: .3, flash: 1, edge: .2 }, -.25, 86],
+    [Solid.octa(1), { c: '#3E9C7B', dark: '#0C3B2A', shine: .68, clear: .82, solo: 1 }, -.28, 92],
+    [Solid.slice(), { c: '#D4623E', dark: '#4A1A0C', shine: .3 }, -.16, 92],
+    [Solid.ball(23, .16, 1, .86, .88), { c: '#D98CA3', dark: '#6E2F45', shine: .66, clear: .92, solo: 1 }, -.2, 86],
+  ];
+  let at = 0, ry = .5, rx = -.2, v = 0, grab = null;
+  const paint = () => { const [m, look, , size] = KIND[at]; Solid.draw(g, m, ry, rx, size, 0, 0, look); };
+  const run = loop(stage, (dt) => { if (!grab) { ry += (at === 4 ? Math.cos(ry) * .25 + .3 : .45) * dt + v * dt; v *= Math.pow(.12, dt); rx = lerp(rx, KIND[at][2], dt * 1.5); } paint(); });
+  const btns = $$('.gem', stage);
+  function pick(i) {
+    if (i !== at) while (g.firstChild) g.firstChild.remove();
+    at = i; v = 13; if (still.matches) ry = .6;
+    let r = Number(stage.dataset.rot || 0), want = -i * 60, d = ((want - r) % 360 + 540) % 360 - 180; r += d; stage.dataset.rot = r; stage.style.setProperty('--rot', r + 'deg');
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    $('#gemName').textContent = G[i].name; $('#gLook').textContent = G[i].look; $('#gFeel').textContent = G[i].feel; $('#gNick').textContent = G[i].nick;
+    paint(); run.wake();
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  const box = $('.bigone', stage);
+  box.addEventListener('pointerdown', (e) => { grab = [e.clientX, e.clientY]; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', (e) => { if (!grab) return; const dx = e.clientX - grab[0], dy = e.clientY - grab[1]; ry += dx * .012; rx = clamp(rx + dy * .008, -1, 1); v = clamp(dx * .5, -14, 14); grab = [e.clientX, e.clientY]; paint(); });
+  const drop = () => { grab = null; }; box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+  pick(0); v = 0;
+})();
+
+/* ---------- 版面二：明礬養晶懷錶 ---------- */
+(() => {
+  const jar = $('#jar'), day = $('#day'), big = $('#xtal'), fuzz = $('#fuzz'), sand = $('#sand'), glint = $('#glint');
+  const shape = Solid.octa(1), look = { c: '#CFE9EE', dark: '#5C8E9C', shine: .8, clear: .78, solo: 1, edge: .9 }, R = seeded(9);
+  const bits = [...Array(34)].map((_, i) => ({ x: 150 + (R() - .5) * 13, y: 100 + i * 2.6 + R() * 3, s: 2 + R() * 3.4, at: 3 + R() * 14 }));
+  const grit = [...Array(150)].map(() => ({ x: 82 + R() * 136, h: R(), s: 2 + R() * 3.6, at: R() * 34, r: R() * 90 }));
+  bits.forEach((b) => { b.n = sv('path', { d: 'M0-1L.9 0 0 1-.9 0z', fill: '#EAF7F9', stroke: '#8FBAC4', 'stroke-width': .2 }); fuzz.append(b.n); });
+  grit.sort((a, b) => a.h - b.h).forEach((b) => { b.y = 303 - b.h * 34 * (1 - Math.abs(b.x - 150) / 105); b.n = sv('path', { d: 'M0-1L.95 0 0 1-.95 0z', fill: b.h > .5 ? '#F3FBFC' : '#CDE6EB', stroke: '#7FAAB6', 'stroke-width': .2 }); sand.append(b.n); });
+  let d = 1, fast = false, ry = .5, auto = 0;
+  const sizeAt = (x) => (x <= 12 ? lerp(4, 6, (x - 1) / 11) : lerp(6, 15, (x - 12) / 48));
+  function paint(t) {
+    const top = lerp(92, 118, (d - 1) / 59), wave = (k) => Math.sin(t * 1.7 + k) * 1.6;
+    $('#water').setAttribute('d', 'M72 ' + (top + wave(0)) + 'Q111 ' + (top + 4 + wave(1)) + ' 150 ' + (top + wave(2)) + 'T228 ' + (top + wave(3)) + 'V286Q228 308 206 308H94Q72 308 72 286z');
+    $('#skin').setAttribute('d', 'M72 ' + (top + wave(0)) + 'Q111 ' + (top + 4 + wave(1)) + ' 150 ' + (top + wave(2)) + 'T228 ' + (top + wave(3)));
+    [...glint.childNodes].forEach((n, i) => { n.setAttribute('transform', 'translate(' + (Math.sin(t * .8 + i * 2) * 9) + ' ' + (top + 34 + i * 36) + ')'); n.setAttribute('opacity', .28 + .24 * Math.sin(t * 1.4 + i)); });
+    const mm = sizeAt(d);
+    big.style.display = fast ? 'none' : ''; $('#thread').setAttribute('d', 'M150 44V' + (fast ? 208 : 214 - mm * 3.6));
+    if (!fast) Solid.draw(big, shape, ry, -.24, mm * 3.6, 150, 214, look);
+    bits.forEach((b) => { const s = fast ? b.s * 1.2 * ramp(d, 1, 6) : b.s * ramp(d, b.at, b.at + 5); b.n.setAttribute('transform', 'translate(' + b.x + ' ' + (b.y + (fast ? 12 : 4)) + ') scale(' + s + ')'); });
+    fuzz.style.display = '';
+    grit.forEach((b) => { const s = fast ? b.s * ramp(d, b.at * .4, b.at * .4 + 6) : b.h < .16 ? b.s * .7 * ramp(d, 20, 50) : 0; b.n.setAttribute('transform', 'translate(' + b.x + ' ' + b.y + ') rotate(' + b.r + ') scale(' + s + ')'); });
+    $('#tick').setAttribute('transform', 'rotate(' + (d / 60 * 360) + ' 60 72)');
+  }
+  function tell() {
+    const n = Math.round(d); $('#dayN').textContent = '第 ' + n + ' 天'; $('#mmN').textContent = fast ? '碎晶砂' : sizeAt(d).toFixed(d < 60 && d > 1 ? 1 : 0) + ' mm';
+    $('#alumSay').textContent = fast ? '搖晃又急著冷，長出滿瓶碎晶砂' : n < 5 ? '小小八面體，剛掛上棉線' : n < 25 ? '毛線也長出一排小晶' : n < 50 ? '不去吵它，一層一層長大' : '等了兩個月，長成大寶石！';
+    day.value = n; day.setAttribute('aria-valuetext', '第 ' + n + ' 天');
+  }
+  const run = loop(jar, (dt, t) => { ry += dt * .5; if (auto) { d = Math.min(60, d + dt * 11); tell(); if (d >= 60) { auto = 0; playText(); } } paint(t); });
+  const playText = () => { $('#dayGo').textContent = auto ? '停一下' : '讓時間自己走'; };
+  day.addEventListener('input', () => { d = Number(day.value); auto = 0; playText(); tell(); paint(performance.now() / 1000); });
+  $('#dayGo').addEventListener('click', () => { if (still.matches) { d = d >= 60 ? 1 : d < 12 ? 12 : 60; tell(); paint(0); return; } auto = auto ? 0 : 1; if (auto && d >= 60) d = 1; playText(); run.wake(); });
+  $$('.cool').forEach((b) => b.addEventListener('click', () => {
+    fast = b.dataset.fast === '1'; $$('.cool').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (fast) { const g = $('#jarBody'); g.classList.remove('jarshake'); void jar.getBoundingClientRect(); g.classList.add('jarshake'); }
+    tell(); paint(performance.now() / 1000);
+  }));
+  tell(); paint(0);
+})();
+
+/* ---------- 版面三：快慢水流沖刷槽 ---------- */
+(() => {
+  const cv = $('#flume'), rod = $('#flow'), W = 600, H = 280, FLOOR = 262, N = 101, SX = W / (N - 1), R = seeded(31);
+  let u = .2, aimU = .2, t = 0, carve = .15;
+  const bed = Float32Array.from({ length: N }, (_, i) => 16 + Math.sin(i * .19) * 3);
+  const yBed = (x) => { const f = clamp(x / SX, 0, N - 1.001), i = f | 0; return FLOOR - lerp(bed[i], bed[i + 1], f - i); };
+  const top = (x) => 62 - u * 6 + Math.sin(x * .021 - t * (1.2 + u * 5)) * (1.5 + u * 5) + Math.sin(x * .057 - t * (2 + u * 8)) * u * 4;
+  const speed = (x, y) => { const b = yBed(x); return (16 + 330 * u) * Math.pow(clamp((b - y) / 150, .02, 1), .3); };
+  const sand = [...Array(330)].map(() => ({ x: R() * W, y: 90 + R() * 150, vx: 20, vy: 0, s: 1.3 + R() * 1.4, c: R() > .5 ? '#F0CB7C' : '#D9A94F' }));
+  const rough = (n, k) => [...Array(n)].map((_, i) => { const a = i / n * 6.283; return [Math.cos(a) * (1 - R() * k), Math.sin(a) * (1 - R() * k)]; });
+  const stone = (kind, r, c, x) => ({ kind, r, c, x, y: 100, vx: 0, vy: 0, a: R() * 6, w: 0, p: rough(kind === 'big' ? 11 : 9, .16) });
+  const stones = [
+    ...[19, 23, 17].map((r, i) => stone('big', r, ['#6F7A80', '#5C666D', '#7F7A72'][i], 120 + i * 175)),
+    ...[...Array(15)].map((_, i) => stone('peb', 5 + R() * 4, ['#B9A48C', '#98A2A3', '#A37F68', '#C9C0AE'][i % 4], 20 + i * 39)),
+    ...[0, 1, 2, 3].map((i) => stone('jade', 7.5 + i % 2, '#2FA36B', 70 + i * 150)),
+  ];
+  const START = { peb: .36, jade: .5, big: .7 };
+  let drops = [];
+  const streaks = [...Array(26)].map(() => ({ x: R() * W, y: 74 + R() * 130, l: 14 + R() * 26 }));
+  function step(dt) {
+    t += dt; u = lerp(u, aimU, Math.min(1, dt * 2.4));
+    const wild = ramp(u, .32, .9), nb = bed.slice();
+    for (let i = 0; i < N; i++) {
+      const a = bed[Math.max(0, i - 1)], b = bed[Math.min(N - 1, i + 1)], slope = (a + b) / 2 - bed[i];
+      nb[i] += slope * Math.min(.45, dt * (5 + wild * 12));
+      if (u > .42 && nb[i] > 7) { const cut = (u - .42) * 13 * dt * (.5 + R()); nb[i] -= cut; }
+    }
+    bed.set(nb);
+    for (const p of sand) {
+      const U = speed(p.x, p.y);
+      p.vx += (U * .95 - p.vx) * Math.min(1, dt * 7);
+      p.vy += (24 + 34 * (1 - wild) - p.vy) * Math.min(1, dt * 5) + (R() - .5) * 760 * u * u * dt * 6;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const b = yBed(p.x), s = top(p.x) + 5;
+      if (p.y < s) { p.y = s; p.vy = Math.abs(p.vy) * .4; }
+      if (p.y > b - 1) {
+        if (u < .4) { const i = clamp(Math.round(p.x / SX), 0, N - 1); if (bed[i] < 58) bed[i] += 1.5; p.x = R() < .25 ? -4 : R() * W; p.y = s + 8 + R() * 70; p.vx = U; p.vy = 0; }
+        else { p.y = b - 1.5; p.vy = -(20 + R() * 190 * u); }
+      }
+      if (p.x > W + 4) { p.x = -4; p.y = s + 10 + R() * (b - s - 20); }
+    }
+    for (const q of stones) {
+      const b = yBed(q.x), on = q.y > b - q.r - 1.5, go = ramp(u, START[q.kind], 1), U = speed(q.x, q.y);
+      if (on) {
+        const want = go * U * (q.kind === 'big' ? .3 : .55);
+        q.vx += (want - q.vx) * Math.min(1, dt * (q.kind === 'big' ? 2 : 5));
+        if (go > .06 && q.kind !== 'big' && R() < dt * 3.4 * (1 + go)) q.vy = -(50 + R() * 150 * go);
+      } else q.vx += (U * .6 - q.vx) * dt * (q.kind === 'big' ? .4 : 1.4);
+      q.vy += 430 * dt; q.vy *= 1 - dt * 1.4; q.x += q.vx * dt; q.y += q.vy * dt;
+      const sink = q.r * .72, b2 = yBed(q.x) - sink;
+      if (q.y > b2) { q.y = b2; q.vy = q.vy > 60 ? -q.vy * .28 : 0; }
+      q.w = q.vx / q.r; q.a += q.w * dt;
+      if (q.x > W + q.r) { q.x = -q.r; q.y = Math.min(q.y, yBed(0) - q.r); }
+    }
+    for (let k = 0; k < 2; k++) for (let i = 0; i < stones.length; i++) for (let j = i + 1; j < stones.length; j++) {
+      const a = stones[i], b = stones[j], dx = b.x - a.x, dy = b.y - a.y, m = (a.r + b.r) * .94, d = Math.hypot(dx, dy); if (d >= m || !d) continue;
+      const ma = a.r ** 3, mb = b.r ** 3, f = (m - d) / d, A = mb / (ma + mb), B = 1 - A; a.x -= dx * f * A; a.y -= dy * f * A; b.x += dx * f * B; b.y += dy * f * B;
+      const vn = ((b.vx - a.vx) * dx + (b.vy - a.vy) * dy) / d; if (vn < 0) { a.vx += dx / d * vn * A * 1.2; a.vy += dy / d * vn * A * 1.2; b.vx -= dx / d * vn * B * 1.2; b.vy -= dy / d * vn * B * 1.2; }
+    }
+    if (u > .5) for (let k = 0; k < 3; k++) if (R() < (u - .5) * 1.7 && drops.length < 130) { const s = R() < .5 ? stones[(R() * 3) | 0].x + 8 : R() * W; drops.push({ x: s, y: top(s), vx: 40 + R() * 190 * u, vy: -(70 + R() * 170 * u), r: 1 + R() * 2.6 }); }
+    drops = drops.filter((p) => { p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; return p.y < top(p.x) + 3 && p.x < W; });
+    streaks.forEach((s) => { s.x += speed(s.x, s.y) * dt * 1.1; if (s.x > W + 50) { s.x = -60; s.y = 76 + R() * 130; } });
+  }
+  function draw() {
+    const g = fit(cv, W, H); g.fillStyle = '#10181E'; g.fillRect(0, 0, W, H);
+    const surf = () => { g.beginPath(); g.moveTo(0, top(0)); for (let x = 8; x <= W; x += 8) g.lineTo(x, top(x)); };
+    surf(); g.lineTo(W, H); g.lineTo(0, H); g.fillStyle = mix('#3FA3B5', '#8A8256', ramp(u, .4, 1) * .62); g.fill();
+    surf(); g.lineTo(W, 150); g.lineTo(0, 150); g.fillStyle = 'rgba(200,245,250,.13)'; g.fill();
+    g.strokeStyle = 'rgba(235,252,255,.38)'; g.lineWidth = 1.6; g.lineCap = 'round';
+    streaks.forEach((s) => { if (s.y > yBed(s.x) - 6) return; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + s.l * (.5 + u * 2.4), s.y); g.stroke(); });
+    const ground = (k) => { g.beginPath(); g.moveTo(0, H); for (let i = 0; i < N; i++) g.lineTo(i * SX, FLOOR - bed[i] * k); g.lineTo(W, H); g.closePath(); };
+    stones.filter((s) => s.kind === 'big').forEach(rock);
+    ground(1); g.fillStyle = '#E0B25C'; g.fill(); ground(.68); g.fillStyle = '#C8934A'; g.fill(); ground(.34); g.fillStyle = '#A8733A'; g.fill();
+    g.beginPath(); for (let i = 0; i < N; i++) g[i ? 'lineTo' : 'moveTo'](i * SX, FLOOR - bed[i]); g.strokeStyle = '#F8DC9A'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#5B4030'; g.fillRect(0, FLOOR, W, H - FLOOR);
+    stones.filter((s) => s.kind !== 'big').forEach(rock);
+    for (const p of sand) { g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s * 1.7, p.s * 1.3); }
+    surf(); g.strokeStyle = '#E9FBFD'; g.lineWidth = 2 + u * 2.4; g.stroke();
+    g.fillStyle = '#F4FDFF'; for (const p of drops) { g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
+    function rock(s) {
+      g.save(); g.translate(s.x, s.y); g.rotate(s.a);
+      const path = (k, ox, oy) => { g.beginPath(); s.p.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p[0] * s.r * k + ox, p[1] * s.r * k + oy)); g.closePath(); };
+      path(1, 0, 0); g.fillStyle = mix(s.c, '#10181E', .42); g.fill(); g.rotate(-s.a); g.translate(-s.r * .1, -s.r * .14); g.rotate(s.a); path(.8, 0, 0); g.fillStyle = s.c; g.fill();
+      g.rotate(-s.a); g.translate(-s.r * .16, -s.r * .2); g.rotate(s.a); path(.4, 0, 0); g.fillStyle = mix(s.c, '#FFFFFF', s.kind === 'jade' ? .55 : .3); g.fill(); g.restore();
+    }
+  }
+  /* 彎彎的河：越急，外側挖得越深，內側沙洲長得越大 */
+  const X = [...Array(76)].map((_, i) => i * 8), MID = 105;
+  const line = (amp, off) => X.map((x) => { const k = x / 600 * Math.PI * 4, y = MID + Math.sin(k) * amp, s = Math.cos(k) * amp * Math.PI * 4 / 600, l = Math.hypot(1, s); return [x - s / l * off, y + off / l]; });
+  const d = (p) => p.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+  const jades = [...$('#bendJade').children];
+  function bend(dt) {
+    carve = lerp(carve, .08 + aimU * .92, dt < 0 ? 1 : Math.min(1, dt * .7));
+    const A0 = 26, A = lerp(28, 62, carve), w = 17, up0 = line(A0, -w), lo0 = line(A0, w), up = line(A, -w), lo = line(A, w);
+    $('#river').setAttribute('d', d(up) + d(lo.slice().reverse()).replace('M', 'L') + 'z');
+    const cut = [], bar = [];
+    for (let h = 0; h < 4; h++) {
+      const a = Math.round(h * 18.75 + 3), b = Math.round((h + 1) * 18.75 - 3), down = h % 2 === 0, out = down ? lo : up, inn = down ? up : lo, was = down ? up0 : lo0;
+      cut.push(d(out.slice(a, b))); bar.push(d(was.slice(a, b)) + d(inn.slice(a, b).reverse()).replace('M', 'L') + 'z');
+      const m = (a + b) >> 1; jades[h].setAttribute('transform', 'translate(' + inn[m][0] + ' ' + lerp(was[m][1], inn[m][1], .62) + ') scale(' + clamp((carve - .25) * 1.9, 0, 1.25) + ')');
+    }
+    $('#cuts').setAttribute('d', cut.join('')); $('#cuts').setAttribute('stroke-width', 3 + carve * 8); $('#bars').setAttribute('d', bar.join(''));
+    $('#current').setAttribute('d', d(line(A, 0))); $('#current').setAttribute('stroke-dashoffset', -t * (20 + u * 150) % 46);
+  }
+  const say = () => { $('#flowSay').textContent = aimU < .34 ? '水很慢：細沙沉下來，河床變高' : aimU < .52 ? '快一點：小卵石開始蹦蹦跳' : aimU < .72 ? '好急：細沙飛奔，玉石也滾了' : '暴雨來了！連大巨石都滾動'; };
+  const run = loop($('#flumeBox'), (dt) => { step(dt); draw(); bend(dt); });
+  function set() { aimU = Number(rod.value) / 100; say(); if (still.matches) { u = aimU; for (let i = 0; i < 240; i++) step(1 / 40); draw(); bend(-1); } else run.wake(); }
+  rod.addEventListener('input', set);
+  for (let i = 0; i < 200; i++) step(1 / 40);
+  new ResizeObserver(() => { if (cv.clientWidth) draw(); }).observe(cv);
+  say(); bend(-1);
+})();
+
+/* ---------- 版面四：剪紙三岩劇場 ---------- */
+(() => {
+  const root = $('#theatre'), TOPS = [196, 226, 254, 282, 312], COL = ['#D8AE6B', '#8FA075', '#BE7448', '#8E7D6C', '#5F4C47'], R = seeded(5);
+  const P = (d, fill, more) => sv('path', { d, fill, ...more });
+  const G = () => sv('g', {});
+  const sky = P('M0 0h600v360H0z', '#F1DDB6'), far = G(), vol = G(), hill = G(), ground = G(), basin = G(), rain = G(), clouds = G(), blobs = G(), squeeze = G(), curtain = G();
+  far.append(P('M0 0h600v360H0z', '#F1DDB6'), sv('circle', { cx: 486, cy: 74, r: 34, fill: '#F7F0DC' }), P('M0 150L70 112 150 146 232 96 330 148 420 108 520 150 600 118V240H0z', '#C9C39A'), P('M0 176L90 142 190 176 290 138 400 178 500 146 600 172V250H0z', '#A9B08A'));
+  /* 火山三層紙 */
+  const coneShade = P('M140 214L262 74 292 84 318 72 460 214z', '#1A0F0A', { opacity: .3, transform: 'translate(0 -5)' });
+  vol.append(coneShade, P('M140 214L262 74 292 84 318 72 460 214z', '#5E4A46'), P('M176 214L268 108 294 116 316 106 424 214z', '#7A5C50'), P('M214 214L276 146 296 152 314 144 386 214z', '#96705A'), P('M262 74L292 84 318 72 308 92 274 92z', '#3B2C2A'));
+  const flows = ['M268 82Q244 122 218 146T160 210', 'M314 80Q340 128 366 156T436 210', 'M294 90Q300 130 286 168T292 212'].map((p) => { const n = sv('path', { d: p, fill: 'none', 'stroke-linecap': 'round', 'stroke-width': 15, pathLength: 100, 'stroke-dasharray': 100 }); vol.append(n); return n; });
+  const strata = TOPS.map((_, i) => { const s = P('', '#1A0F0A', { opacity: .26, transform: 'translate(0 -5)' }), f = P('', COL[i], { stroke: '#FFF3D6', 'stroke-opacity': .55, 'stroke-width': 1.6 }); ground.append(s, f); return [s, f]; });
+  const pipe = sv('path', { d: 'M292 350Q286 300 294 250T290 88', fill: 'none', stroke: '#FF7A2E', 'stroke-width': 17, 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': 100 });
+  const pipeIn = sv('path', { d: 'M292 350Q286 300 294 250T290 88', fill: 'none', stroke: '#FFD36B', 'stroke-width': 7, 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': 100 });
+  const pool = P('M180 360Q196 322 246 326T344 324 416 360z', '#F2602A'), poolIn = P('M214 360Q232 338 276 340T384 360z', '#FFC457');
+  /* 風雨 */
+  hill.append(P('M-10 214V70L34 56 84 92 132 118 196 176 246 214z', '#1A0F0A', { opacity: .3, transform: 'translate(0 -5)' }), P('M-10 214V70L34 56 84 92 132 118 196 176 246 214z', '#8E9E72'), P('M-10 214V104L30 92 92 128 150 164 206 214z', '#B08A5A'), P('M-10 214V146L34 138 100 172 150 214z', '#8E6B4A'));
+  const beds = ['#A8733A', '#D9B26A', '#8C9A80', '#C98B58', '#E8CE93'].map((c) => { const s = P('', '#1A0F0A', { opacity: .22, transform: 'translate(0 -4)' }), f = P('', c, { stroke: '#FFF3D6', 'stroke-opacity': .6, 'stroke-width': 1.4 }); basin.append(s, f); return f; });
+  const chips = [...Array(46)].map((_, i) => { const n = P('M-5-3L2-6 6 0 1 5-5 3z', ['#7A5C40', '#D9B26A', '#8C9A80', '#B08A5A'][i % 4]); rain.append(n); return { n, o: R(), e: 270 + R() * 290, s: .6 + R() * .8 }; });
+  const lines = [...Array(44)].map(() => { const n = sv('path', { d: 'M0 0l-9 26', stroke: '#3E7E96', 'stroke-width': 3, 'stroke-linecap': 'round' }); rain.append(n); return { n, x: R() * 640, o: R() }; });
+  const puff = 'M0 0c-26 2-34-26-10-32 2-26 40-32 50-10 16-14 44-2 38 18 24 2 24 26 2 26z';
+  [[110, 78, 1.25, '#7F8E96'], [250, 58, 1.05, '#97A5AB'], [400, 82, 1.2, '#8896A0']].forEach(([x, y, k, c]) => clouds.append(sv('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + k + ')' }, [P(puff, '#1A0F0A', { opacity: .25, transform: 'translate(3 6)' }), P(puff, c), P(puff, '#D9E1E3', { transform: 'translate(10 -4) scale(.72)' })])));
+  const bombs = [...Array(30)].map((_, i) => { const n = P('M-6-3L1-7 7-1 3 6-5 5z', i % 3 ? '#FF7A2E' : '#FFD36B'); blobs.append(n); return { n, o: R(), vx: (R() - .5) * 250, vy: 150 + R() * 130 }; });
+  const smoke = [...Array(9)].map((_, i) => { const n = sv('circle', { r: 16, fill: i % 2 ? '#6B6262' : '#8E8480' }); blobs.append(n); return { n, o: i / 9 }; });
+  const arrow = 'M0-26h52v-20l44 46-44 46v-20H0z';
+  const pushL = sv('g', {}, [P('M-120 176H0V360h-120z', '#1A0F0A', { opacity: .35, transform: 'translate(6 0)' }), P('M-120 176H0V360h-120z', '#6B4427'), P(arrow, '#DDA84F', { transform: 'translate(-104 268) scale(.9)' })]);
+  const pushR = sv('g', {}, [P('M0 176h120v184H0z', '#1A0F0A', { opacity: .35, transform: 'translate(-6 0)' }), P('M0 176h120v184H0z', '#6B4427'), P(arrow, '#DDA84F', { transform: 'translate(104 268) scale(-.9 .9)' })]);
+  squeeze.append(pushL, pushR);
+  const press = [330, 440, 550].map((x) => { const n = P(arrow, '#DDA84F'); basin.append(n); return [n, x]; });
+  curtain.append(P('M0 0H600V20Q560 40 520 20T440 20 360 20 280 20 200 20 120 20 40 20L0 30z', '#7C2E22', { stroke: '#DDA84F', 'stroke-width': 2 }), P('M0 0H24Q34 90 14 180T22 360H0z', '#8E3A2A'), P('M600 0H576Q566 90 586 180T578 360H600z', '#8E3A2A'));
+  root.append(sky, far, vol, hill, ground, pool, poolIn, pipe, pipeIn, basin, blobs, clouds, rain, squeeze, curtain);
+
+  let mode = 1, p = 0, clock = 0, vis = { vol: 1, hill: 0 }, turnAt = 0;
+  const lava = (n, k, c) => { n.setAttribute('stroke-dashoffset', 100 - k * 100); if (c) n.setAttribute('stroke', c); n.style.opacity = k > .005 ? 1 : 0; };
+  const show = (g, k) => { g.style.opacity = k; g.style.display = k < .01 ? 'none' : ''; };
+  function paint(dt) {
+    clock += Math.max(0, dt);
+    vis.vol = lerp(vis.vol, mode === 1 || mode === 4 ? 1 : 0, dt < 0 ? 1 : Math.min(1, dt * 4)); vis.hill = lerp(vis.hill, mode === 2 ? 1 : 0, dt < 0 ? 1 : Math.min(1, dt * 4));
+    vol.setAttribute('transform', 'translate(0 ' + (1 - vis.vol) * 170 + ')'); hill.setAttribute('transform', 'translate(' + (vis.hill - 1) * 270 + ' 0)');
+    const f = mode === 3 ? ramp(p, .08, .72) : 0, hot = mode === 3 ? ramp(p, .3, .8) : mode === 4 ? ramp(p, .05, .7) : 0;
+    TOPS.forEach((y0, i) => {
+      const y = (x) => { const c = Math.sin(x / 600 * Math.PI); return y0 - f * c * (64 - i * 8) + f * Math.pow(c, .6) * Math.sin(x / 600 * Math.PI * 7 + i * .16) * (30 - i * 2.5) + Math.sin(x * .021 + i * 1.7) * 3 + (mode === 4 ? Math.sin(x * .03 + clock * 2 + i) * hot * 5 : 0); };
+      let d = 'M0 360'; for (let x = 0; x <= 600; x += 10) d += 'L' + x + ' ' + y(x).toFixed(1); d += 'L600 360z';
+      strata[i][0].setAttribute('d', d); strata[i][1].setAttribute('d', d);
+      strata[i][1].setAttribute('fill', mix(COL[i], mode === 4 ? ['#D98A4E', '#EE7A36', '#FF8A34', '#FFA63E', '#FFC95C'][i] : ['#C9756A', '#A5484C', '#D05E44', '#8E3B4A', '#E07A3C'][i], hot * (mode === 4 ? 1 : .8)));
+    });
+    /* 火山 */
+    const e = mode === 1 ? p : 0, up = ramp(e, .02, .2), cold = ramp(e, .66, .95), melt = mix('#FF7A2E', '#45404C', cold);
+    lava(pipe, mode === 1 ? up : 0, mix('#FF7A2E', '#6E3A34', cold)); lava(pipeIn, mode === 1 ? up * (1 - cold) : 0);
+    flows.forEach((n, i) => lava(n, ramp(e, .24 + i * .05, .62 + i * .03), melt));
+    pool.style.opacity = poolIn.style.opacity = vis.vol; blobs.style.display = mode === 1 ? '' : 'none';
+    const burst = mode === 1 ? ramp(e, .16, .24) * (1 - ramp(e, .58, .7)) : 0;
+    bombs.forEach((b) => { const q = (clock * .62 + b.o) % 1, y = 78 - b.vy * q * 1.5 + 330 * q * q; b.n.setAttribute('transform', 'translate(' + (290 + b.vx * q) + ' ' + Math.min(y, 214) + ') rotate(' + q * 500 + ')'); b.n.style.opacity = burst * (y < 212 ? 1 : 0); });
+    const fume = mode === 1 ? .25 + .6 * ramp(e, .1, .3) * (1 - .6 * ramp(e, .7, 1)) : 0;
+    smoke.forEach((s) => { const q = (clock * .16 + s.o) % 1; s.n.setAttribute('cx', 290 + Math.sin(q * 5 + s.o * 9) * 16 + q * 74); s.n.setAttribute('cy', 70 - q * 86); s.n.setAttribute('r', 8 + q * 26); s.n.style.opacity = fume * (1 - q); });
+    /* 風雨 */
+    const w = mode === 2 ? p : 0, wet = ramp(w, .04, .16) * (1 - ramp(w, .62, .74)), pack = ramp(w, .74, .95);
+    show(clouds, mode === 2 ? ramp(w, 0, .1) * (1 - ramp(w, .7, .82)) : 0); clouds.setAttribute('transform', 'translate(' + (1 - ramp(w, 0, .14)) * -160 + ' 0)');
+    show(rain, mode === 2 ? 1 : 0);
+    lines.forEach((l) => { const q = (clock * 1.5 + l.o) % 1; l.n.setAttribute('transform', 'translate(' + (l.x - q * 60) + ' ' + (70 + q * 130) + ')'); l.n.style.opacity = wet; });
+    chips.forEach((c) => { const q = (clock * .5 + c.o) % 1, x = lerp(46, c.e, q), y = x < 246 ? 60 + Math.pow((x - 34) / 212, .95) * 146 : 198 - ramp(w, .15, .7) * 60 * Math.sin((x - 246) / 354 * Math.PI) * .5; c.n.setAttribute('transform', 'translate(' + x + ' ' + (y - 5 - Math.abs(Math.sin(q * 26)) * 9) + ') rotate(' + q * 900 + ') scale(' + c.s + ')'); c.n.style.opacity = wet * (q > .92 ? 0 : 1); });
+    show(basin, mode === 2 ? 1 : 0);
+    let base = 212;
+    beds.forEach((n, i) => { const h = 21 * ramp(w, .14 + i * .1, .27 + i * .1) * (1 - pack * .42), b0 = base; base -= h; const y = (x, b) => b + 26 * Math.pow(Math.abs(x - 425) / 200, 3) * ((212 - b) / 105); let d = ''; for (let x = 226; x <= 600; x += 11) d += (d ? 'L' : 'M') + x + ' ' + y(x, base).toFixed(1); d += 'L600 ' + (b0 + 8) + 'L226 ' + (b0 + 8) + 'z'; const v = h > .4 ? d : ''; n.setAttribute('d', v); n.previousSibling.setAttribute('d', v); });
+    press.forEach(([n, x]) => { n.setAttribute('transform', 'translate(' + x + ' ' + (base - 74 + pack * 14) + ') rotate(90) scale(.52)'); n.style.opacity = ramp(w, .7, .78); });
+    /* 擠壓 */
+    const s = mode === 3 ? ramp(p, 0, .7) : 0; show(squeeze, mode === 3 ? 1 : 0);
+    pushL.setAttribute('transform', 'translate(' + lerp(-20, 96, s) + ' 0)'); pushR.setAttribute('transform', 'translate(' + lerp(620, 504, s) + ' 0)');
+  }
+  const OUT = { 1: ['火成岩', '岩漿衝出來，冷掉變硬'], 2: ['沉積岩', '碎石一層層堆，再壓緊'], 3: ['變質岩', '又熱又擠，石頭變了樣'], 4: ['岩漿', '燙到熔化，又從頭開始'] };
+  const run = loop(root, (dt) => { if (p < 1) p = Math.min(1, p + dt / 6.5); paint(dt); });
+  function act(m) {
+    mode = m; p = still.matches ? 1 : 0;
+    $$('.scene-go').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.act) === m)));
+    $$('.dial button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.act) === m)));
+    const want = { 4: 0, 1: 90, 2: 180, 3: 270 }[m]; turnAt += ((want - turnAt) % 360 + 360) % 360; $('.needle').style.setProperty('--turn', turnAt + 'deg');
+    $$('.ways li').forEach((x) => x.classList.toggle('on', Number(x.dataset.way) === m));
+    $('#rockOut').replaceChildren(el('b', {}, OUT[m][0]), OUT[m][1]);
+    if (still.matches) paint(-1); else run.wake();
+  }
+  $$('.scene-go, .dial button').forEach((b) => b.addEventListener('click', () => act(Number(b.dataset.act))));
+  act(1); if (!still.matches) { p = 0; paint(-1); }
+})();
+
+/* ---------- 版面五：元素石板 ---------- */
+let foundAt = -1;
+const FAMILY = 'm-family', ELEM = 'm-elem';
+const home = (s) => (DATA.elements.some((e) => e.zh === s) ? ELEM : FAMILY);
+function light(i) {
+  foundAt = i; const o = DATA.ores[i];
+  $$('.ore').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  $$('.cell').forEach((c) => c.classList.remove('lit')); void $('.slab').offsetWidth;
+  $$('.cell').forEach((c) => c.classList.toggle('lit', o.els.includes(c.dataset.el)));
+  paintFound();
+}
+function paintFound() {
+  if (foundAt < 0) return;
+  const o = DATA.ores[foundAt];
+  $('#found').replaceChildren(el('p', {}, o.tag), ...o.sparks.map((s) => {
+    const got = taken.has(norm(s)), locked = !isUnlocked();
+    return el('button', { class: 'seed', type: 'button', disabled: got || locked, 'aria-label': got ? s + '已經在網上了' : (locked ? '明天中午 12:00 開放種下' + s : '把' + s + '種進寶藏網'), on: { click: () => signed(() => { const r = sow(home(s), s); if (r.added.length) toast('「' + s + '」種進寶藏網了，去化學那一枝看看！'); paintFound(); }) } }, got ? '✓ ' + s : (locked ? '12:00 開搶・' + s : '＋ 種下' + s));
+  }));
+}
+$$('.ore').forEach((b, i) => b.addEventListener('click', () => light(i)));
+
+/* ---------- 開箱 ---------- */
+
+paintSign(); tubes.begin(); paintSeals(); paintBag(); light(0);
+if (SYNC_URL) { pull(true); setInterval(() => { if (!document.hidden) pull(); }, 10000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); }
+})();
+</script>
+</body>
+</html>
