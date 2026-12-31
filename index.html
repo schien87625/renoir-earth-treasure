@@ -364,6 +364,17 @@ dialog{border:8px solid #261A13;outline:1px solid #DDA84F;background-color:#1C2E
 .dlgx{min-height:44px;margin-top:12px;padding:4px 14px;background:none;border:1px solid #8C6B35;border-radius:4px;color:#E9DFC9;font-weight:700}
 dialog::backdrop{background-color:rgba(8,14,12,.78)}
 dialog h2{font-size:1.5rem;color:#F7E3B8}
+/* 立體鑑賞箱：全站唯一一個，按了才開 */
+.ico3d{display:inline-block;width:32px;height:24px;margin-right:8px;vertical-align:-5px}
+.brass.open3d{min-height:60px;margin-top:16px;font-size:1.16rem;white-space:normal}
+#modal3d{width:96vw;max-width:1000px;max-height:min(96vh,900px);max-height:min(96dvh,900px);padding:14px 18px;overflow:auto;overscroll-behavior:contain}
+.top3d{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.top3d h2{margin:0;flex:0 0 auto}
+.kinds3d,.lamps3d{display:flex;gap:10px;flex:1 1 auto}.kinds3d .sbtn{flex:1 1 0}.lamps3d .sbtn{flex:1 1 0;min-height:58px}
+.darkbox{position:relative;height:min(56vh,540px);min-height:230px;margin:12px 0 0;background-color:#050708;border:3px solid #8C6B35;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.darkbox:active{cursor:grabbing}.darkbox canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.say3d{margin:10px 0;min-height:1.6em;font-weight:700;font-size:1.12rem;color:#F7E3B8;text-align:center}
+.tank3d .slide{margin:4px 0 8px}.tank3d .slide b{min-width:10.5em;font-size:1.12rem;color:#F7E3B8}
+.end3d{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.end3d button{min-height:52px;flex:0 1 220px}
 .toast{position:fixed;bottom:26px;right:84px;width:max-content;z-index:60;max-width:min(420px,calc(100vw - 48px));padding:12px 18px;background-color:#F7F3E9;color:#221E1A;border:3px solid #DDA84F;border-radius:4px;font-weight:800;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .foot{background-color:#261A13;background-image:var(--tx-wood);border-top:2px solid #DDA84F;color:#C9BFA9;padding-block:20px}
 
@@ -465,6 +476,8 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
   .sheet .over .ln,.sheet .over .fact,.sheet .over .wee,.sheet .over .flag{display:none}
   .crib{display:grid;gap:4px;margin-top:10px;padding:10px 14px;background-color:#EFE8D8;font-family:var(--f-hand);font-size:1.08rem}
   .stage3{padding:14px 10px}
+  #modal3d{padding:10px;border-width:5px}.darkbox{height:min(46vh,420px)}.kinds3d,.lamps3d{gap:6px}.top3d h2{font-size:1.25rem}
+  .kinds3d .sbtn,.lamps3d .sbtn{padding:4px 5px;font-size:.98rem}.lamps3d .ico3d{display:block;margin:0 auto 2px}.tank3d .slide{flex-wrap:wrap}.tank3d .slide b{flex:1 0 100%}.end3d button{flex:1 1 0}
   .dialrow{grid-template-columns:1fr;justify-items:center;text-align:center}
   .ores{grid-template-columns:repeat(4,minmax(0,1fr))}.ore small{font-size:.75rem;max-width:100%;overflow-wrap:anywhere;text-align:center}
   .slab{gap:5px;padding:8px}.cell{min-height:70px}.cell b{font-size:1.25rem}.cell span{font-size:1rem}.cell small{display:none}
@@ -595,6 +608,7 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
   </div>
   <p class="says" id="gemName" aria-live="polite">紫水晶</p>
   <ul class="tri"><li><b>眼睛看</b><span id="gLook"></span></li><li><b>手摸摸</b><span id="gFeel"></span></li><li><b>取小名</b><span id="gNick"></span></li></ul>
+  <button class="brass wide open3d" type="button" data-open3d="amethyst" hidden><svg class="ico3d" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M3 9h11l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M22 12h7M21.500 6l6-3M21.500 18l6 3"/></svg>拿起來 360° 轉轉看（手電筒＋紫光燈）</button>
 </div></div>
 </div>
 <div class="leaf" id="leaf2" role="tabpanel" aria-labelledby="tab2" data-motion="wmot-story-slip-unfold" hidden>
@@ -626,6 +640,7 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
   <div class="slide"><span>第 1 天</span><input type="range" id="day" min="1" max="60" value="1" aria-label="撥動日子"><span>第 60 天</span></div>
   <p class="hint" id="alumSay" aria-live="polite"></p>
   <div class="sbtns"><button class="sbtn cool" type="button" data-fast="0" aria-pressed="true">靜靜慢冷</button><button class="sbtn cool" type="button" data-fast="1" aria-pressed="false">搖晃急冷</button><button class="sbtn" type="button" id="dayGo">讓時間自己走</button></div>
+  <button class="brass wide open3d" type="button" data-open3d="tank" hidden><svg class="ico3d" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M16 1l11 11-11 11L5 12z"/><path fill="none" stroke="#FFF0CC" stroke-width="1.600" d="M5 12h22M16 1l-4 11 4 11 4-11z"/></svg>打開 3D 八面體養晶缸</button>
 </div></div>
 </div>
 <div class="leaf" id="leaf3" role="tabpanel" aria-labelledby="tab3" data-motion="wmot-story-slip-unfold" hidden>
@@ -714,6 +729,18 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
   </div>
   <p id="tSay" role="status"></p>
   <button class="dlgx" type="button">關上</button>
+</dialog>
+<dialog id="modal3d" aria-labelledby="t-3d">
+  <div class="top3d"><h2 id="t-3d">礦石鑑賞箱</h2>
+    <div class="kinds3d" id="kinds3d" role="group" aria-label="選一顆礦石"><button class="sbtn" type="button" data-kind="amethyst" aria-pressed="true">紫水晶晶簇</button><button class="sbtn" type="button" data-kind="fluorite" aria-pressed="false">螢石雙晶</button><button class="sbtn" type="button" data-kind="labradorite" aria-pressed="false">拉長石切面</button></div></div>
+  <div class="darkbox" id="darkbox"><canvas id="gl3d" tabindex="0" role="img" aria-label="可以轉的立體礦石"></canvas><canvas id="flat3d" tabindex="0" role="img" aria-label="可以轉的立體礦石" hidden></canvas></div>
+  <p class="say3d" id="say3d" aria-live="polite"></p>
+  <div class="lamps3d" id="lamps3d" role="group" aria-label="換一盞燈"><button class="sbtn" type="button" data-lamp="torch" aria-pressed="true"><svg class="ico3d" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M3 9h11l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M22 12h7M21.500 6l6-3M21.500 18l6 3"/></svg>白光手電筒</button><button class="sbtn" type="button" data-lamp="side" aria-pressed="false"><svg class="ico3d" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M11 11h9v11h-9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 22.500h19"/><path fill="#FF9A3D" d="M15.500 1q5 5 0 8.500q-5-3.500 0-8.500z"/></svg>暗室側逆光</button><button class="sbtn" type="button" data-lamp="uv" aria-pressed="false"><svg class="ico3d" viewBox="0 0 32 24" aria-hidden="true"><circle cx="16" cy="12" r="10.500" fill="#A14DFF" stroke="#E9D4FF" stroke-width="2"/></svg>UV 紫光燈</button></div>
+  <div class="tank3d" id="tank3d" hidden>
+    <div class="slide"><b id="day3dN">第 1 天</b><input type="range" id="day3d" min="1" max="60" value="1" aria-label="撥動養晶的日子"><span>第 60 天</span></div>
+    <div class="lamps3d"><button class="sbtn cool3d" type="button" data-fast="0" aria-pressed="true">靜靜慢冷</button><button class="sbtn cool3d" type="button" data-fast="1" aria-pressed="false">搖晃急冷</button></div>
+  </div>
+  <div class="end3d"><button class="ghost" id="face3d" type="button">擺正視角</button><button class="brass" id="shut3d" type="button">放下寶石</button></div>
 </dialog>
 <canvas class="fx" id="fx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1077,7 +1104,7 @@ const cloud = (() => {
     for (const w of st.words.filter((x) => !x.s && isMine(x.id) && !busy.has(x.id))) {
       const r = await plant(w);
       if (r === 'wait') return;
-      if (r === 'no') { await calibrate(); if (!isOpen()) return; drop(w.id); toast('「' + w.label + '」沒有種成功，再試一次！'); }
+      if (r === 'no') { await calibrate(); if (!isOpen()) return; drop(w.id); map.giveBack(w.parentId, w.label); toast('「' + w.label + '」沒有種成功，再試一次！'); }
     }
   }
   const drop = (id) => { st.words = st.words.filter((x) => x.id !== id); st.mine = st.mine.filter((x) => x !== id); delete box.words[id]; save(); soon(); };
@@ -1214,15 +1241,15 @@ function counts() {
 /* ---------- 種下與改字 ---------- */
 let combo = 0, comboAt = 0;
 function sow(pid, text, from) {
-  const added = [], base = [], team = [], say = (l) => '「' + l.join('、') + '」';
-  if (!isOpen()) return { added, note: shutMsg() };
+  const added = [], base = [], team = [], left = [], say = (l) => '「' + l.join('、') + '」';
+  if (!isOpen()) return { added, left: [String(text)], note: shutMsg() };
   let room = FULL - seatCount(st.seat), over = false;
   const here = new Set();
   for (const piece of String(text).split(/[、,，;；\n]+/)) {
     const label = tidy(piece); if (!label) continue;
     const bad = clash(label, st.team) || (here.has(norm(label)) ? DUP_TEAM : '');
-    if (bad) { (bad === DUP_BASE ? base : team).push(label); continue; }
-    if (room <= 0) { over = true; continue; }
+    if (bad) { (bad === DUP_BASE ? base : team).push(label); left.push(label); continue; }
+    if (room <= 0) { over = true; left.push(label); continue; }
     here.add(norm(label)); room--;
     const ms = nowMs() + added.length;
     added.push({ id: 'w-' + Date.now().toString(36) + '-' + rnd(8), parentId: pid, label, author: st.name, team: st.team, seat: st.seat, createdAt: new Date(ms).toISOString(), createdAtMs: ms, s: 0 });
@@ -1233,7 +1260,7 @@ function sow(pid, text, from) {
     added.forEach((w, i) => cheer(w, i, from));
   }
   const note = [added.length && (base.length || team.length || over) ? '種下 ' + added.length + ' 顆！' : '', base.length ? say(base) + DUP_BASE : '', team.length ? say(team) + DUP_TEAM : '', over ? FULL_MSG : ''].filter(Boolean).join(' ');
-  return { added, note };
+  return { added, left, note };
 }
 /* 一顆寶石的完整演出：發射 → 落地 → 得分 → 連擊 */
 function cheer(w, i, from) {
@@ -1242,7 +1269,7 @@ function cheer(w, i, from) {
   const result = cloud.on && cloud.ready ? cloud.plant(w) : Promise.resolve(stats.firstIds.has(w.id) ? 'first' : 'ok');
   if (cloud.on && cloud.ready) result.then(async (r) => {
     if (r !== 'no') return;
-    await cloud.calibrate(); cloud.drop(w.id); toast(isOpen() ? '「' + w.label + '」沒有種成功，再試一次！' : shutMsg());
+    await cloud.calibrate(); cloud.drop(w.id); map.giveBack(w.parentId, w.label); toast(isOpen() ? '「' + w.label + '」沒有種成功，再試一次！' : shutMsg());
   });
   const a = from || [innerWidth / 2, innerHeight / 2], b = map.screenOf(w.id) || a;
   sfx.gem(c, wait);
@@ -1458,7 +1485,24 @@ const map = (() => {
   /* 原地浮出的輸入框 */
   const input = $('input', panel), msg = $('#panelMsg'), send = $('#panelSend');
   const say = (t, c) => { msg.className = c || ''; msg.textContent = t; msg.hidden = !t; };
-  function closePanel(silent) { const id = ask && ask.id; if (!ask) return; ask = null; panel.hidden = true; if (!silent) { draw({ anchor: id }); const e = els.get(id); if (e) $('.add', e).focus({ preventScroll: true }); } }
+  /* 打到一半的字：每個節點各記一份，重新整理或切走再回來都還在 */
+  const DRAFT = 'nova-draft-v22', draft = { who: '', at: '', list: [] }, whoNow = () => st.team + '-' + st.seat + '-' + st.name;
+  try { const o = JSON.parse(localStorage.getItem(DRAFT) || '{}'); if (o && Array.isArray(o.list)) { draft.who = String(o.who || ''); draft.at = String(o.at || ''); draft.list = o.list.filter((x) => x && typeof x.parentId === 'string' && typeof x.text === 'string' && x.text).slice(-30).map((x) => ({ parentId: x.parentId, text: x.text.slice(0, 120) })); } } catch (e) { /* 沒有草稿 */ }
+  const draftOf = (id) => { const d = draft.who === whoNow() && draft.list.find((x) => x.parentId === id); return d ? d.text : ''; };
+  function keepDraft(id, text, at) {
+    if (draft.who !== whoNow()) { draft.who = whoNow(); draft.list = []; }
+    draft.list = draft.list.filter((x) => x.parentId !== id); if (text) draft.list.push({ parentId: id, text }); draft.at = at;
+    try { if (draft.list.length) localStorage.setItem(DRAFT, JSON.stringify(draft)); else localStorage.removeItem(DRAFT); } catch (e) { /* 存不了也能繼續打 */ }
+  }
+  input.addEventListener('input', () => { if (ask && !ask.edit) keepDraft(ask.id, input.value, ask.id); });
+  /* 沒種成功的詞還給孩子，不讓它消失 */
+  function giveBack(id, label) {
+    const here = ask && !ask.edit && ask.id === id, now = here ? input.value : draftOf(id);
+    if (now.split(/[、,，;；\n]+/).some((x) => norm(x) === norm(label))) return;
+    const text = now.trim() ? now.replace(/[、,，;；\s]+$/, '') + '、' + label : label;
+    if (here) input.value = text; keepDraft(id, text, here ? id : draft.at);
+  }
+  function closePanel(silent) { const id = ask && ask.id; if (!ask) return; if (!ask.edit && draft.at === id) keepDraft(id, input.value, ''); ask = null; panel.hidden = true; if (!silent) { draw({ anchor: id }); const e = els.get(id); if (e) $('.add', e).focus({ preventScroll: true }); } }
   function hintFor(id) { for (let k = id; k; k = nodes.get(k).parent) if (DATA.hints[k]) return DATA.hints[k]; return DATA.hints['m-root']; }
   function paintPanel() {
     if (!ask) return;
@@ -1472,9 +1516,9 @@ const map = (() => {
     if (!edit && !signedIn()) { signed(() => openPanel(id)); return; }
     ask = { id, edit: !!edit }; sfx.tap(4);
     $('#panelHint').textContent = edit ? '把「' + n.label + '」改成更正確的字' : '✦ 靈感：' + hintFor(id);
-    input.value = edit ? n.label : ''; input.maxLength = edit ? 24 : 120; input.placeholder = edit ? '' : '輸入新詞（可用頓號一次多個）'; input.setAttribute('aria-label', edit ? '改成' : '在「' + n.label + '」種下新單詞');
+    input.value = edit ? n.label : draftOf(id); if (!edit && input.value) keepDraft(id, input.value, id); input.maxLength = edit ? 24 : 120; input.placeholder = edit ? '' : '輸入新詞（可用頓號一次多個）'; input.setAttribute('aria-label', edit ? '改成' : '在「' + n.label + '」種下新單詞');
     send.textContent = edit ? '改好了' : '種寶石'; say(''); panel.hidden = false; panel.style.width = panelW() + 'px'; paintPanel();
-    draw({ anchor: id }); showPanel(); input.focus({ preventScroll: true }); if (edit) input.select();
+    draw({ anchor: id }); showPanel(); input.focus({ preventScroll: true }); if (edit) input.select(); else input.setSelectionRange(input.value.length, input.value.length);
   }
   function showPanel() {
     const b = plan.get(ask.id), top = b.y - b.s.half, bottom = b.y + b.py + panel.offsetHeight, tall = bottom - top > H - 30;
@@ -1492,8 +1536,9 @@ const map = (() => {
     }
     signed(() => {
       const r0 = send.getBoundingClientRect(), r = sow(id, text, [r0.left + r0.width / 2, r0.top + r0.height / 2]);
-      if (r.added.length) input.value = '';
-      say(r.note || '種下「' + r.added.map((w) => w.label).join('、') + '」！', r.note ? 'oops' : 'yay'); paintPanel(); fitPanel(); if (ask) showPanel(); if (!input.disabled) input.focus({ preventScroll: true });
+      /* 只收走種成功的詞；撞到的留在格子裡，游標停在最後，直接加兩個字就能再送 */
+      if (r.added.length) input.value = r.left.join('、'); keepDraft(id, input.value, id);
+      say(r.note || '種下「' + r.added.map((w) => w.label).join('、') + '」！', r.note ? 'oops' : 'yay'); paintPanel(); fitPanel(); if (ask) showPanel(); if (!input.disabled) { input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); }
     });
   });
   const fitPanel = () => { if (ask) draw({ anchor: ask.id, animate: false }); };
@@ -1572,7 +1617,9 @@ const map = (() => {
     draw({ animate: false }); if (!ready) { ready = true; const v = visible; visible = false; goRealm(focusRealm); visible = v; } else if (wideView) { Object.assign(cam, fitAll()); look(); } else { cam.x += dx / 2 * (narrow() ? 0 : 1); cam.y += dy / 2; look(); }
   }).observe(stage);
   return {
-    opened, draw, reveal, openPanel, paintPanel, toggle, goRealm,
+    opened, draw, reveal, openPanel, paintPanel, toggle, goRealm, giveBack,
+    /* 重新整理前輸入框開著、還有字沒送出：直接幫孩子打開 */
+    resume() { const id = draft.at; if (!id || !draftOf(id) || !nodes.has(id) || !signedIn() || !isOpen()) return; for (let p = nodes.get(id).parent; p; p = nodes.get(p).parent) opened.add(p); const y = scrollY; openPanel(id); scrollTo({ top: y, behavior: 'instant' }); },
     begin() { W = stage.clientWidth || W; H = stage.clientHeight || H; },
     screenOf(id) { const b = plan.get(id), c = flight || { x: cam.x + due.x, y: cam.y + due.y, k: cam.k }; if (!b) return null; const r = stage.getBoundingClientRect(); return [clamp(r.left + (b.x + b.s.w / 2) * c.k + c.x, r.left + 20, r.right - 20), clamp(r.top + b.y * c.k + c.y, r.top + 20, r.bottom - 20)]; },
   };
@@ -2227,8 +2274,9 @@ $$('.ore').forEach((b, i) => b.addEventListener('click', () => { light(i); sfx.g
 
 /* ---------- 開箱 ---------- */
 
-foundAt = 0; map.begin(); paintSign(); tubes.begin(); paintSeals(); refresh({ quiet: 1 }); light(0); tickGate(); setInterval(tickGate, 1000); cloud.start();
+foundAt = 0; map.begin(); paintSign(); tubes.begin(); paintSeals(); refresh({ quiet: 1 }); light(0); tickGate(); setInterval(tickGate, 1000); cloud.start(); setTimeout(map.resume, 60);
 })();
 </script>
+<script src="./assets/geology3d.iife.js"></script>
 </body>
 </html>
