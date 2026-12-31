@@ -1120,14 +1120,40 @@ function tickGate() {
   if (flip) { paintFound(); paintLamp(); teacher.paint(); map.paintPanel(); }
 }
 
+/* ---------- 種詞防呆：只擋百分之百確定的，其他交給守門員 ---------- */
+const NO_ZHUYIN = '請寫國字，不要用注音喔！', NO_CHAT = '這裡寫單詞，不是聊天框喔！', NO_MASH = '這不像一個詞，寫一個真的詞吧！';
+function junk(label) {
+  if (/[\u3105-\u312f\u31a0-\u31bf]/.test(label)) return NO_ZHUYIN;
+  if (/[?？!！]/.test(label) || (label.match(/\p{Script=Han}/gu) || []).length > 16) return NO_CHAT;
+  const k = norm(label);
+  if (!/\p{L}/u.test(k) || /^(.{1,3}?)\1{2,}$/u.test(k)) return NO_MASH;
+  return '';
+}
+/* 課堂詞加上自己那一枝的名字，還是同一顆：三方＋晶系、火成＋岩、風化＋作用。up＝從最上層到爸爸的編號 */
+const WORKS = new Set(['風化', '侵蝕', '搬運', '堆積', '崩塌', '造山', '石化', '礦化', '碳化', '褶皺', '抬升']);
+function sameAs(p, up) {
+  const dad = up[up.length - 1], out = [];
+  if (dad === 'm-sys') out.push(p + '晶系');
+  if (dad === 'm-habit') out.push(p + '晶癖');
+  if (dad === 'r-class') out.push(p + '岩', p + '岩石');
+  if (dad === 'l-root') out.push(p + '地形');
+  if (up.includes('f-type') || up.includes('f-bio')) out.push(p + '化石');
+  if (up.includes('r-era') && /[紀代世]$/.test(p)) out.push(p + '時期', p + '時代');
+  if (WORKS.has(p)) out.push(p + '作用');
+  return out;
+}
+/* 紅＝紅色；金、銀、銅也是元素，不算進來 */
+const HUE = /^(紅|橙|橘|黃|綠|藍|靛|青|紫|黑|白|灰|棕|褐|粉紅)(色?)$/;
+const twin = (k) => { const m = HUE.exec(k); return m ? m[1] + (m[2] ? '' : '色') : ''; };
+
 /* ---------- 一張網：課堂詞固定，新詞每次重新接上 ---------- */
-const nodes = new Map(), roots = [], baseTaken = new Map();
-function graft(raw, parent, realm, depth) {
+const nodes = new Map(), roots = [], baseTaken = new Map(), baseSame = new Map();
+function graft(raw, parent, realm, depth, up = []) {
   const n = { id: raw.id, label: raw.label, parent, realm, depth, kids: [], base: [] };
   nodes.set(n.id, n);
-  for (const p of [n.label, ...n.label.split(/[／/]/)]) if (norm(p)) baseTaken.set(norm(p), n.id);
+  for (const p of [n.label, ...n.label.split(/[／/]/)]) if (norm(p)) { baseTaken.set(norm(p), n.id); sameAs(norm(p), up).forEach((x) => baseSame.set(x, p)); }
   if (parent) nodes.get(parent).base.push(n.id); else roots.push(n);
-  for (const k of raw.children || []) graft(k, n.id, realm, depth + 1);
+  for (const k of raw.children || []) graft(k, n.id, realm, depth + 1, [...up, n.id]);
 }
 DATA.realms.forEach((r) => graft(r, null, r.realm, 0));
 const BASE = nodes.size;
@@ -1153,9 +1179,11 @@ const DUP_BASE = '這顆詞已經在寶藏網上了，換個更具體的例子�
 const DUP_TEAM = '你們這一組已經有人種過這顆詞囉！';
 const FULL_MSG = '背包滿載 100 顆，把機會留給隊友！';
 function clash(label, team, except) {
+  const bad = junk(label); if (bad) return bad;
   const k = norm(label);
   if (baseTaken.has(k)) return DUP_BASE;
-  const id = teamTaken[team] && teamTaken[team].get(k);
+  if (baseSame.has(k)) return '跟網上的「' + baseSame.get(k) + '」是同一顆，換個更具體的例子吧！';
+  const mine = teamTaken[team], id = mine && (mine.get(k) || mine.get(twin(k)));
   return id && id !== except ? DUP_TEAM : '';
 }
 
@@ -1457,14 +1485,14 @@ function counts() {
 /* ---------- 種下與改字 ---------- */
 let combo = 0, comboAt = 0;
 function sow(pid, text, from) {
-  const added = [], base = [], team = [], left = [], say = (l) => '「' + l.join('、') + '」';
+  const added = [], bads = new Map(), left = [], say = (l) => '「' + l.join('、') + '」';
   if (!isOpen()) return { added, left: [String(text)], note: shutMsg() };
   let room = myUnlocked() ? Infinity : FULL - seatCount(st.seat), over = false;
   const here = new Set();
   for (const piece of String(text).split(/[、,，;；\n]+/)) {
     const label = tidy(piece); if (!label) continue;
-    const bad = clash(label, st.team) || (here.has(norm(label)) ? DUP_TEAM : '');
-    if (bad) { (bad === DUP_BASE ? base : team).push(label); left.push(label); continue; }
+    const bad = clash(label, st.team) || (here.has(norm(label)) || here.has(twin(norm(label))) ? DUP_TEAM : '');
+    if (bad) { bads.set(bad, [...(bads.get(bad) || []), label]); left.push(label); continue; }
     if (room <= 0) { over = true; left.push(label); continue; }
     here.add(norm(label)); room--;
     const ms = nowMs() + added.length;
@@ -1475,7 +1503,7 @@ function sow(pid, text, from) {
     map.opened.add(pid); refresh({ anchor: pid, animate: true }); saveNow();
     added.forEach((w, i) => cheer(w, i, from));
   }
-  const note = [added.length && (base.length || team.length || over) ? '種下 ' + added.length + ' 顆！' : '', base.length ? say(base) + DUP_BASE : '', team.length ? say(team) + DUP_TEAM : '', over ? FULL_MSG : ''].filter(Boolean).join(' ');
+  const note = [added.length && (bads.size || over) ? '種下 ' + added.length + ' 顆！' : '', ...[...bads].map(([why, l]) => say(l) + why), over ? FULL_MSG : ''].filter(Boolean).join(' ');
   return { added, left, note };
 }
 /* 一顆寶石的完整演出：發射 → 落地 → 得分 → 連擊 */
