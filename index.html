@@ -378,7 +378,40 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
 .toast{position:fixed;bottom:26px;right:84px;width:max-content;z-index:60;max-width:min(420px,calc(100vw - 48px));padding:12px 18px;background-color:#F7F3E9;color:#221E1A;border:3px solid #DDA84F;border-radius:4px;font-weight:800;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .foot{background-color:#261A13;background-image:var(--tx-wood);border-top:2px solid #DDA84F;color:#C9BFA9;padding-block:20px}
 
+.nebbtn{min-height:46px;padding:4px 18px;background-color:#261A13;color:#FFE0A0;border:2px solid #DDA84F;border-radius:8px;font-weight:800;font-size:1.1rem;white-space:nowrap;cursor:pointer}
+.nebbtn:hover{background-color:#3A2A1C}
+.nebula{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background-color:#0E1815;background-image:var(--tx-velvet)}
+.nebula[hidden]{display:none !important}
+body.neb-open{overflow:hidden}
+.nebbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 16px;background-color:#261A13;border-bottom:2px solid #DDA84F}
+.nebbar h2{margin:0;font-size:1.3rem;line-height:1.3;color:#F7E3B8;white-space:nowrap}
+.nebula .skybar{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;margin:0}
+.nebula .skybar .ghost{border-color:var(--rc,#C9BFA9);color:var(--rc,#F4EFE4);font-size:1.05rem}
+.nebula .skybar .zoom{margin-left:auto;display:flex;gap:8px}
+.nebshut{border-color:#F7E3B8;color:#F7E3B8;font-size:1.05rem}
+.nebula .skybox{position:relative;flex:1 1 auto;min-height:0}
+.nebula .skybox svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.nebula .skybox svg.drag{cursor:grabbing}
+.nebfoot{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;min-height:64px;padding:10px 16px;background-color:#261A13;border-top:2px solid #DDA84F;color:#F4EFE4;font-size:1.05rem}
+.nebfoot p{margin:0}
+.nebfoot b{color:#FFE0A0}
+.sn{cursor:pointer}
+.sn:focus-visible{outline:none}
+.sn:focus-visible .pill,.sn.sel .pill{stroke:#FFF0CC;stroke-width:5}
+.sn text,.br text{font-family:var(--f-body);font-weight:700;dominant-baseline:central;text-anchor:middle}
+.br path{fill:none;stroke:#DDA84F;stroke-width:4;stroke-dasharray:14 12}
+.br text{fill:#F7E3B8;font-size:22px}
+.far .d2,.far .pill1,.far .more1{display:none}
+.far .w2{stroke-opacity:.3}.far .br path{stroke-width:8;stroke-dasharray:22 18}
+.dot2{display:none}.far .dot2{display:block}
+.far .t1{paint-order:stroke;stroke:#0E1815;stroke-width:8px;fill:var(--rc)}
+@media (max-width:720px){
+  .nebbar h2{font-size:1.1rem}
+  .nebula .skybar .zoom{margin-left:0}
+  .nebfoot{font-size:.98rem}
+}
 @media (prefers-reduced-motion:no-preference){
+  .br path{animation:flow 1.6s linear infinite}
   .pin::before{animation:breathe 2.6s ease-in-out infinite}
   .pin:nth-child(3)::before{animation-delay:.5s}.pin:nth-child(4)::before{animation-delay:1s}.pin:nth-child(5)::before{animation-delay:1.5s}.pin:nth-child(6)::before{animation-delay:2s}
   .plaque.peek{animation:peek .36s cubic-bezier(.22,.61,.36,1)}
@@ -559,7 +592,7 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
     <div class="countdown" id="raceGate" hidden><div><strong id="gateTitle">中午 12:00 正式開搶</strong><br><span id="gateSub"></span></div><b id="gateClock">--:--:--</b></div></div></div>
   <div class="wrap mapwrap">
     <div class="deck">
-      <div class="zones" role="group" aria-label="飛到哪一區"><button class="zone" type="button" data-realm="mineral" style="--rc:#F2A649" aria-pressed="true">◆ 礦石</button><button class="zone" type="button" data-realm="rock" style="--rc:#5CD6A9" aria-pressed="false">◆ 岩石</button><button class="zone" type="button" data-realm="landform" style="--rc:#66CBE0" aria-pressed="false">◆ 地形</button><button class="zone" type="button" data-realm="fossil" style="--rc:#D49EFF" aria-pressed="false">◆ 化石</button><button class="zone all" type="button" data-realm="all" aria-pressed="false">◎ 四合一全景</button></div>
+      <div class="zones" role="group" aria-label="飛到哪一區"><button class="zone" type="button" data-realm="mineral" style="--rc:#F2A649" aria-pressed="true">◆ 礦石</button><button class="zone" type="button" data-realm="rock" style="--rc:#5CD6A9" aria-pressed="false">◆ 岩石</button><button class="zone" type="button" data-realm="landform" style="--rc:#66CBE0" aria-pressed="false">◆ 地形</button><button class="zone" type="button" data-realm="fossil" style="--rc:#D49EFF" aria-pressed="false">◆ 化石</button><button class="zone all" type="button" data-realm="all" aria-pressed="false">◎ 四合一全景</button><button class="nebbtn" type="button" id="nebOpen" aria-haspopup="dialog">✦ 星雲全螢幕</button></div>
       <div class="sight"><select class="field" id="viewPick" aria-label="老師看哪一組" hidden><option value="all">看全班四組</option><option value="1">只看第一組</option><option value="2">只看第二組</option><option value="3">只看第三組</option><option value="4">只看第四組</option></select><span class="viewnow" id="viewNow"></span><span class="zoomn" id="zoomN">縮放：<b>100%</b><em> 大字清晰</em></span></div>
       <div class="tools"><button class="ghost" type="button" id="zoomIn">＋ 放大</button><button class="ghost" type="button" id="zoomOut">－ 縮小</button><button class="ghost" type="button" id="openAll">全部展開</button><button class="ghost" type="button" id="shutAll">收合大綱</button>
         <div class="finder"><input class="field" id="find" type="search" autocomplete="off" aria-label="找一個詞" placeholder="找一個詞，例如：恐龍"><div class="hits" id="hits" hidden></div></div></div>
@@ -572,7 +605,7 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
         <svg class="wiring beam" aria-hidden="true"><g id="beam"></g></svg>
       </div>
     </div>
-    <ol class="ways4"><li><b>左到右展開</b>點詞打開分支，旁邊的詞會自己讓位</li><li><b>金色 ＋ 種詞</b>原地跳出輸入框，還有靈感提示</li><li><b>署名和★首發</b>全班第一個種的戴金光；自己的詞可以改</li><li><b>跨界金標籤</b>點一下，金光帶你飛到對岸</li></ol>
+    <ol class="ways4"><li><b>左到右展開</b>點詞打開分支，旁邊的詞會自己讓位</li><li><b>金色 ＋ 種詞</b>原地跳出輸入框</li><li><b>署名和★首發</b>全班第一個種的戴金光；自己的詞可以改</li><li><b>跨界金標籤</b>點一下，金光帶你飛到對岸</li></ol>
   </div>
   <div class="wrap">
   <div class="bag">
@@ -742,10 +775,15 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
   </div>
   <div class="end3d"><button class="ghost" id="face3d" type="button">擺正視角</button><button class="brass" id="shut3d" type="button">放下寶石</button></div>
 </dialog>
+<div class="nebula" id="nebula" role="dialog" aria-modal="true" aria-labelledby="t-neb" hidden>
+  <div class="nebbar"><h2 id="t-neb">四大寶藏星雲</h2><div class="skybar" id="skybar"></div><button class="ghost nebshut" type="button" id="nebShut">✕ 關閉</button></div>
+  <div class="skybox"><svg id="stars" role="group" aria-label="四大寶藏星雲圖"></svg></div>
+  <div class="nebfoot" id="nebFoot"><p>點一顆星，看看它長在哪裡。拖曳可以移動，兩指或按放大縮小可以看遠看近。</p></div>
+</div>
 <canvas class="fx" id="fx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script type="application/json" id="treasure-data">{"teams":{"1":{"n":"第一組","g":"紫晶隊","c":"#D49EFF"},"2":{"n":"第二組","g":"琥珀隊","c":"#F2A649"},"3":{"n":"第三組","g":"孔雀石隊","c":"#5CD6A9"},"4":{"n":"第四組","g":"松石隊","c":"#66CBE0"}},"seats":[1,2,3,5,7,8,9,10,11,12,13,14,16,18,19,20,21,22,25,26,27,28,30,32,33],"hints":{"m-root":"可填礦物、寶石或它們的特徵（祖母綠、電氣石、橄欖石、石榴石…）","m-app":"可填看得到、摸得到的樣子（金屬光澤、彩虹暈、貓眼光…）","m-luster":"可填具體礦石或寶石（祖母綠、電氣石、橄欖石、青金石…）","m-color":"可填顏色很特別的礦石（藍寶石、紅寶石、孔雀石、雌黃…）","m-reflect":"可填會閃的礦石（貓眼石、雲母、拉長石…）","m-trans":"可填光能穿過去的礦石（冰洲石、月光石、黃玉…）","m-fluor":"可填照紫外線會發亮的東西（白鎢礦、螢石、紫外線燈…）","m-grain":"可填顆粒大小的說法（粗晶、細晶、粉砂、鵝卵石…）","m-hollow":"可填肚子空空的石頭（紫晶洞、火山渣、雷公蛋…）","m-pattern":"可填有花紋的石頭（瑪瑙、虎眼石、木紋石、玫瑰石…）","m-touch":"可填摸起來很特別的礦物（滑石、石墨、雲母…）","m-shape":"可填礦石的形狀（六角柱、菱形、葡萄狀、腎狀…）","m-crack":"可填裂開的樣子（解理、貝殼狀斷口、冰裂紋…）","m-use":"可填生活裡的用途（鉛筆芯、牙膏、玻璃杯、手機螢幕…）","m-sci":"可填科學家怎麼用它（雷射、石英鐘、顯微鏡、太陽能板…）","m-energy-use":"可填跟能源有關的礦物或東西（鋰電池、鈾礦、太陽能板…）","m-chip":"可填裡面有晶片的東西（手機、電腦、矽晶圓…）","m-life":"可填家裡找得到的東西（鉛筆芯、牙膏、陶瓷碗、爽身粉…）","m-build":"可填蓋房子的材料（水泥、磁磚、石膏板、玻璃窗…）","m-food":"可填吃得到的礦物（鹽巴、鈣片、礦泉水…）","m-med":"可填看醫生會遇到的礦物（石膏、胃藥、繃帶石膏…）","m-collect":"可填收藏家會做的事（礦物展、收藏盒、放大鏡…）","m-trade":"可填可以買賣的寶貝（金幣、鑽戒、玉鐲…）","m-religion":"可填跟信仰有關的寶石（佛珠、玉琮、水晶球…）","m-comp":"可填礦石裡面有什麼（鈣、鐵、矽酸鹽、碳酸鹽…）","m-sys":"可填屬於這些晶系的礦物（鑽石、鋯石、綠柱石、黃玉…）","m-sys-iso":"可填等軸晶系的礦物（鑽石、黃鐵礦、石榴石、岩鹽…）","m-sys-tet":"可填四方晶系的礦物（鋯石、金紅石、錫石…）","m-sys-hex":"可填六方晶系的礦物（綠柱石、祖母綠、磷灰石…）","m-sys-tri":"可填三方晶系的礦物（電氣石、方解石、剛玉…）","m-sys-ort":"可填斜方晶系的礦物（橄欖石、黃玉、重晶石…）","m-sys-mon":"可填單斜晶系的礦物（石膏、正長石、輝石…）","m-sys-trc":"可填三斜晶系的礦物（綠松石、斜長石、藍晶石…）","m-habit":"可填長成特別樣子的礦物（黃鐵礦、輝銻礦、自然銅…）","m-hab-cube":"可填長成方塊的礦物（黃鐵礦、岩鹽、方鉛礦…）","m-hab-oct":"可填長成八面體的礦物（磁鐵礦、螢石、尖晶石…）","m-hab-col":"可填長成柱子的礦物（綠柱石、電氣石…）","m-hab-ndl":"可填長成細針的礦物（輝銻礦、鈉沸石、金紅石…）","m-hab-den":"可填長得像樹枝的礦物（自然銅、自然銀、軟錳礦…）","m-chem":"可填元素或礦物家族（金、銀、鈦、矽酸鹽、碳酸鹽…）","m-elem":"可填元素的名字（金、銀、鈦、鋅、錫…）","m-poison":"可填有毒的元素（砷、鉛、水銀…）","m-family":"可填礦物家族（矽酸鹽、碳酸鹽、硫化物、氧化物…）","m-sound":"可填敲石頭的聲音和樂器（叮噹聲、編磬、石琴…）","m-meas":"可填測量工具和單位（直尺、量筒、電子秤、放大鏡…）","m-vol":"可填量體積會用到的東西（量筒、直尺、燒杯…）","m-weight":"可填量重量會用到的東西（電子秤、天平、公斤、公噸…）","m-dens":"可填很重或很輕的東西（鉛塊、軟木塞、鐵塊…）","m-hard":"可填比一比誰比較硬（滑石、石膏、剛玉、鑽石…）","m-time":"可填跟時間有關的說法（百萬年、一個月、結晶速度…）","m-fast":"可填長得很快的晶體（冰糖、鹽結晶、霜…）","m-slow":"可填要等很久的礦石（鑽石、翡翠、紫水晶…）","m-instant":"可填一下子就變成的東西（閃電管石、玻璃隕石…）","m-energy":"可填跟能量有關的礦物或東西（磁鐵礦、指南針、電池…）","m-cond":"可填會導電的東西（銅線、石墨、銀…）","m-mag":"可填跟磁有關的東西（磁鐵礦、指南針…）","m-rad":"可填有放射性的礦物或元素（鈾礦、鐳…）","m-origin":"可填礦石從哪裡來（地底高壓、海水蒸發、火山氣體…）","m-hydro":"可填熱水帶來的礦物（石英脈、黃銅礦、金礦…）","m-bio":"可填生物做出來的寶貝（珍珠、牙齒、硨磲…）","m-weather":"可填風化後變成的礦物（高嶺土、鋁土礦、褐鐵礦…）","m-space":"可填從太空來的石頭（鐵隕石、月球岩石、玻璃隕石…）","r-root":"可填具體岩石名稱（頁岩、片麻岩、流紋岩、凝灰岩…）","r-class":"可填具體岩石名稱（頁岩、片麻岩、流紋岩、凝灰岩…）","r-ign":"可填火成岩的名字（流紋岩、輝長岩、閃長岩、凝灰岩…）","r-granite":"可填花崗岩裡的礦物或產地（雲母、長石、角閃石…）","r-basalt":"可填玄武岩的樣子或產地（柱狀節理、澎湖、枕狀熔岩…）","r-andesite":"可填看得到安山岩的地方（陽明山、龜山島、觀音山…）","r-obsidian":"可填古人拿它做什麼（石刀、箭頭、石鏡…）","r-sed":"可填沉積岩的名字（頁岩、粉砂岩、角礫岩、燧石…）","r-cong":"可填礫岩裡的東西或產地（鵝卵石、火炎山…）","r-sandstone":"可填砂岩的樣子或產地（蕈狀岩、野柳、交錯層…）","r-mudstone":"可填泥岩的樣子或產地（月世界、泥火山、惡地…）","r-limestone":"可填石灰岩的產地或用途（墾丁、水泥、珊瑚礁…）","r-met":"可填變質岩的名字（片麻岩、石英岩、千枚岩、蛇紋岩…）","r-marble":"可填大理岩的產地或用途（太魯閣、雕像、花蓮…）","r-slate":"可填板岩的用途（石板屋、硯台、屋瓦…）","r-strata":"可填地層裡看得到的東西（地層剖面、化石層、不整合…）","r-fold":"可填彎曲地層的樣子（背斜、向斜…）","r-fault":"可填斷層的種類或名字（正斷層、逆斷層、車籠埔斷層…）","r-quake":"可填跟地震有關的事（震央、規模、海嘯、防災包…）","r-force":"可填改變岩石的力量（颱風、樹根、結冰、海溝…）","r-exo":"可填地表上的力量（颱風、暴雨、結冰…）","r-water":"可填各種各樣的水（雨滴、溪流、洪水…）","r-wind":"可填風做出來的地景（風稜石、沙塵暴、風蝕洞…）","r-grav":"可填往下掉的災害（土石流、落石、山崩…）","r-meteor":"可填隕石留下的東西（隕石坑、玻璃隕石、流星…）","r-biota":"可填會弄破岩石的生物（樹根、蚯蚓、地衣…）","r-temp":"可填冷熱對岩石做的事（熱脹冷縮、結冰…）","r-human":"可填人類改變大地的工程（隧道、採石場、公路…）","r-endo":"可填地球內部的力量造成什麼（海溝、中洋脊、造山帶…）","r-plate":"可填板塊的名字（歐亞板塊、菲律賓海板塊、太平洋板塊…）","r-magma":"可填岩漿的家和通道（岩漿庫、岩脈、熱點…）","r-era":"可填各個年代的生物或大事（菊石、劍齒虎、冰河期…）","r-precamb":"可填最早的生命（藍綠菌、疊層石、細菌…）","r-paleo":"可填古生代的生物（鸚鵡螺、海蠍、鄧氏魚…）","r-meso":"可填中生代的生物（暴龍、翼龍、菊石、始祖鳥…）","r-dino":"可填具體恐龍（暴龍、劍龍、腕龍、迅猛龍…）","r-ceno":"可填新生代的動物（劍齒虎、始祖馬、大地懶…）","r-civ":"可填人類用石頭做的事（石器、長城、金字塔…）","l-root":"可填台灣或世界地景（太魯閣、野柳女王頭、大峽谷、撒哈拉…）","l-mtn":"可填有名的山脈或高山（玉山、雪山、喜馬拉雅山…）","l-orogeny":"可填造山造出來的地方（中央山脈、喜馬拉雅山、阿爾卑斯山…）","l-peak":"可填有名的山（玉山、聖母峰、大霸尖山…）","l-valley":"可填有名的山谷（花東縱谷、優勝美地…）","l-volc":"可填有名的火山（大屯山、富士山、龜山島、維蘇威火山…）","l-magma-v":"可填岩漿做出來的東西（繩狀熔岩、火山彈、岩漿庫…）","l-ash":"可填跟火山灰有關的事（龐貝城、凝灰岩…）","l-fumarole":"可填看得到噴氣的地方（小油坑、大油坑…）","l-hotspring":"可填有溫泉的地方（北投、礁溪、知本…）","l-river":"可填有名的河或峽谷（太魯閣、大峽谷、濁水溪、亞馬遜河…）","l-upper":"可填河流上游的地景（太魯閣、大峽谷、急流…）","l-mid":"可填河流中游的地景（牛軛湖、河灘、鵝卵石…）","l-lower":"可填河流下游的地景（沙洲、潟湖、濕地…）","l-ocean":"可填海裡和海邊的地景（野柳女王頭、海溝、珊瑚礁…）","l-coast":"可填有名的海岸（女王頭、清水斷崖、海蝕平台、海蝕拱門…）","l-marineterr":"可填看得到海階的地方（三仙台、石梯坪…）","l-dune":"可填沙做成的地景（新月丘、撒哈拉、草漯沙丘…）","l-desert":"可填沙漠的名字或生物（撒哈拉、駱駝、仙人掌…）","l-cave":"可填洞穴的名字或種類（溶洞、藍洞、冰洞…）","l-gw":"可填地下水的地景（天坑、湧泉、溶洞…）","l-stalac":"可填洞裡慢慢長出來的東西（石幔、石花、洞穴珍珠…）","l-lavatube":"可填看得到熔岩洞的地方（濟州島、夏威夷、冰島…）","f-root":"可填具體古生物（暴龍、三角龍、菊石、猛獁象…）","f-cause":"可填變成化石的過程（快速掩埋、沉入海底、礦物填充…）","f-death":"可填容易留下來的部位（牙齒、外骨骼、蛋殼…）","f-bury":"可填把生物埋起來的東西（沙塵暴、洪水、土石流…）","f-press":"可填壓緊時發生的事（脫水、上覆岩層、膠結…）","f-petri":"可填變成石頭的過程（矽化木、礦物填充、黃鐵礦化…）","f-type":"可填化石的種類或例子（矽化木、蛋化石、鑄模…）","f-body":"可填身體留下來的化石（恐龍蛋、牙齒、矽化木…）","f-amber":"可填琥珀裡包住的東西（蚊子、蜘蛛、羽毛…）","f-ice":"可填冰裡保存的動物（猛獁象、披毛犀…）","f-trace":"可填生活留下的痕跡（恐龍腳印、咬痕、爬行痕…）","f-bio":"可填具體古生物（暴龍、劍龍、翼龍、菊石…）","f-shellfish":"可填貝類化石（菊石、鸚鵡螺、扇貝…）","f-coral":"可填珊瑚的種類（角珊瑚、蜂巢珊瑚…）","f-urchin":"可填海膽的親戚（海百合、海星、沙錢…）","f-mammal":"可填古代哺乳類（猛獁象、劍齒虎、早坂犀…）","f-plant":"可填古代植物（銀杏、蕨類、鱗木…）","f-expose":"可填化石露出來的地方（左鎮、化石公園、河床岩壁…）","f-age":"可填用來判斷年代的東西（菊石、火山灰層、半衰期…）","f-rel-age":"可填比先後順序的線索（菊石、火山灰層、切割關係…）","f-abs-age":"可填算出幾歲的方法（鈾鉛定年、半衰期、樹木年輪…）","f-env":"可填古代環境的證據（珊瑚礁、紅樹林、煤層…）","f-shallow":"可填淺海裡的生物（海百合、扇貝、寄居蟹…）","f-deep":"可填深海裡的東西（有孔蟲、放射蟲、海溝…）","f-rbed":"可填河床上的東西（鵝卵石、河蚌、鱷魚…）","f-land":"可填陸地上的生物或環境（森林、草原、恐龍蛋…）","f-read":"可填看石頭找線索（波痕化石、泥裂、交錯層…）","f-pres":"可填影響化石好不好的事（快速掩埋、關節相連、搬運磨損…）"},"realms":[{"id":"m-root","realm":"mineral","label":"礦石","spark":"閃閃發亮的天然晶體寶藏！點任何分支種下你發現的新單詞","cx":-620,"cy":-280,"children":[{"id":"m-app","label":"外觀","spark":"眼睛看得到的顏色、亮光與花紋","children":[{"id":"m-luster","label":"光澤","children":[{"id":"m-color","label":"顏色"},{"id":"m-reflect","label":"反光"},{"id":"m-trans","label":"透明"},{"id":"m-fluor","label":"螢光"}]},{"id":"m-grain","label":"顆粒","children":[{"id":"m-grain-size","label":"粗細"},{"id":"m-gravel","label":"礫"},{"id":"m-sand","label":"砂"},{"id":"m-mud","label":"泥"}]},{"id":"m-hollow","label":"空心","children":[{"id":"m-geode","label":"晶洞"},{"id":"m-vesicle","label":"氣孔"},{"id":"m-pumice","label":"浮石"}]},{"id":"m-pattern","label":"紋路","children":[{"id":"m-stripe","label":"條紋"},{"id":"m-concentric","label":"同心圓"},{"id":"m-spot","label":"斑點"}]},{"id":"m-touch","label":"觸感","children":[{"id":"m-smooth","label":"光滑"},{"id":"m-rough","label":"粗糙"},{"id":"m-cool","label":"冰涼"},{"id":"m-powder","label":"掉粉"}]},{"id":"m-shape","label":"形狀","children":[{"id":"m-size","label":"大小"},{"id":"m-sharp","label":"尖"},{"id":"m-blunt","label":"鈍"}]},{"id":"m-crack","label":"裂縫"}]},{"id":"m-use","label":"功用","spark":"生活與科技裡的礦石魔法","children":[{"id":"m-sci","label":"科學","children":[{"id":"m-ind","label":"工業"},{"id":"m-energy-use","label":"能源"},{"id":"m-chip","label":"晶片"}]},{"id":"m-life","label":"生活","children":[{"id":"m-build","label":"建築"},{"id":"m-food","label":"食物"},{"id":"m-med","label":"醫藥"}]},{"id":"m-collect","label":"收藏","children":[{"id":"m-museum","label":"博物館"},{"id":"m-specimen","label":"標本"},{"id":"m-naming","label":"命名"}]},{"id":"m-trade","label":"交易"},{"id":"m-religion","label":"宗教"}]},{"id":"m-comp","label":"組成","spark":"七種排隊形狀與元素密碼","children":[{"id":"m-sys","label":"晶系","children":[{"id":"m-sys-iso","label":"等軸"},{"id":"m-sys-tet","label":"四方"},{"id":"m-sys-hex","label":"六方"},{"id":"m-sys-tri","label":"三方"},{"id":"m-sys-ort","label":"斜方"},{"id":"m-sys-mon","label":"單斜"},{"id":"m-sys-trc","label":"三斜"}]},{"id":"m-habit","label":"晶癖","children":[{"id":"m-hab-cube","label":"立方"},{"id":"m-hab-oct","label":"八面體"},{"id":"m-hab-col","label":"柱狀"},{"id":"m-hab-ndl","label":"針狀"},{"id":"m-hab-den","label":"樹枝狀"}]},{"id":"m-chem","label":"化學","children":[{"id":"m-elem","label":"元素","children":[{"id":"m-poison","label":"毒"}]},{"id":"m-family","label":"家族"}]},{"id":"m-sound","label":"聲音","children":[{"id":"m-inst","label":"樂器"}]}]},{"id":"m-meas","label":"測量","spark":"秤重量、測硬度、看長大速度","children":[{"id":"m-vol","label":"體積","children":[{"id":"m-lwh","label":"長寬高"},{"id":"m-disp","label":"排水法"}]},{"id":"m-weight","label":"重量","children":[{"id":"m-scale","label":"秤重"},{"id":"m-unit","label":"單位","children":[{"id":"m-gram","label":"公克"},{"id":"m-carat","label":"克拉"}]}]},{"id":"m-dens","label":"密度","children":[{"id":"m-float","label":"浮沉"}]},{"id":"m-hard","label":"硬度","children":[{"id":"m-mohs","label":"莫氏"}]},{"id":"m-time","label":"時間","children":[{"id":"m-fast","label":"快","children":[{"id":"m-snow","label":"雪花"},{"id":"m-alum","label":"明礬"}]},{"id":"m-slow","label":"慢","children":[{"id":"m-quartz-slow","label":"水晶"}]},{"id":"m-instant","label":"瞬間","children":[{"id":"m-glass","label":"玻璃"}]}]},{"id":"m-energy","label":"能量","children":[{"id":"m-cond","label":"導電"},{"id":"m-mag","label":"磁性"},{"id":"m-rad","label":"輻射"}]}]},{"id":"m-origin","label":"成因","spark":"礦石誕生的地方，直接連通岩石與化石！","children":[{"id":"m-hydro","label":"熱液","children":[{"id":"m-vein","label":"礦脈"}]},{"id":"m-bio","label":"生物","children":[{"id":"m-fossil-link","label":"化石"}]},{"id":"m-weather","label":"風化"},{"id":"m-space","label":"太空","children":[{"id":"m-meteor-m","label":"隕石"}]}]}]},{"id":"r-root","realm":"rock","label":"岩石","spark":"大地骨頭與億萬年的地球記憶","cx":620,"cy":-280,"children":[{"id":"r-class","label":"分類","spark":"火成、沉積、變質三大家族","children":[{"id":"r-ign","label":"火成","children":[{"id":"r-granite","label":"花崗岩"},{"id":"r-basalt","label":"玄武岩"},{"id":"r-andesite","label":"安山岩"},{"id":"r-obsidian","label":"黑曜岩"}]},{"id":"r-sed","label":"沉積","children":[{"id":"r-cong","label":"礫岩"},{"id":"r-sandstone","label":"砂岩"},{"id":"r-mudstone","label":"泥岩"},{"id":"r-limestone","label":"石灰岩"}]},{"id":"r-met","label":"變質","children":[{"id":"r-marble","label":"大理岩"},{"id":"r-schist","label":"片岩"},{"id":"r-slate","label":"板岩"}]}]},{"id":"r-strata","label":"岩層","children":[{"id":"r-stack","label":"堆疊"},{"id":"r-fold","label":"褶皺","children":[{"id":"r-squeeze","label":"擠壓"},{"id":"r-bend","label":"彎曲"}]},{"id":"r-fault","label":"斷層","children":[{"id":"r-quake","label":"地震"}]}]},{"id":"r-force","label":"作用力","spark":"雕刻大地山海的內外力量","children":[{"id":"r-exo","label":"外營力","children":[{"id":"r-water","label":"水","children":[{"id":"r-erode","label":"侵蝕"},{"id":"r-trans","label":"搬運"},{"id":"r-depos","label":"堆積"},{"id":"r-compact","label":"壓緊"}]},{"id":"r-wind","label":"風","children":[{"id":"r-wind-w","label":"風化"}]},{"id":"r-grav","label":"重力","children":[{"id":"r-collapse","label":"崩塌"}]},{"id":"r-meteor","label":"隕石","children":[{"id":"r-impact","label":"撞擊"}]},{"id":"r-biota","label":"動植物"},{"id":"r-temp","label":"溫度"},{"id":"r-human","label":"人類","children":[{"id":"r-mine","label":"挖礦"},{"id":"r-dam","label":"水壩"}]}]},{"id":"r-endo","label":"內營力","children":[{"id":"r-plate","label":"板塊","children":[{"id":"r-collide","label":"碰撞"},{"id":"r-uplift","label":"抬升"}]},{"id":"r-magma","label":"岩漿","children":[{"id":"r-heat","label":"加熱"},{"id":"r-cool","label":"冷卻"},{"id":"r-melt","label":"熔化"}]}]}]},{"id":"r-era","label":"年代","children":[{"id":"r-precamb","label":"前寒武紀"},{"id":"r-paleo","label":"古生代","children":[{"id":"r-camb","label":"寒武紀","children":[{"id":"r-trilo","label":"三葉蟲"}]},{"id":"r-carb","label":"石炭紀","children":[{"id":"r-coal","label":"煤炭"}]}]},{"id":"r-meso","label":"中生代","children":[{"id":"r-trias","label":"三疊紀"},{"id":"r-jura","label":"侏羅紀","children":[{"id":"r-dino","label":"恐龍"}]},{"id":"r-cret","label":"白堊紀","children":[{"id":"r-extinct","label":"滅絕"}]}]},{"id":"r-ceno","label":"新生代","children":[{"id":"r-pleist","label":"更新世","children":[{"id":"r-iceage","label":"冰河"},{"id":"r-mammoth","label":"長毛象"}]},{"id":"r-holo","label":"全新世","children":[{"id":"r-civ","label":"文明"}]}]}]}]},{"id":"l-root","realm":"landform","label":"地形","spark":"高山、火山、河谷、海岸、沙丘與神祕洞穴","cx":620,"cy":520,"children":[{"id":"l-mtn","label":"山脈","children":[{"id":"l-orogeny","label":"造山","children":[{"id":"l-plate-m","label":"板塊"}]},{"id":"l-peak","label":"山峰"},{"id":"l-valley","label":"山谷","children":[{"id":"l-v-val","label":"V形谷"},{"id":"l-u-val","label":"U形谷"}]}]},{"id":"l-volc","label":"火山","children":[{"id":"l-magma-v","label":"岩漿","children":[{"id":"l-lava","label":"熔岩"},{"id":"l-crater","label":"火山口"}]},{"id":"l-ash","label":"火山灰","children":[{"id":"l-fertile","label":"沃土"}]},{"id":"l-fumarole","label":"噴氣孔","children":[{"id":"l-sulfur","label":"硫磺"}]},{"id":"l-hotspring","label":"溫泉","children":[{"id":"l-geotherm","label":"地熱"}]}]},{"id":"l-river","label":"河谷","children":[{"id":"l-upper","label":"上游","children":[{"id":"l-glacier","label":"冰河","children":[{"id":"l-cirque","label":"冰斗"}]},{"id":"l-gorge","label":"峽谷","children":[{"id":"l-downcut","label":"下切"},{"id":"l-cliff","label":"岩壁"},{"id":"l-fjord","label":"峽灣"}]},{"id":"l-fall","label":"瀑布","children":[{"id":"l-pothole","label":"壺穴"}]}]},{"id":"l-mid","label":"中游","children":[{"id":"l-meander","label":"曲流"},{"id":"l-terrace","label":"河階"},{"id":"l-fan","label":"沖積扇"}]},{"id":"l-lower","label":"下游","children":[{"id":"l-plain","label":"平原"},{"id":"l-delta","label":"三角洲"},{"id":"l-mouth","label":"河口"}]}]},{"id":"l-ocean","label":"海洋","children":[{"id":"l-coast","label":"海岸","children":[{"id":"l-wave","label":"海浪"},{"id":"l-tide","label":"潮汐"},{"id":"l-beach","label":"沙灘"},{"id":"l-seacave","label":"海蝕洞"}]},{"id":"l-marineterr","label":"海階","children":[{"id":"l-uplift-o","label":"抬升"},{"id":"l-step","label":"階梯"}]}]},{"id":"l-dune","label":"沙丘","children":[{"id":"l-winddir","label":"風向","children":[{"id":"l-windward","label":"迎風面"},{"id":"l-leeward","label":"背風面"}]},{"id":"l-ripple-cat","label":"沙紋","children":[{"id":"l-ripple","label":"波痕"}]},{"id":"l-grain-d","label":"沙粒","children":[{"id":"l-quartz-d","label":"石英"},{"id":"l-shell-d","label":"貝殼"}]},{"id":"l-desert","label":"沙漠","children":[{"id":"l-oasis","label":"綠洲"}]}]},{"id":"l-cave","label":"洞穴","children":[{"id":"l-gw","label":"地下水","children":[{"id":"l-lime-c","label":"石灰岩"},{"id":"l-ugriver","label":"地下河"}]},{"id":"l-stalac","label":"鐘乳石","children":[{"id":"l-drip","label":"滴水"},{"id":"l-stalag","label":"石筍"},{"id":"l-column","label":"石柱"}]},{"id":"l-lavatube","label":"熔岩洞","children":[{"id":"l-cool-c","label":"冷卻"},{"id":"l-pipe","label":"管道"}]}]}]},{"id":"f-root","realm":"fossil","label":"化石","spark":"打開遠古海洋與古生物的時光膠囊","cx":-620,"cy":520,"children":[{"id":"f-cause","label":"成因","children":[{"id":"f-death","label":"生物死亡與分解","children":[{"id":"f-shell","label":"硬殼"}]},{"id":"f-bury","label":"埋藏","children":[{"id":"f-silt","label":"泥沙"},{"id":"f-rate","label":"速率"},{"id":"f-vash","label":"火山灰"},{"id":"f-bottom","label":"水底"}]},{"id":"f-press","label":"壓緊","children":[{"id":"f-bed","label":"岩層","children":[{"id":"f-bed-stack","label":"堆疊"}]}]},{"id":"f-petri","label":"石化","children":[{"id":"f-gw-f","label":"地下水","children":[{"id":"f-mineralize","label":"礦化"}]}]}]},{"id":"f-type","label":"種類","children":[{"id":"f-body","label":"實體","children":[{"id":"f-bone","label":"骨骼"},{"id":"f-amber","label":"琥珀"},{"id":"f-ice","label":"冰"},{"id":"f-fiber","label":"纖維","children":[{"id":"f-carbon","label":"碳化"}]}]},{"id":"f-trace","label":"生痕","children":[{"id":"f-track","label":"足跡／爬痕"},{"id":"f-bore","label":"鑽孔"},{"id":"f-nest","label":"巢穴"},{"id":"f-dung","label":"排泄"}]}]},{"id":"f-bio","label":"生物","children":[{"id":"f-shellfish","label":"貝類"},{"id":"f-coral","label":"珊瑚"},{"id":"f-urchin","label":"海膽"},{"id":"f-mammal","label":"哺乳類","children":[{"id":"f-eleph","label":"象"},{"id":"f-rhino","label":"犀牛"}]},{"id":"f-plant","label":"植物","children":[{"id":"f-leaf","label":"葉子"},{"id":"f-wood","label":"木頭"},{"id":"f-seed","label":"種子"}]}]},{"id":"f-expose","label":"出露","children":[{"id":"f-endo-e","label":"內營力","children":[{"id":"f-plate-e","label":"板塊運動","children":[{"id":"f-uplift-e","label":"抬升"}]}]},{"id":"f-exo-e","label":"外營力","children":[{"id":"f-erode-e","label":"侵蝕作用"},{"id":"f-collapse-e","label":"崩塌作用"},{"id":"f-trans-e","label":"搬運"}]}]},{"id":"f-age","label":"年代","children":[{"id":"f-rel-age","label":"相對定年","children":[{"id":"f-index","label":"指準化石"},{"id":"f-layer-a","label":"地層","children":[{"id":"f-superpos","label":"疊置律"}]}]},{"id":"f-abs-age","label":"數值定年","children":[{"id":"f-radio","label":"放射"},{"id":"f-c14","label":"碳14"}]}]},{"id":"f-env","label":"環境","children":[{"id":"f-shallow","label":"淺海","children":[{"id":"f-swave","label":"海浪"},{"id":"f-csand","label":"粗沙"}]},{"id":"f-deep","label":"深海","children":[{"id":"f-fsand","label":"細泥"},{"id":"f-nowave","label":"無海浪"}]},{"id":"f-rbed","label":"河床","children":[{"id":"f-flood","label":"氾濫"}]},{"id":"f-land","label":"陸地","children":[{"id":"f-lake","label":"湖泊"},{"id":"f-swamp","label":"沼澤"}]},{"id":"f-read","label":"判讀","children":[{"id":"f-sediment","label":"沉積物"}]},{"id":"f-pres","label":"保存","children":[{"id":"f-insitu","label":"原地／異地"},{"id":"f-sedrate","label":"沉積速率"},{"id":"f-flowE","label":"水流能量"},{"id":"f-oxygen","label":"氧氣量"},{"id":"f-biodest","label":"生物破壞"},{"id":"f-complete","label":"完整度"}]}]}]}],"bridges":[{"from":"m-origin","to":"r-ign","label":"火成結晶"},{"from":"m-origin","to":"r-sed","label":"沉積礦物"},{"from":"m-origin","to":"r-met","label":"變質結晶"},{"from":"m-fossil-link","to":"f-root","label":"生物成礦"},{"from":"r-force","to":"l-root","label":"塑造地貌"},{"from":"r-sed","to":"f-cause","label":"岩層封存"},{"from":"r-era","to":"f-age","label":"地球時光"},{"from":"f-env","to":"l-ocean","label":"遠古海洋"},{"from":"f-expose","to":"l-river","label":"溪流沖出"}],"gems":[{"name":"紫水晶","look":"紫色半透明・六角尖柱簇","feel":"柱面冰涼滑順・尖端微刺","nick":"紫葡萄串"},{"name":"黑曜岩","look":"烏黑發亮・貝殼弧形斷口","feel":"切面超滑冰涼・邊緣微利","nick":"黑巧石／鋁箔紙石"},{"name":"拉長石","look":"灰綠石身・轉角度閃藍綠光","feel":"打磨面滑順・側面有裂紋","nick":"珠光石"},{"name":"螢石","look":"翠綠透明・雙金字塔八面體","feel":"平滑冰涼・八面稜角分明","nick":"綠寶石／青蘋果"},{"name":"紅瑪瑙","look":"橘紅金黃一圈一圈同心圓紋","feel":"拋光面圓潤・原石外皮粗糙","nick":"日出石"},{"name":"粉晶","look":"淡粉紅半透明・內有白雲霧紋","feel":"塊狀微凹凸・摸起來溫潤冰涼","nick":"蜜桃軟糖"}],"ores":[{"name":"水晶・石英","els":["Si","O"],"tag":"矽＋氧 → 透明六角晶柱與電腦晶片","sparks":["矽","氧","矽酸鹽"]},{"name":"明礬晶體","els":["K","Al","S","O","H"],"tag":"鉀＋鋁＋硫＋氧＋結晶水（氫）→ 培養瓶裡的透明八面體","sparks":["鉀","鋁","硫"]},{"name":"黃鐵礦","els":["Fe","S"],"tag":"鐵＋硫 → 金黃色正立方體愚人金","sparks":["鐵","硫","黃鐵礦"]},{"name":"大理岩・方解石","els":["Ca","C","O"],"tag":"鈣＋碳＋氧 → 貝殼、珊瑚礁與太魯閣峽谷","sparks":["鈣","碳","方解石"]},{"name":"螢石","els":["Ca","F"],"tag":"鈣＋氟 → 翠綠八面體與防蛀牙的氟","sparks":["氟","鈣"]},{"name":"孔雀石","els":["Cu","C","O","H"],"tag":"銅 → 岩石上鮮豔的翠綠同心圓花紋","sparks":["銅","孔雀石","藍銅礦"]},{"name":"岩鹽（食鹽）","els":["Na","Cl"],"tag":"鈉＋氯 → 海水蒸發結晶、餐桌上的美味礦物","sparks":["鈉","氯","岩鹽"]},{"name":"辰砂（朱砂）","els":["Hg","S"],"tag":"汞（水銀）＋硫 → 鮮紅印泥礦石，有毒性不可碰口","sparks":["汞","辰砂"]}],"elements":[{"n":1,"sym":"H","zh":"氫"},{"n":6,"sym":"C","zh":"碳"},{"n":8,"sym":"O","zh":"氧"},{"n":9,"sym":"F","zh":"氟"},{"n":11,"sym":"Na","zh":"鈉"},{"n":13,"sym":"Al","zh":"鋁"},{"n":14,"sym":"Si","zh":"矽"},{"n":16,"sym":"S","zh":"硫"},{"n":17,"sym":"Cl","zh":"氯"},{"n":19,"sym":"K","zh":"鉀"},{"n":20,"sym":"Ca","zh":"鈣"},{"n":26,"sym":"Fe","zh":"鐵"},{"n":29,"sym":"Cu","zh":"銅"},{"n":80,"sym":"Hg","zh":"汞"}]}</script>
+<script type="application/json" id="treasure-data">{"teams":{"1":{"n":"第一組","g":"紫晶隊","c":"#D49EFF"},"2":{"n":"第二組","g":"琥珀隊","c":"#F2A649"},"3":{"n":"第三組","g":"孔雀石隊","c":"#5CD6A9"},"4":{"n":"第四組","g":"松石隊","c":"#66CBE0"}},"seats":[1,2,3,5,7,8,9,10,11,12,13,14,16,18,19,20,21,22,25,26,27,28,30,32,33],"hints":{},"realms":[{"id":"m-root","realm":"mineral","label":"礦石","spark":"閃閃發亮的天然晶體寶藏！點任何分支種下你發現的新單詞","cx":-620,"cy":-280,"children":[{"id":"m-app","label":"外觀","spark":"眼睛看得到的顏色、亮光與花紋","children":[{"id":"m-luster","label":"光澤","children":[{"id":"m-color","label":"顏色"},{"id":"m-reflect","label":"反光"},{"id":"m-trans","label":"透明"},{"id":"m-fluor","label":"螢光"}]},{"id":"m-grain","label":"顆粒","children":[{"id":"m-grain-size","label":"粗細"},{"id":"m-gravel","label":"礫"},{"id":"m-sand","label":"砂"},{"id":"m-mud","label":"泥"}]},{"id":"m-hollow","label":"空心","children":[{"id":"m-geode","label":"晶洞"},{"id":"m-vesicle","label":"氣孔"},{"id":"m-pumice","label":"浮石"}]},{"id":"m-pattern","label":"紋路","children":[{"id":"m-stripe","label":"條紋"},{"id":"m-concentric","label":"同心圓"},{"id":"m-spot","label":"斑點"}]},{"id":"m-touch","label":"觸感","children":[{"id":"m-smooth","label":"光滑"},{"id":"m-rough","label":"粗糙"},{"id":"m-cool","label":"冰涼"},{"id":"m-powder","label":"掉粉"}]},{"id":"m-shape","label":"形狀","children":[{"id":"m-size","label":"大小"},{"id":"m-sharp","label":"尖"},{"id":"m-blunt","label":"鈍"}]},{"id":"m-crack","label":"裂縫"}]},{"id":"m-use","label":"功用","spark":"生活與科技裡的礦石魔法","children":[{"id":"m-sci","label":"科學","children":[{"id":"m-ind","label":"工業"},{"id":"m-energy-use","label":"能源"},{"id":"m-chip","label":"晶片"}]},{"id":"m-life","label":"生活","children":[{"id":"m-build","label":"建築"},{"id":"m-food","label":"食物"},{"id":"m-med","label":"醫藥"}]},{"id":"m-collect","label":"收藏","children":[{"id":"m-museum","label":"博物館"},{"id":"m-specimen","label":"標本"},{"id":"m-naming","label":"命名"}]},{"id":"m-trade","label":"交易"},{"id":"m-religion","label":"宗教"}]},{"id":"m-comp","label":"組成","spark":"七種排隊形狀與元素密碼","children":[{"id":"m-sys","label":"晶系","children":[{"id":"m-sys-iso","label":"等軸"},{"id":"m-sys-tet","label":"四方"},{"id":"m-sys-hex","label":"六方"},{"id":"m-sys-tri","label":"三方"},{"id":"m-sys-ort","label":"斜方"},{"id":"m-sys-mon","label":"單斜"},{"id":"m-sys-trc","label":"三斜"}]},{"id":"m-habit","label":"晶癖","children":[{"id":"m-hab-cube","label":"立方"},{"id":"m-hab-oct","label":"八面體"},{"id":"m-hab-col","label":"柱狀"},{"id":"m-hab-ndl","label":"針狀"},{"id":"m-hab-den","label":"樹枝狀"}]},{"id":"m-chem","label":"化學","children":[{"id":"m-elem","label":"元素","children":[{"id":"m-poison","label":"毒"}]},{"id":"m-family","label":"家族"}]},{"id":"m-sound","label":"聲音","children":[{"id":"m-inst","label":"樂器"}]}]},{"id":"m-meas","label":"測量","spark":"秤重量、測硬度、看長大速度","children":[{"id":"m-vol","label":"體積","children":[{"id":"m-lwh","label":"長寬高"},{"id":"m-disp","label":"排水法"}]},{"id":"m-weight","label":"重量","children":[{"id":"m-scale","label":"秤重"},{"id":"m-unit","label":"單位","children":[{"id":"m-gram","label":"公克"},{"id":"m-carat","label":"克拉"}]}]},{"id":"m-dens","label":"密度","children":[{"id":"m-float","label":"浮沉"}]},{"id":"m-hard","label":"硬度","children":[{"id":"m-mohs","label":"莫氏"}]},{"id":"m-time","label":"時間","children":[{"id":"m-fast","label":"快","children":[{"id":"m-snow","label":"雪花"},{"id":"m-alum","label":"明礬"}]},{"id":"m-slow","label":"慢","children":[{"id":"m-quartz-slow","label":"水晶"}]},{"id":"m-instant","label":"瞬間","children":[{"id":"m-glass","label":"玻璃"}]}]},{"id":"m-energy","label":"能量","children":[{"id":"m-cond","label":"導電"},{"id":"m-mag","label":"磁性"},{"id":"m-rad","label":"輻射"}]}]},{"id":"m-origin","label":"成因","spark":"礦石誕生的地方，直接連通岩石與化石！","children":[{"id":"m-hydro","label":"熱液","children":[{"id":"m-vein","label":"礦脈"}]},{"id":"m-bio","label":"生物","children":[{"id":"m-fossil-link","label":"化石"}]},{"id":"m-weather","label":"風化"},{"id":"m-space","label":"太空","children":[{"id":"m-meteor-m","label":"隕石"}]}]}]},{"id":"r-root","realm":"rock","label":"岩石","spark":"大地骨頭與億萬年的地球記憶","cx":620,"cy":-280,"children":[{"id":"r-class","label":"分類","spark":"火成、沉積、變質三大家族","children":[{"id":"r-ign","label":"火成","children":[{"id":"r-granite","label":"花崗岩"},{"id":"r-basalt","label":"玄武岩"},{"id":"r-andesite","label":"安山岩"},{"id":"r-obsidian","label":"黑曜岩"}]},{"id":"r-sed","label":"沉積","children":[{"id":"r-cong","label":"礫岩"},{"id":"r-sandstone","label":"砂岩"},{"id":"r-mudstone","label":"泥岩"},{"id":"r-limestone","label":"石灰岩"}]},{"id":"r-met","label":"變質","children":[{"id":"r-marble","label":"大理岩"},{"id":"r-schist","label":"片岩"},{"id":"r-slate","label":"板岩"}]}]},{"id":"r-strata","label":"岩層","children":[{"id":"r-stack","label":"堆疊"},{"id":"r-fold","label":"褶皺","children":[{"id":"r-squeeze","label":"擠壓"},{"id":"r-bend","label":"彎曲"}]},{"id":"r-fault","label":"斷層","children":[{"id":"r-quake","label":"地震"}]}]},{"id":"r-force","label":"作用力","spark":"雕刻大地山海的內外力量","children":[{"id":"r-exo","label":"外營力","children":[{"id":"r-water","label":"水","children":[{"id":"r-erode","label":"侵蝕"},{"id":"r-trans","label":"搬運"},{"id":"r-depos","label":"堆積"},{"id":"r-compact","label":"壓緊"}]},{"id":"r-wind","label":"風","children":[{"id":"r-wind-w","label":"風化"}]},{"id":"r-grav","label":"重力","children":[{"id":"r-collapse","label":"崩塌"}]},{"id":"r-meteor","label":"隕石","children":[{"id":"r-impact","label":"撞擊"}]},{"id":"r-biota","label":"動植物"},{"id":"r-temp","label":"溫度"},{"id":"r-human","label":"人類","children":[{"id":"r-mine","label":"挖礦"},{"id":"r-dam","label":"水壩"}]}]},{"id":"r-endo","label":"內營力","children":[{"id":"r-plate","label":"板塊","children":[{"id":"r-collide","label":"碰撞"},{"id":"r-uplift","label":"抬升"}]},{"id":"r-magma","label":"岩漿","children":[{"id":"r-heat","label":"加熱"},{"id":"r-cool","label":"冷卻"},{"id":"r-melt","label":"熔化"}]}]}]},{"id":"r-era","label":"年代","children":[{"id":"r-precamb","label":"前寒武紀"},{"id":"r-paleo","label":"古生代","children":[{"id":"r-camb","label":"寒武紀","children":[{"id":"r-trilo","label":"三葉蟲"}]},{"id":"r-carb","label":"石炭紀","children":[{"id":"r-coal","label":"煤炭"}]}]},{"id":"r-meso","label":"中生代","children":[{"id":"r-trias","label":"三疊紀"},{"id":"r-jura","label":"侏羅紀","children":[{"id":"r-dino","label":"恐龍"}]},{"id":"r-cret","label":"白堊紀","children":[{"id":"r-extinct","label":"滅絕"}]}]},{"id":"r-ceno","label":"新生代","children":[{"id":"r-pleist","label":"更新世","children":[{"id":"r-iceage","label":"冰河"},{"id":"r-mammoth","label":"長毛象"}]},{"id":"r-holo","label":"全新世","children":[{"id":"r-civ","label":"文明"}]}]}]}]},{"id":"l-root","realm":"landform","label":"地形","spark":"高山、火山、河谷、海岸、沙丘與神祕洞穴","cx":620,"cy":520,"children":[{"id":"l-mtn","label":"山脈","children":[{"id":"l-orogeny","label":"造山","children":[{"id":"l-plate-m","label":"板塊"}]},{"id":"l-peak","label":"山峰"},{"id":"l-valley","label":"山谷","children":[{"id":"l-v-val","label":"V形谷"},{"id":"l-u-val","label":"U形谷"}]}]},{"id":"l-volc","label":"火山","children":[{"id":"l-magma-v","label":"岩漿","children":[{"id":"l-lava","label":"熔岩"},{"id":"l-crater","label":"火山口"}]},{"id":"l-ash","label":"火山灰","children":[{"id":"l-fertile","label":"沃土"}]},{"id":"l-fumarole","label":"噴氣孔","children":[{"id":"l-sulfur","label":"硫磺"}]},{"id":"l-hotspring","label":"溫泉","children":[{"id":"l-geotherm","label":"地熱"}]}]},{"id":"l-river","label":"河谷","children":[{"id":"l-upper","label":"上游","children":[{"id":"l-glacier","label":"冰河","children":[{"id":"l-cirque","label":"冰斗"}]},{"id":"l-gorge","label":"峽谷","children":[{"id":"l-downcut","label":"下切"},{"id":"l-cliff","label":"岩壁"},{"id":"l-fjord","label":"峽灣"}]},{"id":"l-fall","label":"瀑布","children":[{"id":"l-pothole","label":"壺穴"}]}]},{"id":"l-mid","label":"中游","children":[{"id":"l-meander","label":"曲流"},{"id":"l-terrace","label":"河階"},{"id":"l-fan","label":"沖積扇"}]},{"id":"l-lower","label":"下游","children":[{"id":"l-plain","label":"平原"},{"id":"l-delta","label":"三角洲"},{"id":"l-mouth","label":"河口"}]}]},{"id":"l-ocean","label":"海洋","children":[{"id":"l-coast","label":"海岸","children":[{"id":"l-wave","label":"海浪"},{"id":"l-tide","label":"潮汐"},{"id":"l-beach","label":"沙灘"},{"id":"l-seacave","label":"海蝕洞"}]},{"id":"l-marineterr","label":"海階","children":[{"id":"l-uplift-o","label":"抬升"},{"id":"l-step","label":"階梯"}]}]},{"id":"l-dune","label":"沙丘","children":[{"id":"l-winddir","label":"風向","children":[{"id":"l-windward","label":"迎風面"},{"id":"l-leeward","label":"背風面"}]},{"id":"l-ripple-cat","label":"沙紋","children":[{"id":"l-ripple","label":"波痕"}]},{"id":"l-grain-d","label":"沙粒","children":[{"id":"l-quartz-d","label":"石英"},{"id":"l-shell-d","label":"貝殼"}]},{"id":"l-desert","label":"沙漠","children":[{"id":"l-oasis","label":"綠洲"}]}]},{"id":"l-cave","label":"洞穴","children":[{"id":"l-gw","label":"地下水","children":[{"id":"l-lime-c","label":"石灰岩"},{"id":"l-ugriver","label":"地下河"}]},{"id":"l-stalac","label":"鐘乳石","children":[{"id":"l-drip","label":"滴水"},{"id":"l-stalag","label":"石筍"},{"id":"l-column","label":"石柱"}]},{"id":"l-lavatube","label":"熔岩洞","children":[{"id":"l-cool-c","label":"冷卻"},{"id":"l-pipe","label":"管道"}]}]}]},{"id":"f-root","realm":"fossil","label":"化石","spark":"打開遠古海洋與古生物的時光膠囊","cx":-620,"cy":520,"children":[{"id":"f-cause","label":"成因","children":[{"id":"f-death","label":"生物死亡與分解","children":[{"id":"f-shell","label":"硬殼"}]},{"id":"f-bury","label":"埋藏","children":[{"id":"f-silt","label":"泥沙"},{"id":"f-rate","label":"速率"},{"id":"f-vash","label":"火山灰"},{"id":"f-bottom","label":"水底"}]},{"id":"f-press","label":"壓緊","children":[{"id":"f-bed","label":"岩層","children":[{"id":"f-bed-stack","label":"堆疊"}]}]},{"id":"f-petri","label":"石化","children":[{"id":"f-gw-f","label":"地下水","children":[{"id":"f-mineralize","label":"礦化"}]}]}]},{"id":"f-type","label":"種類","children":[{"id":"f-body","label":"實體","children":[{"id":"f-bone","label":"骨骼"},{"id":"f-amber","label":"琥珀"},{"id":"f-ice","label":"冰"},{"id":"f-fiber","label":"纖維","children":[{"id":"f-carbon","label":"碳化"}]}]},{"id":"f-trace","label":"生痕","children":[{"id":"f-track","label":"足跡／爬痕"},{"id":"f-bore","label":"鑽孔"},{"id":"f-nest","label":"巢穴"},{"id":"f-dung","label":"排泄"}]}]},{"id":"f-bio","label":"生物","children":[{"id":"f-shellfish","label":"貝類"},{"id":"f-coral","label":"珊瑚"},{"id":"f-urchin","label":"海膽"},{"id":"f-mammal","label":"哺乳類","children":[{"id":"f-eleph","label":"象"},{"id":"f-rhino","label":"犀牛"}]},{"id":"f-plant","label":"植物","children":[{"id":"f-leaf","label":"葉子"},{"id":"f-wood","label":"木頭"},{"id":"f-seed","label":"種子"}]}]},{"id":"f-expose","label":"出露","children":[{"id":"f-endo-e","label":"內營力","children":[{"id":"f-plate-e","label":"板塊運動","children":[{"id":"f-uplift-e","label":"抬升"}]}]},{"id":"f-exo-e","label":"外營力","children":[{"id":"f-erode-e","label":"侵蝕作用"},{"id":"f-collapse-e","label":"崩塌作用"},{"id":"f-trans-e","label":"搬運"}]}]},{"id":"f-age","label":"年代","children":[{"id":"f-rel-age","label":"相對定年","children":[{"id":"f-index","label":"指準化石"},{"id":"f-layer-a","label":"地層","children":[{"id":"f-superpos","label":"疊置律"}]}]},{"id":"f-abs-age","label":"數值定年","children":[{"id":"f-radio","label":"放射"},{"id":"f-c14","label":"碳14"}]}]},{"id":"f-env","label":"環境","children":[{"id":"f-shallow","label":"淺海","children":[{"id":"f-swave","label":"海浪"},{"id":"f-csand","label":"粗沙"}]},{"id":"f-deep","label":"深海","children":[{"id":"f-fsand","label":"細泥"},{"id":"f-nowave","label":"無海浪"}]},{"id":"f-rbed","label":"河床","children":[{"id":"f-flood","label":"氾濫"}]},{"id":"f-land","label":"陸地","children":[{"id":"f-lake","label":"湖泊"},{"id":"f-swamp","label":"沼澤"}]},{"id":"f-read","label":"判讀","children":[{"id":"f-sediment","label":"沉積物"}]},{"id":"f-pres","label":"保存","children":[{"id":"f-insitu","label":"原地／異地"},{"id":"f-sedrate","label":"沉積速率"},{"id":"f-flowE","label":"水流能量"},{"id":"f-oxygen","label":"氧氣量"},{"id":"f-biodest","label":"生物破壞"},{"id":"f-complete","label":"完整度"}]}]}]}],"bridges":[{"from":"m-origin","to":"r-ign","label":"火成結晶"},{"from":"m-origin","to":"r-sed","label":"沉積礦物"},{"from":"m-origin","to":"r-met","label":"變質結晶"},{"from":"m-fossil-link","to":"f-root","label":"生物成礦"},{"from":"r-force","to":"l-root","label":"塑造地貌"},{"from":"r-sed","to":"f-cause","label":"岩層封存"},{"from":"r-era","to":"f-age","label":"地球時光"},{"from":"f-env","to":"l-ocean","label":"遠古海洋"},{"from":"f-expose","to":"l-river","label":"溪流沖出"}],"gems":[{"name":"紫水晶","look":"紫色半透明・六角尖柱簇","feel":"柱面冰涼滑順・尖端微刺","nick":"紫葡萄串"},{"name":"黑曜岩","look":"烏黑發亮・貝殼弧形斷口","feel":"切面超滑冰涼・邊緣微利","nick":"黑巧石／鋁箔紙石"},{"name":"拉長石","look":"灰綠石身・轉角度閃藍綠光","feel":"打磨面滑順・側面有裂紋","nick":"珠光石"},{"name":"螢石","look":"翠綠透明・雙金字塔八面體","feel":"平滑冰涼・八面稜角分明","nick":"綠寶石／青蘋果"},{"name":"紅瑪瑙","look":"橘紅金黃一圈一圈同心圓紋","feel":"拋光面圓潤・原石外皮粗糙","nick":"日出石"},{"name":"粉晶","look":"淡粉紅半透明・內有白雲霧紋","feel":"塊狀微凹凸・摸起來溫潤冰涼","nick":"蜜桃軟糖"}],"ores":[{"name":"水晶・石英","els":["Si","O"],"tag":"矽＋氧 → 透明六角晶柱與電腦晶片","sparks":["矽","氧","矽酸鹽"]},{"name":"明礬晶體","els":["K","Al","S","O","H"],"tag":"鉀＋鋁＋硫＋氧＋結晶水（氫）→ 培養瓶裡的透明八面體","sparks":["鉀","鋁","硫"]},{"name":"黃鐵礦","els":["Fe","S"],"tag":"鐵＋硫 → 金黃色正立方體愚人金","sparks":["鐵","硫","黃鐵礦"]},{"name":"大理岩・方解石","els":["Ca","C","O"],"tag":"鈣＋碳＋氧 → 貝殼、珊瑚礁與太魯閣峽谷","sparks":["鈣","碳","方解石"]},{"name":"螢石","els":["Ca","F"],"tag":"鈣＋氟 → 翠綠八面體與防蛀牙的氟","sparks":["氟","鈣"]},{"name":"孔雀石","els":["Cu","C","O","H"],"tag":"銅 → 岩石上鮮豔的翠綠同心圓花紋","sparks":["銅","孔雀石","藍銅礦"]},{"name":"岩鹽（食鹽）","els":["Na","Cl"],"tag":"鈉＋氯 → 海水蒸發結晶、餐桌上的美味礦物","sparks":["鈉","氯","岩鹽"]},{"name":"辰砂（朱砂）","els":["Hg","S"],"tag":"汞（水銀）＋硫 → 鮮紅印泥礦石，有毒性不可碰口","sparks":["汞","辰砂"]}],"elements":[{"n":1,"sym":"H","zh":"氫"},{"n":6,"sym":"C","zh":"碳"},{"n":8,"sym":"O","zh":"氧"},{"n":9,"sym":"F","zh":"氟"},{"n":11,"sym":"Na","zh":"鈉"},{"n":13,"sym":"Al","zh":"鋁"},{"n":14,"sym":"Si","zh":"矽"},{"n":16,"sym":"S","zh":"硫"},{"n":17,"sym":"Cl","zh":"氯"},{"n":19,"sym":"K","zh":"鉀"},{"n":20,"sym":"Ca","zh":"鈣"},{"n":26,"sym":"Fe","zh":"鐵"},{"n":29,"sym":"Cu","zh":"銅"},{"n":80,"sym":"Hg","zh":"汞"}]}</script>
 <script src="./sync_config.js"></script>
 <script>
 (() => {
@@ -947,6 +985,15 @@ const UNLOCK0 = Date.parse(window.RENOIR_UNLOCK_AT || '') || 1798776000000;
 let clockSkew = 0;
 const cfg = { mode: 'AUTO', reset: RESET0, unlock: UNLOCK0, keep: false };
 const nowMs = () => Date.now() + clockSkew;
+const HINT_AT = 1798948800000;
+let hintNext = 0, hintDone = false;
+function hintTick() {
+  if (hintDone || !cloud.on || nowMs() < HINT_AT || Date.now() < hintNext) return;
+  hintNext = Date.now() + 45000;
+  cloud.call('GET', '/hints').then((r) => {
+    if (r.ok && r.data && typeof r.data === 'object' && Object.keys(r.data).length) { DATA.hints = r.data; hintDone = true; map.rehint(); }
+  }).catch(() => {});
+}
 const phase = () => { const n = nowMs(); return n < cfg.reset ? 'trial' : n < cfg.unlock ? 'wait' : 'race'; };
 const isOpen = () => cfg.mode === 'OPEN' || (cfg.mode !== 'LOCKED' && phase() !== 'wait');
 const isTrialWord = (w) => !cfg.keep && nowMs() >= cfg.reset && w.createdAtMs < cfg.reset;
@@ -958,6 +1005,7 @@ const dayWord = () => { const d = (t) => Math.floor((t + 288e5) / 864e5), k = d(
 const shutMsg = () => (cfg.mode === 'LOCKED' ? '老師先按了暫停，等一下再種喔！' : '距離' + dayWord() + '中午 12:00 正式開搶還有 ' + fmtRemain(cfg.unlock - nowMs()) + '，先把秘密單詞記在紙上！');
 let wasOpen = null, wasPhase = '';
 function tickGate() {
+  hintTick();
   const open = isOpen(), ph = phase(), g = $('#raceGate');
   document.body.classList.toggle('race-locked', !open);
   if (wasPhase && wasPhase !== ph) {
@@ -1147,6 +1195,7 @@ function paintLamp() {
 
 /* ---------- 每次有變動，就把新詞重新算一遍 ---------- */
 let before = null;
+let skyRefresh = () => {};
 const lostSeen = new Set();
 function refresh(opt) {
   const useCloud = cloud.on && cloud.ready;
@@ -1177,7 +1226,7 @@ function refresh(opt) {
   const attach = (w, pid) => { const p = nodes.get(pid); nodes.set(w.id, { id: w.id, label: w.label, parent: pid, realm: p.realm, depth: p.depth + 1, kids: [], word: w }); p.kids.push(w.id); };
   for (let moved = true; moved && left.length;) { moved = false; left = left.filter((w) => { const p = hook(w); if (!p) return true; attach(w, p); moved = true; return false; }); }
   left.forEach((w) => attach(w, 'm-root'));
-  save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint();
+  save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint(); skyRefresh();
   const now = { me: seatCount(st.seat), who: st.seat, team: { ...stats.team } };
   if (before && !(opt && opt.quiet) && useCloud === before.cloud) {
     if (before.who === now.who && before.me < GOAL && now.me >= GOAL) { setTimeout(() => { sfx.win(); toast('30 顆達標！金燈亮了，繼續往 100 顆衝！'); }, 650); }
@@ -1503,7 +1552,8 @@ const map = (() => {
     if (here) input.value = text; keepDraft(id, text, here ? id : draft.at);
   }
   function closePanel(silent) { const id = ask && ask.id; if (!ask) return; if (!ask.edit && draft.at === id) keepDraft(id, input.value, ''); ask = null; panel.hidden = true; if (!silent) { draw({ anchor: id }); const e = els.get(id); if (e) $('.add', e).focus({ preventScroll: true }); } }
-  function hintFor(id) { for (let k = id; k; k = nodes.get(k).parent) if (DATA.hints[k]) return DATA.hints[k]; return DATA.hints['m-root']; }
+  function hintFor(id) { const h = DATA.hints || {}; for (let k = id; k; k = nodes.get(k)?.parent) if (h[k]) return h[k]; return h['m-root'] || ''; }
+  function paintHint(id, edit, label) { const t = $('#panelHint'), h = edit ? '' : hintFor(id); t.textContent = edit ? '把「' + label + '」改成更正確的字' : h ? '✦ 靈感：' + h : ''; t.hidden = !edit && !h; }
   function paintPanel() {
     if (!ask) return;
     const full = !ask.edit && signedIn() && seatCount(st.seat) >= FULL, shut = !isOpen() && !(ask.edit && teacher.on); send.disabled = full || shut; input.disabled = full;
@@ -1515,7 +1565,7 @@ const map = (() => {
     if (ask && ask.id === id && ask.edit === !!edit) { closePanel(); return; }
     if (!edit && !signedIn()) { signed(() => openPanel(id)); return; }
     ask = { id, edit: !!edit }; sfx.tap(4);
-    $('#panelHint').textContent = edit ? '把「' + n.label + '」改成更正確的字' : '✦ 靈感：' + hintFor(id);
+    paintHint(id, edit, n.label);
     input.value = edit ? n.label : draftOf(id); if (!edit && input.value) keepDraft(id, input.value, id); input.maxLength = edit ? 24 : 120; input.placeholder = edit ? '' : '輸入新詞（可用頓號一次多個）'; input.setAttribute('aria-label', edit ? '改成' : '在「' + n.label + '」種下新單詞');
     send.textContent = edit ? '改好了' : '種寶石'; say(''); panel.hidden = false; panel.style.width = panelW() + 'px'; paintPanel();
     draw({ anchor: id }); showPanel(); input.focus({ preventScroll: true }); if (edit) input.select(); else input.setSelectionRange(input.value.length, input.value.length);
@@ -1618,12 +1668,209 @@ const map = (() => {
   }).observe(stage);
   return {
     opened, draw, reveal, openPanel, paintPanel, toggle, goRealm, giveBack,
+    rehint() { if (ask && !ask.edit) { paintHint(ask.id, false, ''); fitPanel(); } },
     /* 重新整理前輸入框開著、還有字沒送出：直接幫孩子打開 */
     resume() { const id = draft.at; if (!id || !draftOf(id) || !nodes.has(id) || !signedIn() || !isOpen()) return; for (let p = nodes.get(id).parent; p; p = nodes.get(p).parent) opened.add(p); const y = scrollY; openPanel(id); scrollTo({ top: y, behavior: 'instant' }); },
     begin() { W = stage.clientWidth || W; H = stage.clientHeight || H; },
     screenOf(id) { const b = plan.get(id), c = flight || { x: cam.x + due.x, y: cam.y + due.y, k: cam.k }; if (!b) return null; const r = stage.getBoundingClientRect(); return [clamp(r.left + (b.x + b.s.w / 2) * c.k + c.x, r.left + 20, r.right - 20), clamp(r.top + b.y * c.k + c.y, r.top + 20, r.bottom - 20)]; },
   };
 })();
+/* ---------- 星雲全螢幕：四大星系同時展開 ---------- */
+const sky = (() => {
+  const box = $('#nebula'), svg = $('#stars'), foot = $('#nebFoot'), FS = [46, 29, 24, 22];
+  const RC = Object.fromEntries(DATA.realms.map((r) => [r.id, r]));
+  let cam = { x: 0, y: 0, k: .5 }, world = null, W = 800, H = 600, now = new Map(), shapes = [], wires = [], arches = [], sel = '', built = false, fly = 0, slide = 0, opener = null;
+  const wide = new Set();
+  const nLabel = (n) => (n.word ? '✦ ' : '') + n.label;
+  const see = (n) => { if (!n.depth || (!n.word && n.depth <= 2)) return true; if (n.word && isMine(n.id)) return see(nodes.get(n.parent)); return wide.has(n.parent) && see(nodes.get(n.parent)); };
+  const wOf = (n) => [...nLabel(n)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : .58), 0) * FS[Math.min(3, n.depth)];
+  const RINGS = [0, 250, 480, 680, 860, 1020, 1160];
+  const centre = (r) => [RC[r.id].cx * 1.6, RC[r.id].cy * 1.45];
+  const hint = (t) => foot.replaceChildren(el('p', {}, t));
+  const HELLO = '點一顆星，看看它長在哪裡。拖曳可以移動，兩指或按放大縮小可以看遠看近。';
+  const facing = new Map();
+  roots.forEach((r) => {
+    const size = (k) => Math.max(1, nodes.get(k).base.length) + .4;
+    const ks = r.base.slice(), all = ks.reduce((s, k) => s + size(k), 0), pulls = [];
+    let run = 0; const mids = ks.map((k) => { const s = size(k) / all * Math.PI * 2, m = run + s / 2; run += s; return m; });
+    DATA.bridges.forEach((b) => [[b.from, b.to], [b.to, b.from]].forEach(([a, z]) => {
+      let n = nodes.get(a); const t = nodes.get(z); if (!n || !t) return;
+      const o = roots.find((x) => x.realm === t.realm);
+      if (n.realm !== r.realm || !n.depth) return;
+      while (n.depth > 1) n = nodes.get(n.parent);
+      pulls.push([mids[ks.indexOf(n.id)], Math.atan2(centre(o)[1] - centre(r)[1], centre(o)[0] - centre(r)[0])]);
+    }));
+    let best = [-9, 0, 1];
+    for (const dir of [1, -1]) for (let i = 0; i < 72; i++) { const a0 = i * Math.PI / 36, s = pulls.reduce((t, [m, w]) => t + Math.cos(a0 + dir * m - w), 0); if (s > best[0] + 1e-6) best = [s, a0, dir]; }
+    facing.set(r.id, best);
+  });
+  function plan() {
+    const items = [];
+    for (const r of roots) {
+      const [cx, cy] = centre(r), [, turn0, dir] = facing.get(r.id), put = (n, x, y) => {
+        const more = n.kids.filter((k) => !see(nodes.get(k))).length, tw = wOf(n);
+        const it = { n, more, tw, w: n.depth ? tw + 30 + (more || wide.has(n.id) ? 44 : 0) : 150, h: n.depth ? (n.depth === 1 ? 54 : 46) : 150, x, y, ix: x, iy: y };
+        items.push(it); return it;
+      };
+      put(r, cx, cy);
+      const load = (n) => { const ks = n.kids.map((k) => nodes.get(k)).filter(see); return ks.length ? Math.max(1, ks.reduce((s, k) => s + load(k), 0)) : 1; };
+      const fan = (n, a0, a1) => {
+        const ks = n.kids.map((k) => nodes.get(k)).filter(see), all = ks.reduce((s, k) => s + load(k) + .4, 0); let a = a0;
+        ks.forEach((k, i) => {
+          const span = (a1 - a0) * (load(k) + .4) / all, mid = turn0 + dir * (a + span / 2), R = RINGS[Math.min(6, k.depth)] + (k.depth === 2 && i % 2 ? 84 : 0);
+          put(k, cx + Math.cos(mid) * R * 1.32, cy + Math.sin(mid) * R); fan(k, a, a + span); a += span;
+        });
+      };
+      fan(r, 0, Math.PI * 2);
+    }
+    for (let it = 0; it < 220; it++) {
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j], ox = (a.w + b.w) / 2 + 14 - Math.abs(a.x - b.x); if (ox <= 0) continue;
+        const oy = (a.h + b.h) / 2 + 12 - Math.abs(a.y - b.y); if (oy <= 0) continue;
+        const ma = a.n.depth ? (a.n.depth === 1 ? .4 : 1) : 0, mb = b.n.depth ? (b.n.depth === 1 ? .4 : 1) : 0, m = ma + mb; if (!m) continue;
+        if (ox < oy) { const s = (a.x < b.x ? 1 : -1) * ox; a.x -= s * ma / m; b.x += s * mb / m; }
+        else { const s = (a.y < b.y ? 1 : -1) * oy; a.y -= s * ma / m; b.y += s * mb / m; }
+      }
+      if (it < 180) for (const a of items) { a.x += (a.ix - a.x) * .015; a.y += (a.iy - a.y) * .015; }
+    }
+    return items;
+  }
+  const bowed = (p, q, i) => {
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    const nx = -(q.y - p.y) / len, ny = (q.x - p.x) / len;
+    const outSide = (nx * mx + ny * my >= 0) ? 1 : -1;
+    const side = (Math.abs(mx) < 120 && Math.abs(my) < 120) ? (i % 2 ? 1 : -1) : outSide;
+    const bow = side * (95 + (i % 3) * 55);
+    return [mx + nx * bow, my + ny * bow];
+  };
+  const onArc = (p, q, c, t) => { const u = 1 - t; return [u * u * p.x + 2 * u * t * c[0] + t * t * q.x, u * u * p.y + 2 * u * t * c[1] + t * t * q.y]; };
+  function render() {
+    const items = plan(), at = new Map(items.map((i) => [i.n.id, i])), old = now, live = document.activeElement?.closest?.('.sn')?.dataset.id;
+    now = new Map();
+    world = sv('g', {});
+    const wireG = sv('g', { fill: 'none' }), archG = sv('g', {}), nodeG = sv('g', {});
+    wires = []; arches = []; shapes = [];
+    items.forEach((it) => {
+      const n = it.n, c = REALM[n.realm].c, p = n.parent && at.get(n.parent), from = old.get(n.id) || old.get(n.parent) || { x: it.x, y: it.y };
+      const pos = { x: from.x, y: from.y, fx: from.x, fy: from.y, tx: it.x, ty: it.y }; now.set(n.id, pos);
+      if (p) { const l = sv('path', { stroke: n.word ? TEAMS[n.word.team].c : c, 'stroke-width': n.depth === 1 ? 5 : 3, 'stroke-opacity': .6, class: n.depth > 1 ? 'w2' : '' }); wireG.append(l); wires.push([l, n.parent, n.id]); }
+      const d = Math.min(3, n.depth), g = sv('g', { class: 'sn' + (n.id === sel ? ' sel' : ''), style: '--rc:' + c, tabindex: 0, role: 'button', 'data-id': n.id, 'aria-label': n.label + (it.more ? '，還藏著 ' + it.more + ' 顆' : '') });
+      if (!n.depth) {
+        g.append(sv('g', { class: 'heart' }, [sv('path', { class: 'pill', d: 'M-38-74H38L76-36V36L38 74H-38L-76 36V-36z', fill: '#1C2E28', stroke: c, 'stroke-width': 4 }), sv('use', { href: '#' + REALM[n.realm].icon, x: -29, y: -64, width: 58, height: 58 }),
+          sv('text', { y: 32, 'font-size': 42, fill: c, class: 'core-t' }, n.label)]));
+      } else {
+        const w = it.w / 2, h = it.h / 2, big = it.more || wide.has(n.id), tag = d === 1 ? ' pill1' : ' d2';
+        g.append(sv('path', { class: 'pill' + tag, d: 'M' + (-w + 14) + ' ' + -h + 'H' + (w - 14) + 'L' + w + ' 0L' + (w - 14) + ' ' + h + 'H' + (-w + 14) + 'L' + -w + ' 0z', fill: n.word ? TEAMS[n.word.team].c : d === 1 ? c : '#1C2E28', stroke: n.word ? '#FFF0CC' : c, 'stroke-width': 2.5 }),
+          sv('text', { x: big ? -21 : 0, 'font-size': FS[d], fill: n.word || d === 1 ? '#13201C' : '#F4EFE4', class: d === 1 ? 't1' : 'd2' }, nLabel(n)));
+        if (big) g.append(sv('text', { x: w - 32, 'font-size': 21, fill: n.word || d === 1 ? '#13201C' : '#F2C675', class: d === 1 ? 'more1' : 'd2' }, it.more ? '+' + it.more : '－'));
+        if (d > 1) g.append(sv('circle', { r: 14, fill: n.word ? TEAMS[n.word.team].c : c, class: 'dot2' }));
+      }
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n.id); } });
+      nodeG.append(g); shapes.push([g, n.id]);
+    });
+    const near = (id) => { let n = nodes.get(id); while (n && !at.has(n.id)) n = nodes.get(n.parent); return n && n.id; };
+    const tagsAt = [];
+    DATA.bridges.forEach((b, i) => {
+      const fa = near(b.from), fz = near(b.to); if (!fa || !fz) return;
+      const g = sv('g', { class: 'br' }), l = sv('path', {}), w = b.label.length * 22 + 26;
+      const lab = sv('g', { class: 'brlab' }, [sv('path', { class: 'brp', d: 'M' + -w / 2 + '-18H' + w / 2 + 'V18H' + -w / 2 + 'z', fill: '#261A13', stroke: '#DDA84F', 'stroke-width': 1.5 }), sv('text', {}, b.label)]);
+      g.append(l, lab); archG.append(g);
+      const a = at.get(fa), z = at.get(fz), c = bowed(a, z, i); let t = .5, best = 1e9;
+      for (let k = 0; k <= 24; k++) {
+        const s = .5 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .03, [x, y] = onArc(a, z, c, s);
+        const hit = items.filter((q) => Math.abs(q.x - x) < (q.w + w) / 2 + 8 && Math.abs(q.y - y) < (q.h + 40) / 2 + 6).length + tagsAt.filter((q) => Math.abs(q[0] - x) < 124 && Math.abs(q[1] - y) < 46).length;
+        if (hit < best) { best = hit; t = s; if (!hit) break; }
+      }
+      tagsAt.push(onArc(a, z, c, t)); arches.push([l, lab, fa, fz, i, t]);
+    });
+    world.append(wireG, archG, nodeG); svg.replaceChildren(world); aim();
+    cancelAnimationFrame(slide);
+    const t0 = performance.now(), go = (t) => { const p = still.matches ? 1 : clamp((t - t0) / 420, 0, 1), e = 1 - (1 - p) ** 3; now.forEach((q) => { q.x = lerp(q.fx, q.tx, e); q.y = lerp(q.fy, q.ty, e); }); place(); if (p < 1) slide = requestAnimationFrame(go); };
+    if (!old.size || still.matches) { now.forEach((q) => { q.x = q.tx; q.y = q.ty; }); place(); } else go(t0);
+    if (live) shapes.find((s) => s[1] === live)?.[0].focus({ preventScroll: true });
+  }
+  function place() {
+    shapes.forEach(([g, id]) => { const p = now.get(id); g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')'); });
+    wires.forEach(([l, a, b]) => { const p = now.get(a), q = now.get(b), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = (q.y - p.y) * .08, dy = (p.x - q.x) * .08; l.setAttribute('d', 'M' + p.x + ' ' + p.y + 'Q' + (mx + dx) + ' ' + (my + dy) + ' ' + q.x + ' ' + q.y); });
+    arches.forEach(([l, lab, a, b, i, t]) => {
+      const p = now.get(a), q = now.get(b), c = bowed(p, q, i);
+      l.setAttribute('d', 'M' + p.x + ' ' + p.y + 'Q' + c[0] + ' ' + c[1] + ' ' + q.x + ' ' + q.y);
+      lab.setAttribute('data-pos', onArc(p, q, c, t).join(' '));
+    });
+    aim();
+  }
+  function aim() {
+    if (!world) return;
+    world.setAttribute('transform', 'translate(' + W / 2 + ' ' + H / 2 + ') scale(' + cam.k + ') translate(' + -cam.x + ' ' + -cam.y + ')');
+    const far = cam.k < .56; world.classList.toggle('far', far);
+    $$('.heart', world).forEach((t) => t.setAttribute('transform', 'scale(' + (far ? clamp(.58 / cam.k, 1, 2.55) : 1) + ')'));
+    $$('.t1', world).forEach((t) => { t.setAttribute('font-size', far ? clamp(15.5 / cam.k, 29, 78) : 29); });
+    $$('.brlab', world).forEach((lab) => lab.setAttribute('transform', 'translate(' + (lab.getAttribute('data-pos') || '0 0') + ') scale(' + (far ? clamp(.56 / cam.k, 1, 2.35) : 1) + ')'));
+  }
+  function fitBounds() {
+    const v = [...now.values()], xs = v.map((p) => p.tx), ys = v.map((p) => p.ty);
+    const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+    return { x: (a + b) / 2, y: (c + d) / 2, k: clamp(Math.min(W / (b - a + 520), H / (d - c + 360)), .12, .75) };
+  }
+  function flyTo(x, y, k) {
+    cancelAnimationFrame(fly); const a = { ...cam }, t0 = performance.now();
+    const go = (t) => { const p = still.matches ? 1 : clamp((t - t0) / 600, 0, 1), e = p * p * (3 - 2 * p); cam = { x: lerp(a.x, x, e), y: lerp(a.y, y, e), k: Math.exp(lerp(Math.log(a.k), Math.log(k), e)) }; aim(); if (p < 1) fly = requestAnimationFrame(go); };
+    go(t0);
+  }
+  const zoom = (f, px, py) => { cancelAnimationFrame(fly); const k = clamp(cam.k * f, .1, 1.8), wx = cam.x + (px - W / 2) / cam.k, wy = cam.y + (py - H / 2) / cam.k; cam = { k, x: wx - (px - W / 2) / k, y: wy - (py - H / 2) / k }; aim(); };
+  function whole() { const f = fitBounds(); flyTo(f.x, f.y, f.k); }
+  const nearK = () => (W < 620 ? .66 : .75);
+  function pick(id) {
+    const n = nodes.get(id); if (!n) return;
+    if (n.kids.some((k) => !see(nodes.get(k)))) wide.add(id); else if (wide.has(id) && sel === id) wide.delete(id);
+    sel = id; sfx.tap(n.depth); render();
+    const p = now.get(id); if (cam.k < .56) flyTo(p.tx, p.ty, nearK());
+    const path = pathOf(id).join(' ▸ '), who = n.word ? '｜' + n.word.seat + '號・' + n.word.author + (stats.firstIds.has(n.id) ? ' ★首發' : '') : '';
+    const go = el('button', { class: 'brass', type: 'button', on: { click: () => { close(); map.reveal(id); setTimeout(() => map.openPanel(id), 520); } } }, '回到寶藏網，在這裡種詞');
+    foot.replaceChildren(el('p', {}, [el('b', {}, path), who]), isOpen() ? go : el('p', {}, shutMsg()));
+  }
+  const fingers = new Map(); let moved = 0, start = null;
+  svg.addEventListener('pointerdown', (e) => { cancelAnimationFrame(fly); if (!fingers.size) { moved = 0; start = e.target.closest('.sn')?.dataset.id || null; } fingers.set(e.pointerId, [e.clientX, e.clientY]); });
+  svg.addEventListener('pointermove', (e) => {
+    const p = fingers.get(e.pointerId); if (!p) return;
+    const r = svg.getBoundingClientRect(), q = [e.clientX, e.clientY], other = [...fingers].find(([k]) => k !== e.pointerId)?.[1];
+    if (other) { const d0 = Math.hypot(p[0] - other[0], p[1] - other[1]), d1 = Math.hypot(q[0] - other[0], q[1] - other[1]); if (d0 > 10) zoom(d1 / d0, (q[0] + other[0]) / 2 - r.left, (q[1] + other[1]) / 2 - r.top); moved = 99; }
+    else { moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); if (moved > 8) { if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); cam.x -= (q[0] - p[0]) / cam.k; cam.y -= (q[1] - p[1]) / cam.k; aim(); } }
+    fingers.set(e.pointerId, q);
+  });
+  const lift = (e) => { if (!fingers.delete(e.pointerId) || fingers.size) return; svg.classList.remove('drag'); if (e.type === 'pointerup' && moved <= 8 && start) pick(start); start = null; };
+  svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoom(Math.exp(-clamp(e.deltaY * (e.deltaMode ? 24 : 1), -240, 240) * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  svg.addEventListener('focusin', (e) => { const g = e.target.closest('.sn'); if (!g || !g.matches(':focus-visible') || fingers.size) return; const p = now.get(g.dataset.id); if (Math.abs(p.x - cam.x) * cam.k > W * .42 || Math.abs(p.y - cam.y) * cam.k > H * .42) flyTo(p.tx, p.ty, cam.k); });
+  $('#skybar').append(...roots.map((r) => el('button', { class: 'ghost', type: 'button', style: '--rc:' + REALM[r.realm].c, on: { click: () => { sfx.tap(1); const p = now.get(r.id); if (p) flyTo(p.tx, p.ty, nearK()); } } }, '飛到' + r.label)),
+    el('span', { class: 'zoom' }, [['＋ 放大', '放大', () => zoom(1.3, W / 2, H / 2)], ['－ 縮小', '縮小', () => zoom(1 / 1.3, W / 2, H / 2)], ['◎ 全景', '看全景', whole]].map(([t, a, f]) => el('button', { class: 'ghost', type: 'button', 'aria-label': a, on: { click: f } }, t))));
+  function measure() { const r = svg.getBoundingClientRect(); if (r.width && r.height) { W = r.width; H = r.height; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); aim(); } }
+  new ResizeObserver(measure).observe(svg);
+  const full = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function open() {
+    opener = document.activeElement; box.hidden = false; document.body.classList.add('neb-open'); sfx.first();
+    try { const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f) { const r = f.call(box); if (r && r.catch) r.catch(() => {}); } } catch (e) { /* 不能全螢幕就鋪滿視窗 */ }
+    measure();
+    if (!built) { built = true; render(); const f = fitBounds(); cam = { x: f.x, y: f.y, k: f.k }; aim(); hint(HELLO); } else render();
+    $('#nebShut').focus({ preventScroll: true });
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true; document.body.classList.remove('neb-open');
+    try { if (full() === box) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* 已經離開全螢幕 */ }
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+  const left = () => { if (!full() && !box.hidden) close(); };
+  document.addEventListener('fullscreenchange', left); document.addEventListener('webkitfullscreenchange', left);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  $('#nebOpen').addEventListener('click', open); $('#nebShut').addEventListener('click', close);
+  return {
+    open, close,
+    refresh() { if (sel && !nodes.has(sel)) { sel = ''; hint(HELLO); } if (built && !box.hidden) render(); },
+  };
+})();
+skyRefresh = sky.refresh;
+
 function paintView() {
   const v = viewTeam();
   $('#viewNow').textContent = '目前顯示：' + (teacher.on ? (v === 'all' ? '全班四組全部新詞' : TEAMS[v].n + '新詞') : st.team ? TEAMS[st.team].n + '寶藏網（不抄別組）' : '課堂 ' + BASE + ' 詞＋我試種的詞');
