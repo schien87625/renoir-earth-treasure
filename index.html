@@ -1190,7 +1190,9 @@ let byId = new Map();           /* 編號 → 新詞 */
 let teamTaken = {};             /* 組別 → 詞 → 編號 */
 let stats = { team: {}, seat: {}, teamSeat: {}, first: {}, firstIds: new Set(), tycoonTeam: '' };
 const isExplorer = (t) => isLiveRace() && !!t && (stats.team[t] || 0) >= EXPLORER_GOAL;
-const isTycoon = (t) => isLiveRace() && !!t && stats.tycoonTeam === String(t);
+const isTycoon = (t) => isLiveRace() && !!t && (stats.team[t] || 0) >= TYCOON_GOAL;
+const firstTycoon = (t) => isTycoon(t) && stats.tycoonTeam === String(t);
+const tycoonLabel = (t) => '★ 寶石富翁' + (firstTycoon(t) ? '・首達' : '');
 const myUnlocked = () => isExplorer(st.team);
 const teamOf = (t) => TEAMS[t].n + '・' + TEAMS[t].g;
 const pathOf = (id) => {
@@ -1409,11 +1411,12 @@ function refresh(opt) {
         showEgg('✦ 隱藏彩蛋解鎖・寶石大探險家！', TEAMS[t].g + '全組衝破 300 顆，獲得「寶石大探險家」稱號！全組正式突破每人 100 顆上限！', false);
       }, 1050);
     }
-    if (liveRace && now.tycoon && (!before.live || !before.tycoon)) {
-      const wt = now.tycoon;
+    const newTycoons = liveRace ? Object.keys(now.team).filter((t) => now.team[t] >= TYCOON_GOAL && (!before.live || before.team[t] < TYCOON_GOAL)) : [];
+    if (newTycoons.length) {
+      const message = newTycoons.map((t) => TEAMS[t].g + '全組達到 1200 顆，獲得「寶石富翁」稱號！' + (t === now.tycoon ? '也是全班首支達標隊伍！' : '')).join(' ');
       setTimeout(() => {
         sfx.tycoon(); fx.celebrate('#FFE082', true);
-        showEgg('★ 傳說彩蛋誕生・寶石富翁！', TEAMS[wt].g + '成為全班第一支回答滿 1200 顆的小組，獨得至高稱號「寶石富翁」！', true);
+        showEgg('★ 傳說彩蛋誕生・寶石富翁！', message, true);
       }, 1200);
     }
   }
@@ -1455,7 +1458,7 @@ function checkSeat() {
 function paintMeBadge() {
   const ok = signedIn(), ty = ok && isTycoon(st.team), ex = ok && !ty && isExplorer(st.team);
   $('#me').classList.toggle('tycoon', ty); $('#me').classList.toggle('explorer', ex);
-  $('#meText').textContent = !ok ? '還沒簽到' : (ty ? '★ 寶石富翁・' : ex ? '✦ ' : '') + teamOf(st.team) + '｜' + st.seat + '號 ' + st.name;
+  $('#meText').textContent = !ok ? '還沒簽到' : (ty ? tycoonLabel(st.team) + '・' : ex ? '✦ ' : '') + teamOf(st.team) + '｜' + st.seat + '號 ' + st.name;
 }
 function paintSign() {
   const t = TEAMS[st.team], ok = signedIn();
@@ -1500,12 +1503,13 @@ function counts() {
     $('#n' + t).textContent = n; $('#g' + t).textContent = stars + '人'; $('#f' + t).textContent = stats.first[t];
     const badge = $('#w' + t), li = badge.parentElement;
     badge.hidden = !up && !ex && !ty;
-    badge.textContent = ty ? '★ 寶石富翁' : ex ? '✦ 寶石大探險家' : up ? '★ 達標覺醒' : '';
+    badge.textContent = ty ? tycoonLabel(t) : ex ? '✦ 寶石大探險家' : up ? '★ 達標覺醒' : '';
+    badge.title = ty ? (firstTycoon(t) ? '全班首支達到 1200 顆有效詞的隊伍；每組達標都能獲得寶石富翁。' : '全組達到 1200 顆有效詞，獲得寶石富翁。') : '';
     li.classList.toggle('awake', up); li.classList.toggle('explorer', ex && !ty); li.classList.toggle('tycoon', ty);
     const m = $('.mb[data-team="' + t + '"]'); m.style.setProperty('--fill', n / top); m.style.setProperty('--goal', TEAM_GOAL / top);
     m.classList.toggle('awake', up); m.classList.toggle('explorer', ex && !ty); m.classList.toggle('tycoon', ty);
     $('small', m).textContent = t + '組 ' + n + (ty ? ' ★' : ex ? ' ✦' : up ? '★' : '');
-    const heat = !isLiveRace() ? 0 : (!stats.tycoonTeam && n >= TYCOON_GOAL - 60 && n < TYCOON_GOAL) ? 2 : (n >= EXPLORER_GOAL - 30 && n < EXPLORER_GOAL) ? 1 : 0;
+    const heat = !isLiveRace() ? 0 : (n >= TYCOON_GOAL - 60 && n < TYCOON_GOAL) ? 2 : (n >= EXPLORER_GOAL - 30 && n < EXPLORER_GOAL) ? 1 : 0;
     tubes.tier(t, ty ? 3 : ex ? 2 : up ? 1 : 0, heat);
     tubes.want(t, n);
   }
@@ -1517,7 +1521,7 @@ function counts() {
   box.style.setProperty('--fill', Math.min(1, me / FULL)); box.classList.toggle('done', me >= GOAL); box.classList.toggle('near', near);
   box.classList.toggle('full', !unl && me >= FULL); box.classList.toggle('unlocked', unl); box.classList.toggle('surge', over); box.classList.toggle('tycoon', myTy);
   $('#meBar').setAttribute('aria-valuenow', String(Math.min(FULL, me)));
-  $('#meTip').textContent = unl ? (myTy ? '★ 寶石富翁・無限衝刺' : '✦ 寶石大探險家・突破上限') : me >= FULL ? '背包滿載 100 顆！' : me >= GOAL ? '30達標 ✓' : '30達標';
+  $('#meTip').textContent = unl ? (myTy ? tycoonLabel(st.team) + '・無限衝刺' : '✦ 寶石大探險家・突破上限') : me >= FULL ? '背包滿載 100 顆！' : me >= GOAL ? '30達標 ✓' : '30達標';
   const mineN = stats.team[st.team] || 0;
   $('#vialN').textContent = mineN; $('#vial').style.setProperty('--fill', Math.min(1, mineN / top));
   $('#vial').setAttribute('aria-label', '我的隊伍有' + mineN + '顆寶石');
