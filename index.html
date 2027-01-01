@@ -407,8 +407,9 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
 .guard b{display:block;color:#FFD27A;font-size:.95rem;margin-bottom:2px}
 .guard p{margin:0 0 8px}
 .guard .gfix{min-height:40px;padding:4px 18px;background-color:#DDA84F;color:#261A13;border:0;border-radius:6px;font-weight:800;font-size:1rem;white-space:nowrap;cursor:pointer}
-.mn.off{opacity:.62;filter:grayscale(.75)}
-.mn.off .who{background-color:#5A2E22;color:#FFE0D0}
+.mn.off{opacity:.52;filter:grayscale(.85);border-style:dashed !important}
+.mn.off .mt span{text-decoration:line-through;text-decoration-color:#FF8B73;text-decoration-thickness:2px}
+.mn.off .who{background-color:#7A2418;border-color:#FF9A85;color:#FFF0EA}
 .locknote{margin:6px 0 0;font-size:.98rem;color:#F2C675;font-weight:700;text-wrap:pretty}.locknote span{white-space:nowrap}
 .team:disabled{opacity:.45;cursor:not-allowed}
 .team[aria-pressed="true"]:disabled{opacity:1}
@@ -1121,8 +1122,9 @@ function tickGate() {
 }
 
 /* ---------- 種詞防呆：只擋百分之百確定的，其他交給守門員 ---------- */
-const NO_ZHUYIN = '請寫國字，不要用注音喔！', NO_CHAT = '這裡寫單詞，不是聊天框喔！', NO_MASH = '這不像一個詞，寫一個真的詞吧！', NO_PAREN = '括號沒有成對，如果是多個例子請直接用頓號分開喔！';
+const NO_ZHUYIN = '請寫國字，不要用注音喔！', NO_CHAT = '這裡寫單詞，不是聊天框喔！', NO_MASH = '這不像一個詞，寫一個真的詞吧！', NO_PAREN = '括號沒有成對，如果是多個例子請直接用頓號分開喔！', NO_OFF = '這是日常食物或飲料，跟地質沒有關係喔！換個跟礦石、岩石有關的詞吧！', NO_FLUFF = '不要只加「深／淺／超級／無敵」灌水，換個真的新詞吧！';
 const CHAT_EXACT = new Set(['寫錯', '寫錯寫錯', '錯', '錯了', '打錯', '打錯了', '測試', '謝謝', '掰掰', '拜拜', '可以', '不可以', '不行', '不是', '沒有', '好', '不好', '隨便', '不知道', '嗨', '哈囉', '你好', '早安', '午安', '晚安']);
+const OFF_FOOD = new Set(['橘子', '柳丁', '蘋果', '香蕉', '西瓜', '木瓜', '草莓', '芒果', '葡萄', '鳳梨', '芭樂', '奇異果', '水蜜桃', '櫻桃', '檸檬', '柚子', '蓮霧', '釋迦', '火龍果', '百香果', '哈密瓜', '水梨', '梨子', '柿子', '梅子', '荔枝', '龍眼', '榴槤', '藍莓', '酪梨', '牛奶', '鮮奶', '豆漿', '可樂', '汽水', '雪碧', '沙士', '果汁', '珍珠奶茶', '珍奶', '奶茶', '紅茶', '綠茶', '錄茶', '烏龍茶', '麥茶', '抹茶', '冬瓜茶', '養樂多', '優酪乳', '咖啡', '拿鐵', '美式咖啡', '啤酒', '紅酒', '白酒', '葡萄酒', '威士忌', '伏特加', '高粱', '高粱酒', '米酒', '琴酒', '蘭姆酒', '蘭姆', '雞尾酒', '苦艾酒', '苦愛酒', '皮斯克', '波本', '伯本', '牛肉麵', '拉麵', '烏龍麵', '泡麵', '乾麵', '義大利麵', '炒麵', '炒飯', '滷肉飯', '咖哩飯', '蛋包飯', '鰻魚飯', '白飯', '壽司', '生魚片', '水餃', '鍋貼', '包子', '肉包', '菜包', '小籠包', '饅頭', '吐司', '麵包', '烤麵包', '三明治', '漢堡', '披薩', '薯條', '雞塊', '炸雞', '炸雞腿', '烤雞腿', '炸蝦', '炸豬排', '牛排', '豬排', '雞排', '烤肉', '火鍋', '臭豆腐', '蚵仔煎', '肉圓', '豬肉', '牛肉', '雞肉', '羊肉', '鴨肉', '鵝肉', '魚肉', '蝦子', '蝦餅', '螃蟹', '鮭魚', '鱈魚', '河豚肉', '鯊魚肉', '花椰菜', '菠菜', '高麗菜', '白菜', '青江菜', '胡蘿蔔', '紅蘿蔔', '馬鈴薯', '地瓜', '番薯', '玉米', '瓜子', '布丁', '蛋糕', '冰淇淋', '巧克力', '糖果', '軟糖', '餅乾', '洋芋片', '爆米花', '甜甜圈', '鬆餅', '焦糖', '果凍']);
 const unbal = (s) => ((s.match(/[(（]/g) || []).length !== (s.match(/[)）]/g) || []).length);
 function junk(label) {
   if (/[\u3105-\u312f\u31a0-\u31bf]/.test(label)) return NO_ZHUYIN;
@@ -1131,6 +1133,8 @@ function junk(label) {
   if (/[?？!！]/.test(label) || /(不要亂|不要問|寫錯了|打錯字|給我嗎)/.test(label) || (label.match(/\p{Script=Han}/gu) || []).length > 16) return NO_CHAT;
   const k = norm(label);
   if (CHAT_EXACT.has(k)) return NO_CHAT;
+  if (OFF_FOOD.has(k)) return NO_OFF;
+  if (/^(深|淺|淡|濃|超|很|極|無敵)+(紅|橙|橘|黃|綠|藍|靛|青|紫|黑|白|灰|棕|褐|粉紅|咖啡)(色?)$/.test(k) || /^(超級|無敵|爆大|超爆|超大|超小|超尖|超鈍|好大好大)/.test(k)) return NO_FLUFF;
   if (!/\p{Script=Han}/u.test(k) || /^(.{1,3}?)\1{2,}$/u.test(k)) return NO_MASH;
   return '';
 }
@@ -1474,7 +1478,7 @@ function counts() {
     tubes.want(t, n);
   }
   paintMeBadge();
-  $('#sumGems').textContent = words.length; $('#sumSeals').textContent = st.seals.length + ' / 5';
+  $('#sumGems').textContent = Object.values(stats.team).reduce((a, b) => a + b, 0); $('#sumSeals').textContent = st.seals.length + ' / 5';
   const me = seatCount(st.seat), box = $('#progress'), unl = myUnlocked(), myTy = isTycoon(st.team);
   const near = !unl && me >= Math.round(FULL * .8) && me < FULL, over = unl && me > FULL;
   $('#meN').textContent = unl ? me + ' 顆（已突破 100 上限！）' : me + ' / 30 達標（上限 100）';
@@ -1571,7 +1575,7 @@ const map = (() => {
     const o = { h: root ? (narrow() ? 64 : 72) : 52, text: w ? '✦ ' + n.label : n.label, px: root ? (narrow() ? 28 : 32) : 20, kids, open: opened.has(n.id) };
     o.w = 16 + tw(o.text, o.px, 800) + (kids ? 48 : 0) + 52 + 6;
     if (w) {
-      o.tag = (w.off ? '待修改｜' : '') + w.seat + '號・' + w.author; o.first = stats.firstIds.has(w.id); o.edit = teacher.on || isMine(w.id); o.del = teacher.on;
+      o.tag = (w.off ? '✕ 不計分・待改｜' : '') + w.seat + '號・' + w.author; o.first = stats.firstIds.has(w.id); o.edit = teacher.on || isMine(w.id); o.del = teacher.on;
       o.w += tw(o.tag, 15) + 28 + (o.first ? 76 : 0) + (o.edit ? 50 : 0) + (o.del ? 56 : 0);
     }
     const tolls = TOLL.get(n.id); o.tolls = tolls ? tolls.map((t, i) => ({ ...t, w: tw(t.text, 15) + 30, y: (i - (tolls.length - 1) / 2) * 40 - 17 })) : [];
@@ -1889,7 +1893,7 @@ const sky = (() => {
   let cam = { x: 0, y: 0, k: .5 }, world = null, W = 800, H = 600, now = new Map(), shapes = [], wires = [], arches = [], sel = '', built = false, fly = 0, slide = 0, opener = null;
   const wide = new Set();
   const nLabel = (n) => (n.word ? '✦ ' : '') + n.label;
-  const see = (n) => { if (!n.depth || (!n.word && n.depth <= 2)) return true; if (n.word && isMine(n.id)) return see(nodes.get(n.parent)); return wide.has(n.parent) && see(nodes.get(n.parent)); };
+  const see = (n) => { if (n.word && n.word.off) return false; if (!n.depth || (!n.word && n.depth <= 2)) return true; if (n.word && isMine(n.id)) return see(nodes.get(n.parent)); return wide.has(n.parent) && see(nodes.get(n.parent)); };
   const wOf = (n) => [...nLabel(n)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : .58), 0) * FS[Math.min(3, n.depth)];
   const RINGS = [0, 250, 480, 680, 860, 1020, 1160];
   const centre = (r) => [RC[r.id].cx * 2.3, RC[r.id].cy * 2.1];
@@ -2150,7 +2154,7 @@ function paintView() {
 let bagSig = '';
 function paintBag() {
   paintView(); map.paintPanel();
-  const list = $('#bagList'), ws = words.filter(inView), sig = JSON.stringify([ws.map((w) => [w.id, w.label, w.team, stats.firstIds.has(w.id)])]);
+  const list = $('#bagList'), ws = words.filter((w) => !w.off && inView(w)), sig = JSON.stringify([ws.map((w) => [w.id, w.label, w.team, stats.firstIds.has(w.id)])]);
   if (sig === bagSig) return; bagSig = sig;
   if (!ws.length) { list.replaceChildren(el('p', { class: 'empty' }, '袋子還空空的，去網上種下第一顆吧！')); return; }
   list.replaceChildren(...Object.keys(TEAMS).map((t) => {
@@ -2161,7 +2165,7 @@ function paintBag() {
   }).filter(Boolean));
 }
 const bagText = () => Object.keys(TEAMS).map((t) => {
-  const ws = words.filter((w) => w.team === t && inView(w));
+  const ws = words.filter((w) => !w.off && w.team === t && inView(w));
   return ws.length ? teamOf(t) + '（' + ws.length + '）\n' + ws.map((w) => '・' + w.label + '｜' + w.seat + '號 ' + w.author + '｜' + pathOf(w.id).slice(0, -1).join('▸') + (stats.firstIds.has(w.id) ? '｜★首發' : '')).join('\n') : '';
 }).filter(Boolean).join('\n\n');
 function hand(name, text, type) {
@@ -2248,8 +2252,8 @@ const teacher = (() => {
     if (!words.length) return tell('還沒有新詞可以下載。', 1);
     const cell = (v) => { const s = String(v).replace(/^([=+\-@\t])/, "'$1"); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const when = (ms) => new Date(ms + 288e5).toISOString().slice(0, 19).replace('T', ' ');
-    const rows = words.slice().sort((a, b) => a.team - b.team || a.seat - b.seat || a.createdAtMs - b.createdAtMs).map((w) => [TEAMS[w.team].n, TEAMS[w.team].g, w.seat, w.author, pathOf(w.id).slice(0, -1).join('▸'), w.label, stats.firstIds.has(w.id) ? '★首發' : '', when(w.createdAtMs)]);
-    hand('諾瓦寶藏網_全班新詞.csv', '\uFEFF' + [['組別', '隊名', '座號', '名字', '母分支路徑', '單詞', '全班首發', '建立時間'], ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8'); tell('下載好了，共 ' + rows.length + ' 顆。');
+    const rows = words.slice().sort((a, b) => a.team - b.team || a.seat - b.seat || a.createdAtMs - b.createdAtMs).map((w) => [TEAMS[w.team].n, TEAMS[w.team].g, w.seat, w.author, pathOf(w.id).slice(0, -1).join('▸'), w.label, w.off ? '不計分（' + (whyOf(w) || '待修改') + '）' : '有效', stats.firstIds.has(w.id) ? '★首發' : '', when(w.createdAtMs)]);
+    hand('諾瓦寶藏網_全班新詞.csv', '\uFEFF' + [['組別', '隊名', '座號', '名字', '母分支路徑', '單詞', '審查狀態', '全班首發', '建立時間'], ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8'); tell('下載好了，共 ' + rows.length + ' 顆。');
   });
   $('#tOut').addEventListener('click', () => { T.on = false; secret = ''; document.body.classList.remove('teaching'); box.close(); refresh({ quiet: 1 }); T.paint(); paintSign(); });
   $('#viewPick').addEventListener('change', (e) => { T.view = e.target.value; refresh({ quiet: 1, animate: false }); });
