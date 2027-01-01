@@ -830,7 +830,8 @@ body.neb-open{overflow:hidden}
     <div class="tmodes" role="group" aria-label="開搶開關"><button class="sbtn tmode" type="button" data-mode="OPEN">立即開搶</button><button class="sbtn tmode" type="button" data-mode="LOCKED">暫停搶答</button><button class="sbtn tmode" type="button" data-mode="AUTO">依時間自動開搶</button></div>
     <p class="tnote" id="tNote" hidden></p>
     <div class="tflags"><h3 id="tFlagsH">守門員擋下的詞</h3><div id="tFlags"></div></div>
-    <div class="tseat"><select class="field" id="tSeat" aria-label="要解除的座號"><option value="">座號</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="5">5 號</option><option value="7">7 號</option><option value="8">8 號</option><option value="9">9 號</option><option value="10">10 號</option><option value="11">11 號</option><option value="12">12 號</option><option value="13">13 號</option><option value="14">14 號</option><option value="16">16 號</option><option value="18">18 號</option><option value="19">19 號</option><option value="20">20 號</option><option value="21">21 號</option><option value="22">22 號</option><option value="25">25 號</option><option value="26">26 號</option><option value="27">27 號</option><option value="28">28 號</option><option value="30">30 號</option><option value="32">32 號</option><option value="33">33 號</option></select><button class="sbtn" id="tSeatFree" type="button">解除這個座號的隊伍</button><button class="sbtn" id="tDevice" type="button">讓這台平板重新簽到</button></div>
+    <div class="tseat"><select class="field" id="tSeat" aria-label="要換組的座號"><option value="">座號</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="5">5 號</option><option value="7">7 號</option><option value="8">8 號</option><option value="9">9 號</option><option value="10">10 號</option><option value="11">11 號</option><option value="12">12 號</option><option value="13">13 號</option><option value="14">14 號</option><option value="16">16 號</option><option value="18">18 號</option><option value="19">19 號</option><option value="20">20 號</option><option value="21">21 號</option><option value="22">22 號</option><option value="25">25 號</option><option value="26">26 號</option><option value="27">27 號</option><option value="28">28 號</option><option value="30">30 號</option><option value="32">32 號</option><option value="33">33 號</option></select><select class="field" id="tTeam" aria-label="換到哪一組"><option value="">換到哪一組</option><option value="1">第一組・紫晶隊</option><option value="2">第二組・琥珀隊</option><option value="3">第三組・孔雀石隊</option><option value="4">第四組・松石隊</option></select><button class="sbtn" id="tSeatMove" type="button">答案一起換組</button><button class="sbtn" id="tDevice" type="button">讓這台平板重新簽到</button></div>
+    <p class="tnote" id="tSeatInfo" role="status">先選座號，可查看目前隊伍。換組保留原作答；重複詞與成就按新組重新計算。</p>
     <button class="brass wide" id="tCsv" type="button">下載全班詞表 (.csv)</button>
     <button class="brass wide wipe" id="tWipe" type="button">一鍵清零全部試玩詞</button>
     <p class="tnote">回到寶藏網，每顆新詞旁邊都有「改」和「刪」。</p>
@@ -1257,7 +1258,7 @@ const cloud = (() => {
     tickGate(); teacher.paint();
   }
   async function call(method, path, body) {
-    const opt = { method, body: body === undefined ? undefined : JSON.stringify(body) };
+    const opt = { method, cache: 'no-store', body: body === undefined ? undefined : JSON.stringify(body) };
     if (AbortSignal.timeout) opt.signal = AbortSignal.timeout(9000);
     const r = await fetch(url(path), opt);
     if (r.status >= 500 || r.status === 429) throw new Error('busy');
@@ -1280,6 +1281,7 @@ const cloud = (() => {
   /* 種一顆：詞＋憑證＋首發同一次送出；首發剛被搶走就只種詞 */
   async function plant(w) {
     if (busy.has(w.id)) return 'wait';
+    w.team = assignedTeam(w.seat) || w.team;
     busy.add(w.id);
     try {
       for (const tryFirst of firstOf(w.label) ? [false] : [true, false]) {
@@ -1315,7 +1317,7 @@ const cloud = (() => {
     return out;
   }
   async function rename(w, label) {
-    const moves = firstMoves(w, label), next = { ...w, label };
+    const moves = firstMoves(w, label), next = { ...w, label, team: assignedTeam(w.seat) || w.team };
     const slim = Object.fromEntries(Object.entries(moves).filter(([, v]) => v === null));
     for (const m of Object.values(moves).some(Boolean) ? [moves, slim] : [slim]) {
       const body = teacher.on ? { ['words/' + w.id + '/label']: label, ...m, adminOp: teacher.pass() } : { ['words/' + w.id]: pack(next, w.createdAtMs), ['proofs/' + w.id]: { token: st.token, nonce: nonce() }, ...m };
@@ -1358,6 +1360,8 @@ function refresh(opt) {
   const pend = st.words.filter((w) => !w.s && isMine(w.id));
   let all = useCloud ? [...Object.values(cloud.box.words || {}).map((w) => { const c = cleanWord(w); if (c) c.s = 1; return c; }).filter(Boolean), ...pend.filter((w) => !cloud.box.words[w.id])] : st.words.slice();
   all = all.filter((w) => !isTrialWord(w)).sort((a, b) => a.createdAtMs - b.createdAtMs || (a.id < b.id ? -1 : 1));
+  // 老師換組後，離線舊頁稍後補送的詞也跟著座號歸隊；原始欄位另由教師端補齊。
+  all = all.map((w) => ({ ...w, team: movedTeam(w.seat) || w.team }));
   st.words = all;
   /* 同一組晚一步的相同詞不重複算，底下的分支接到先種的那顆 */
   const alias = new Map(), seenAll = new Set();
@@ -1387,6 +1391,7 @@ function refresh(opt) {
   for (let moved = true; moved && left.length;) { moved = false; left = left.filter((w) => { const p = hook(w); if (!p) return true; attach(w, p); moved = true; return false; }); }
   left.forEach((w) => attach(w, 'm-root'));
   save(); counts(); paintBag(); paintFound(); map.draw(opt); teacher.paint(); skyRefresh(); guardScan();
+  teacher.reconcile();
   const now = { me: seatCount(st.seat), who: st.seat, team: { ...stats.team }, tycoon: stats.tycoonTeam, live: liveRace };
   if (before && !(opt && opt.quiet) && useCloud === before.cloud) {
     if (before.who === now.who && before.me < GOAL && now.me >= GOAL) { setTimeout(() => { sfx.win(); toast('30 顆達標！金燈亮了，繼續往 100 顆衝！'); }, 650); }
@@ -1418,7 +1423,12 @@ function refresh(opt) {
 /* ---------- 簽到 ---------- */
 let afterSign = null;
 /* 座號一旦登記在某一組，就不能換組；要換找老師 */
+function movedTeam(seat) {
+  const m = (cloud.box.config.teamMoves || {})[seat];
+  return m && TEAMS[m.team] && !(nowMs() >= cfg.reset && Number(m.at) < cfg.reset) ? m.team : '';
+}
 const seatBind = (seat) => { const b = (cloud.box.seats || {})[seat]; if (!b || !TEAMS[b.team]) return null; if (nowMs() >= cfg.reset && Number(b.at) < cfg.reset) return null; return b; };
+function assignedTeam(seat) { return movedTeam(seat) || seatBind(seat)?.team || ''; }
 async function claimSeat(seat, team) {
   if (!cloud.on || !cloud.has('seats')) return '';
   const b = seatBind(seat);
@@ -1433,10 +1443,12 @@ async function claimSeat(seat, team) {
 let seatChecked = false;
 function checkSeat() {
   if (!signedIn() || !cloud.on || !cloud.has('seats') || !clockReady) return;
-  const b = seatBind(st.seat);
-  if (b && b.team !== st.team) {
-    toast(st.seat + '號登記在' + teamOf(b.team) + '，請重新簽到。');
-    st.team = ''; st.seat = 0; st.name = ''; st.signedAt = 0; saveNow(); paintSign(); refresh({ quiet: 1 }); return;
+  const b = seatBind(st.seat), team = assignedTeam(st.seat);
+  if (team && team !== st.team) {
+    st.team = team;
+    st.words.forEach((w) => { if (!w.s && w.seat === st.seat) w.team = team; });
+    saveNow(); paintSign(); refresh({ quiet: 1 });
+    toast('老師已幫你換到' + teamOf(team) + '，原本的答案也一起帶過來了。'); return;
   }
   if (!b && !seatChecked) { seatChecked = true; claimSeat(st.seat, st.team).then((bad) => { seatChecked = false; if (bad && /已經是/.test(bad)) checkSeat(); }); }
 }
@@ -2234,10 +2246,89 @@ $('#bagSave').addEventListener('click', () => { const text = bagText(); if (!tex
 /* ---------- 老師控場 ---------- */
 const teacher = (() => {
   const box = $('#teacher'), LOCAL = 'nova-treasure-teacher'; let secret = '', armed = 0, bind = '';
-  const T = { on: false, view: 'all', pass: () => ({ secret, nonce: rnd(16) }) };
+  const T = { on: false, view: 'all', reconcile: () => {}, pass: () => ({ secret, nonce: rnd(16) }) };
   const hash = (s) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (const c of s) { const k = c.codePointAt(0); a = Math.imul(a ^ k, 2654435761); b = Math.imul(b ^ k, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
   const tell = (t, bad) => { const p = $('#tSay'); p.textContent = t; p.className = bad ? 'oops' : 'yay'; };
   const op = (body) => cloud.call('PATCH', '/', { adminOp: T.pass(), ...body });
+  let moveBusy = false, moveArmed = '', repairTimer = 0, repairBusy = false, repairAfter = 0;
+  const moveKey = () => $('#tSeat').value + ':' + $('#tTeam').value;
+  function paintSeat() {
+    const s = Number($('#tSeat').value), t = assignedTeam(s);
+    const own = Object.values(cloud.box.words || {}).filter((w) => w.seat === s && !isTrialWord(w));
+    $('#tSeatInfo').textContent = !SEATS.includes(s) ? '先選座號，可查看目前隊伍。換組保留原作答；重複詞與成就按新組重新計算。' : s + '號｜' + (t ? teamOf(t) : '尚未登記隊伍') + '｜' + own.length + '筆作答（含待審與重複詞）。答案會一起搬，重複詞與成就依新組重算。';
+    $('#tSeatMove').disabled = moveBusy || !cloud.on || !SEATS.includes(s) || !TEAMS[$('#tTeam').value];
+  }
+  function disarmMove() { moveArmed = ''; $('#tSeatMove').textContent = '答案一起換組'; paintSeat(); }
+  $('#tSeat').addEventListener('change', disarmMove);
+  $('#tTeam').addEventListener('change', disarmMove);
+  async function freshTeams() {
+    const names = ['words', 'firsts', 'config', 'seats'];
+    const result = await Promise.all(names.map((n) => cloud.call('GET', '/' + n)));
+    if (result.some((r) => !r.ok)) throw new Error('read');
+    return Object.fromEntries(names.map((n, i) => [n, result[i].data || {}]));
+  }
+  function teamPatches(snapshot, forced) {
+    const body = {}, reset = Number(snapshot.config.resetMs) || RESET0;
+    const active = (w) => snapshot.config.keepTrial === true || nowMs() < reset || Number(w.createdAtMs) >= reset;
+    const target = (s) => {
+      if (forced && s === forced.seat) return forced.team;
+      const m = (snapshot.config.teamMoves || {})[s];
+      return m && TEAMS[m.team] && !(nowMs() >= reset && Number(m.at) < reset) ? m.team : '';
+    };
+    for (const [id, w] of Object.entries(snapshot.words)) {
+      const t = target(w.seat);
+      if (t && active(w) && w.team !== t) body['words/' + id + '/team'] = t;
+    }
+    for (const [key, f] of Object.entries(snapshot.firsts)) {
+      const t = target(f.seat);
+      if (t && active(f) && snapshot.words[f.wordId] && f.team !== t) body['firsts/' + key + '/team'] = t;
+    }
+    return body;
+  }
+  // 只修正 team 葉節點，不覆寫孩子同時修改的詞，也不動別人的答案或分支。
+  T.reconcile = () => {
+    if (!T.on || !cloud.on || moveBusy || repairBusy || repairTimer || Date.now() < repairAfter) return;
+    if (!Object.keys(teamPatches(cloud.box)).length) return;
+    repairTimer = setTimeout(async () => {
+      repairTimer = 0; if (!T.on || moveBusy) return; repairBusy = true;
+      try {
+        const snap = await freshTeams(), body = teamPatches(snap);
+        if (Object.keys(body).length && !(await op(body)).ok) throw new Error('write');
+      } catch (e) { repairAfter = Date.now() + 15000; tell('有換組後補送的答案尚待同步，請保持老師控場開啟，稍後會再試。', 1); }
+      finally { repairBusy = false; }
+    }, 1200);
+  };
+  $('#tSeatMove').addEventListener('click', async () => {
+    if (!T.on || !cloud.on || moveBusy) return;
+    const seat = Number($('#tSeat').value), team = $('#tTeam').value;
+    if (!SEATS.includes(seat) || !TEAMS[team]) return tell('先選座號和新隊伍。', 1);
+    if (moveArmed !== moveKey()) {
+      moveArmed = moveKey(); $('#tSeatMove').textContent = '確認換組並保留答案';
+      return tell('將把' + seat + '號與原作答一起移到' + teamOf(team) + '。重複詞及成就會重新計算，再按一次確認。');
+    }
+    moveBusy = true; $('#tSeat').disabled = true; $('#tTeam').disabled = true; paintSeat();
+    tell('正在換組，原作答會保留…');
+    let committed = false;
+    try {
+      // 新鮮快照＋原子 PATCH；若期間有詞被老師刪除而驗證失敗，重讀後再試。
+      for (let attempt = 0; attempt < 3 && !committed; attempt++) {
+        const snap = await freshTeams(), body = teamPatches(snap, { seat, team });
+        body['seats/' + seat] = { team, at: { '.sv': 'timestamp' } };
+        body['config/teamMoves/' + seat] = { team, at: { '.sv': 'timestamp' } };
+        committed = (await op(body)).ok;
+      }
+      if (!committed) throw new Error('write');
+      let snap = await freshTeams();
+      Object.assign(cloud.box, snap); checkSeat(); refresh({ quiet: 1 });
+      const bound = snap.seats[seat], moved = (snap.config.teamMoves || {})[seat];
+      if (bound?.team !== team || moved?.team !== team) throw new Error('verify');
+      tell(seat + '號已換到' + teamOf(team) + '，原作答已保留並一起搬過去。舊頁若要求簽到，選新組即可。');
+    } catch (e) {
+      tell(committed ? '換組已送出，但還未確認同步完成。請保持老師控場開啟，確認隊伍與作答後再繼續。' : '尚未確認換組成功，請檢查連線與老師密碼後再試；原作答不會被清除。', 1);
+    } finally {
+      moveBusy = false; $('#tSeat').disabled = false; $('#tTeam').disabled = false; disarmMove(); T.reconcile();
+    }
+  });
   async function login(pw) {
     if (pw.length < 4) return tell('密碼至少 4 個字。', 1);
     secret = pw;
@@ -2282,12 +2373,8 @@ const teacher = (() => {
     const ph = phase(); $('#tNow').textContent = '現在：' + (isOpen() ? '可以種詞' : '鎖住中') + '・' + ({ trial: '試玩時段（今晚 12:00 歸零）', wait: '等待中午 12:00 開搶', race: '正式比賽中' })[ph] + (cloud.on ? '' : '・這台還沒連上全班，只管得到自己');
     $('#tNote').hidden = cfg.mode === 'AUTO'; $('#tNote').textContent = cfg.mode === 'OPEN' ? '「立即開搶」會一直開著，連半夜也能種。測完記得按回「依時間自動開搶」。' : '「暫停搶答」會一直鎖著，中午 12:00 也不會自己打開。';
     if (!armed) $('#tWipe').textContent = ph === 'race' ? '清掉殘留的試玩詞' : '一鍵清零全部試玩詞';
-    if (T.on) paintFlags();
+    if (T.on) { paintFlags(); paintSeat(); T.reconcile(); }
   };
-  $('#tSeatFree').addEventListener('click', async () => {
-    const s = Number($('#tSeat').value); if (!SEATS.includes(s)) return tell('先選一個座號。', 1);
-    if (await act({ ['seats/' + s]: null }, s + '號解除了，可以重新選組。', () => {})) delete cloud.box.seats[s];
-  });
   $('#tDevice').addEventListener('click', () => { st.team = ''; st.seat = 0; st.name = ''; st.signedAt = 0; saveNow(); paintSign(); refresh({ quiet: 1 }); tell('這台平板可以重新簽到了。'); });
   async function act(body, good, local) {
     if (!cloud.on) { local(); tickGate(); T.paint(); tell(good); return true; }
