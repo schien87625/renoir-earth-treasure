@@ -1143,7 +1143,7 @@ function tickGate() {
 }
 
 /* ---------- 種詞防呆：只擋百分之百確定的，其他交給守門員 ---------- */
-const NO_ZHUYIN = '請寫國字，不要用注音喔！', NO_CHAT = '這裡寫單詞，不是聊天框喔！', NO_MASH = '這不像一個詞，寫一個真的詞吧！', NO_PAREN = '括號沒有成對，如果是多個例子請直接用頓號分開喔！', NO_FLUFF = '不要只加「深／淺／超級／無敵」灌水，換個真的新詞吧！';
+const NO_ZHUYIN = '請寫國字，不要用注音喔！', NO_CHAT = '這裡寫單詞，不是聊天框喔！', NO_MASH = '這不像一個詞，寫一個真的詞吧！', NO_PAREN = '括號沒有成對，如果是多個例子請直接用頓號分開喔！';
 const CHAT_EXACT = new Set(['寫錯', '寫錯寫錯', '錯', '錯了', '打錯', '打錯了', '測試', '謝謝', '掰掰', '拜拜', '可以', '不可以', '不行', '不是', '沒有', '好', '不好', '隨便', '不知道', '嗨', '哈囉', '你好', '早安', '午安', '晚安']);
 const unbal = (s) => ((s.match(/[(（]/g) || []).length !== (s.match(/[)）]/g) || []).length);
 function junk(label) {
@@ -1153,7 +1153,6 @@ function junk(label) {
   if (/[?？!！]/.test(label) || /(不要亂|不要問|寫錯了|打錯字|給我嗎)/.test(label) || (label.match(/\p{Script=Han}/gu) || []).length > 16) return NO_CHAT;
   const k = norm(label);
   if (CHAT_EXACT.has(k)) return NO_CHAT;
-  if (/^(深|淺|淡|濃|超|很|極|無敵)+(紅|橙|橘|黃|綠|藍|靛|青|紫|黑|白|灰|棕|褐|粉紅|咖啡)(色?)$/.test(k) || /^(超級|無敵|爆大|超爆|超大|超小|超尖|超鈍|好大好大)/.test(k)) return NO_FLUFF;
   if (!/\p{Script=Han}/u.test(k) || /^(.{1,3}?)\1{2,}$/u.test(k)) return NO_MASH;
   return '';
 }
