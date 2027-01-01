@@ -1209,7 +1209,6 @@ function clash(label, team, except) {
   const bad = junk(label); if (bad) return bad;
   const k = norm(label);
   if (baseTaken.has(k)) return DUP_BASE;
-  if (baseSame.has(k)) return '跟網上的「' + baseSame.get(k) + '」是同一顆，換個更具體的例子吧！';
   const mine = teamTaken[team], id = mine && (mine.get(k) || mine.get(twin(k)));
   return id && id !== except ? DUP_TEAM : '';
 }
