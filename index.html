@@ -407,7 +407,12 @@ dialog h2{font-size:1.5rem;color:#F7E3B8}
 .guard b{display:block;color:#FFD27A;font-size:.95rem;margin-bottom:2px}
 .guard p{margin:0 0 8px}
 .guard .gfix{min-height:40px;padding:4px 18px;background-color:#DDA84F;color:#261A13;border:0;border-radius:6px;font-weight:800;font-size:1rem;white-space:nowrap;cursor:pointer}
-.mn.off{opacity:.52;filter:grayscale(.85);border-style:dashed !important}
+.mn.off{border-style:dashed !important}
+.mn.off>.mt,.mn.off>.who,.mn.off>.add{opacity:.55;filter:grayscale(.85)}
+.fix.plea{width:auto;padding:0 10px;border-color:#9AEBCD;background-color:#123A2E;color:#C8FFF0}
+.fix.plea:disabled{border-color:#8C6B35;background-color:#13201C;color:#C9BFA9;cursor:default}
+.tflag .plea-tag{color:#9AEBCD;font-weight:800}
+.tflag .tbtns{display:flex;gap:6px;flex-shrink:0}
 .mn.off .mt span{text-decoration:line-through;text-decoration-color:#FF8B73;text-decoration-thickness:2px}
 .mn.off .who{background-color:#7A2418;border-color:#FF9A85;color:#FFF0EA}
 .locknote{margin:6px 0 0;font-size:.98rem;color:#F2C675;font-weight:700;text-wrap:pretty}.locknote span{white-space:nowrap}
@@ -809,6 +814,14 @@ body.neb-open{overflow:hidden}
   <div class="namebar"><select class="field" name="seat" aria-label="座號"><option value="">座號</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="5">5 號</option><option value="7">7 號</option><option value="8">8 號</option><option value="9">9 號</option><option value="10">10 號</option><option value="11">11 號</option><option value="12">12 號</option><option value="13">13 號</option><option value="14">14 號</option><option value="16">16 號</option><option value="18">18 號</option><option value="19">19 號</option><option value="20">20 號</option><option value="21">21 號</option><option value="22">22 號</option><option value="25">25 號</option><option value="26">26 號</option><option value="27">27 號</option><option value="28">28 號</option><option value="30">30 號</option><option value="32">32 號</option><option value="33">33 號</option></select><input class="field" name="who" maxlength="10" autocomplete="off" aria-label="名字" placeholder="你的名字或小名"><button class="brass" type="submit">確定出發</button></div>
   <button class="dlgx" type="button">先不要</button>
 </form></dialog>
+<dialog id="plea" aria-labelledby="t-plea"><form id="pleaForm">
+  <h2 id="t-plea">我要抗議</h2>
+  <p class="tnote"><b id="pleaWord"></b>被擋下了。<span id="pleaWhy"></span></p>
+  <p class="tnote">如果你覺得它真的跟地質有關，寫一句理由給老師看（可以不寫）。老師同意就會放行，重新算分。</p>
+  <div class="namebar"><input class="field" name="why" maxlength="40" autocomplete="off" aria-label="抗議理由" placeholder="例如：書上說這是一種礦物"><button class="brass" type="submit">送出抗議</button></div>
+  <p id="pleaSay" class="oops" role="status"></p>
+  <button class="dlgx" id="pleaNo" type="button">先不要</button>
+</form></dialog>
 <dialog id="teacher" aria-labelledby="t-teacher">
   <h2 id="t-teacher">老師控場</h2>
   <form id="tDoor"><p>輸入老師密碼</p><div class="namebar"><input class="field" id="tPass" type="password" maxlength="60" autocomplete="off" aria-label="老師密碼"><button class="brass" type="submit">進入</button></div></form>
@@ -816,7 +829,7 @@ body.neb-open{overflow:hidden}
     <p class="tnow" id="tNow"></p>
     <div class="tmodes" role="group" aria-label="開搶開關"><button class="sbtn tmode" type="button" data-mode="OPEN">立即開搶</button><button class="sbtn tmode" type="button" data-mode="LOCKED">暫停搶答</button><button class="sbtn tmode" type="button" data-mode="AUTO">依時間自動開搶</button></div>
     <p class="tnote" id="tNote" hidden></p>
-    <div class="tflags"><h3>守門員擋下的詞</h3><div id="tFlags"></div></div>
+    <div class="tflags"><h3 id="tFlagsH">守門員擋下的詞</h3><div id="tFlags"></div></div>
     <div class="tseat"><select class="field" id="tSeat" aria-label="要解除的座號"><option value="">座號</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="5">5 號</option><option value="7">7 號</option><option value="8">8 號</option><option value="9">9 號</option><option value="10">10 號</option><option value="11">11 號</option><option value="12">12 號</option><option value="13">13 號</option><option value="14">14 號</option><option value="16">16 號</option><option value="18">18 號</option><option value="19">19 號</option><option value="20">20 號</option><option value="21">21 號</option><option value="22">22 號</option><option value="25">25 號</option><option value="26">26 號</option><option value="27">27 號</option><option value="28">28 號</option><option value="30">30 號</option><option value="32">32 號</option><option value="33">33 號</option></select><button class="sbtn" id="tSeatFree" type="button">解除這個座號的隊伍</button><button class="sbtn" id="tDevice" type="button">讓這台平板重新簽到</button></div>
     <button class="brass wide" id="tCsv" type="button">下載全班詞表 (.csv)</button>
     <button class="brass wide wipe" id="tWipe" type="button">一鍵清零全部試玩詞</button>
@@ -1084,6 +1097,14 @@ function hintTick() {
   }).catch(() => {});
 }
 const phase = () => { const n = nowMs(); return n < cfg.reset ? 'trial' : n < cfg.unlock ? 'wait' : 'race'; };
+/* 抗議不開即時連線（瀏覽器對同一個網址只給 6 條，用光會卡住種詞）：有被擋的詞或老師在控場時才定時看一眼 */
+let appealAt = 0;
+function appealTick() {
+  if (!cloud.on || Date.now() < appealAt) return;
+  if (!teacher.on && !words.some((w) => w.off && isMine(w.id))) return;
+  appealAt = Date.now() + (teacher.on ? 8000 : 25000);
+  cloud.call('GET', '/appeals').then((r) => { if (!r.ok) return; const d = r.data && typeof r.data === 'object' ? r.data : {}; if (JSON.stringify(d) !== JSON.stringify(cloud.box.appeals)) { cloud.box.appeals = d; cloud.soon(); } }).catch(() => {});
+}
 const isOpen = () => cfg.mode === 'OPEN' || (cfg.mode !== 'LOCKED' && phase() !== 'wait');
 const isLiveRace = () => nowMs() >= cfg.reset && (phase() === 'race' || cfg.mode === 'OPEN');
 const isTrialWord = (w) => !cfg.keep && nowMs() >= cfg.reset && w.createdAtMs < cfg.reset;
@@ -1095,7 +1116,7 @@ const dayWord = () => { const d = (t) => Math.floor((t + 288e5) / 864e5), k = d(
 const shutMsg = () => (cfg.mode === 'LOCKED' ? '老師先按了暫停，等一下再種喔！' : '距離' + dayWord() + '中午 12:00 正式開搶還有 ' + fmtRemain(cfg.unlock - nowMs()) + '，先把秘密單詞記在紙上！');
 let wasOpen = null, wasPhase = '';
 function tickGate() {
-  hintTick(); checkSeat();
+  hintTick(); appealTick(); checkSeat();
   const open = isOpen(), ph = phase(), g = $('#raceGate');
   document.body.classList.toggle('race-locked', !open);
   if (wasPhase && wasPhase !== ph) {
@@ -1202,7 +1223,7 @@ const cloud = (() => {
   let base = null;
   try { const u = new URL(ask); if ((u.protocol === 'https:' && /\.(firebaseio\.com|firebasedatabase\.app)$/.test(u.hostname)) || /^(localhost|127\.0\.0\.1)$/.test(u.hostname)) base = u; } catch (e) { /* 沒有網址就自己玩 */ }
   const url = (path) => { const u = new URL(base); u.pathname = u.pathname.replace(/\/+$/, '') + path + '.json'; return u.toString(); };
-  const box = { words: {}, firsts: {}, config: {}, seats: {}, reviews: {} }, got = { words: false, firsts: false, config: false, seats: false, reviews: false };
+  const box = { words: {}, firsts: {}, config: {}, seats: {}, reviews: {}, appeals: {} }, got = { words: false, firsts: false, config: false, seats: false, reviews: false, appeals: false };
   const FEEDS = ['config', 'words', 'firsts', 'seats', 'reviews'];
   const live = {}, back = {};
   let alive = false, sleepAt = 0, retry = 0;
@@ -1331,6 +1352,9 @@ function paintLamp() {
 let before = null;
 let skyRefresh = () => {}, guardScan = () => {};
 const isOff = (w) => { const r = cloud.on ? (cloud.box.reviews || {})[w.id] : null; return !!(r && r.ok === false && r.label === w.label); };
+/* 抗議：同一個字只能抗議一次，改了字又被擋可以再抗議 */
+const appealOf = (w) => { const a = cloud.on ? (cloud.box.appeals || {})[w.id] : null; return a && a.label === w.label ? a : null; };
+const pleaText = (w) => { const a = appealOf(w); return !a ? '抗議' : a.no ? '老師維持原判' : '抗議中'; };
 const whyOf = (w) => { const r = (cloud.box.reviews || {})[w.id]; return r && typeof r.why === 'string' ? r.why.slice(0, 40) : ''; };
 const lostSeen = new Set();
 function refresh(opt) {
@@ -1576,7 +1600,8 @@ const map = (() => {
     o.w = 16 + tw(o.text, o.px, 800) + (kids ? 48 : 0) + 52 + 6;
     if (w) {
       o.tag = (w.off ? '✕ 不計分・待改｜' : '') + w.seat + '號・' + w.author; o.first = stats.firstIds.has(w.id); o.edit = teacher.on || isMine(w.id); o.del = teacher.on;
-      o.w += tw(o.tag, 15) + 28 + (o.first ? 76 : 0) + (o.edit ? 50 : 0) + (o.del ? 56 : 0);
+      o.plea = w.off && cloud.on && isMine(w.id) && !teacher.on ? pleaText(w) : '';
+      o.w += tw(o.tag, 15) + 28 + (o.first ? 76 : 0) + (o.edit ? 50 : 0) + (o.del ? 56 : 0) + (o.plea ? tw(o.plea, 16, 800) + 28 : 0);
     }
     const tolls = TOLL.get(n.id); o.tolls = tolls ? tolls.map((t, i) => ({ ...t, w: tw(t.text, 15) + 30, y: (i - (tolls.length - 1) / 2) * 40 - 17 })) : [];
     o.side = o.tolls.length ? 12 + Math.max(...o.tolls.map((t) => t.w)) : 0; o.half = Math.max(o.h / 2, o.tolls.length * 20);
@@ -1622,6 +1647,7 @@ const map = (() => {
     if (w) {
       out.push(el('span', { class: 'who' }, s.tag)); if (s.first) out.push(el('span', { class: 'star' }, '★首發'));
       if (s.edit) out.push(btn('fix', '改', '改「' + n.label + '」', () => openPanel(n.id, true)));
+      if (s.plea) out.push(el('button', { class: 'fix plea', type: 'button', disabled: s.plea !== '抗議', 'aria-label': s.plea === '抗議' ? '我覺得「' + n.label + '」沒有錯，送去給老師看' : '「' + n.label + '」' + s.plea, on: { click: () => plea.open(w) } }, s.plea));
       if (s.del) out.push(btn('fix rip', sure === n.id ? '確定' : '刪', '刪「' + n.label + '」', () => { if (sure === n.id) { sure = ''; teacher.erase(n.id); return; } sure = n.id; draw(); setTimeout(() => { if (sure === n.id) { sure = ''; draw(); } }, 3000); }));
     }
     out.push(btn('add', '＋', '在「' + n.label + '」種新詞', () => openPanel(n.id)));
@@ -2131,8 +2157,9 @@ const guard = (() => {
     if (timer || !q.length) return;
     const w = q.shift(); if (!byId.has(w.id) || !byId.get(w.id).off) return show();
     const host = nodes.get(w.parentId) || byId.get(w.parentId), why = whyOf(w);
-    box.replaceChildren(el('b', {}, '守門員小提醒'), el('p', {}, '「' + w.label + '」放在「' + (host ? host.label : '這一支') + '」底下好像不太對' + (why ? '：' + why.replace(/[。！!]+$/, '') : '') + '。改一個更貼切的吧！'),
-      el('button', { class: 'gfix', type: 'button', on: { click: () => { hide(); map.reveal(w.id); setTimeout(() => map.openPanel(w.id, true), 520); } } }, '改一下'));
+    box.replaceChildren(el('b', {}, '守門員小提醒'), el('p', {}, '「' + w.label + '」放在「' + (host ? host.label : '這一支') + '」底下好像不太對' + (why ? '：' + why.replace(/[。！!]+$/, '') : '') + '。改一個更貼切的吧！覺得沒錯就按抗議。'),
+      el('span', { class: 'tbtns' }, [el('button', { class: 'gfix', type: 'button', on: { click: () => { hide(); map.reveal(w.id); setTimeout(() => map.openPanel(w.id, true), 520); } } }, '改一下'),
+        cloud.on && !appealOf(w) ? el('button', { class: 'gfix', type: 'button', style: 'margin-left:8px;background-color:#9AEBCD', on: { click: () => { hide(); plea.open(w); } } }, '我要抗議') : null]));
     box.hidden = false; sfx.tap(0); timer = setTimeout(hide, 5000);
   }
   return {
@@ -2144,6 +2171,32 @@ const guard = (() => {
   };
 })();
 guardScan = guard.scan;
+
+/* ---------- 抗議：孩子覺得守門員擋錯了，送給老師看 ---------- */
+const plea = (() => {
+  const box = $('#plea'), form = $('#pleaForm'), say = $('#pleaSay'); let cur = null;
+  function open(w) {
+    if (!cloud.on) return toast('連上全班才能抗議喔！');
+    if (appealOf(w)) return toast('「' + w.label + '」' + pleaText(w) + '。');
+    cur = w; const why = whyOf(w);
+    $('#pleaWord').textContent = '「' + w.label + '」';
+    $('#pleaWhy').textContent = why ? '守門員說：' + why : '守門員覺得它跟這一支沒有關係。';
+    form.elements.why.value = ''; say.textContent = ''; box.showModal(); form.elements.why.focus();
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!cur) return;
+    const w = cur, why = form.elements.why.value.replace(/\s+/g, ' ').trim().slice(0, 40), send = $('button[type=submit]', form);
+    const rec = { label: w.label, at: { '.sv': 'timestamp' } }; if (why) rec.why = why;
+    send.disabled = true;
+    try {
+      const r = await cloud.call('PATCH', '/', { ['appeals/' + w.id]: rec, ['proofs/' + w.id]: { token: st.token, nonce: rnd(16) } });
+      if (r.ok) { cloud.box.appeals[w.id] = { ...rec, at: nowMs() }; box.close(); cur = null; toast('抗議送出了！老師同意就會放行、重新算分。'); refresh({ quiet: 1 }); }
+      else say.textContent = '送不出去，可能已經抗議過了。直接跟老師說也可以！';
+    } catch (err) { say.textContent = '網路打結了，等一下再試。'; } finally { send.disabled = false; }
+  });
+  $('#pleaNo').addEventListener('click', () => box.close());
+  return { open };
+})();
 
 function paintView() {
   const v = viewTeam();
@@ -2206,17 +2259,26 @@ const teacher = (() => {
       tell('密碼不對，再試一次。', 1);
     } catch (e) { tell('網路打結了，等一下再試。', 1); }
   }
-  function enter() { T.on = true; T.view = 'all'; $('#tPass').value = ''; bind = ''; document.body.classList.add('teaching'); tell(''); refresh({ quiet: 1 }); T.paint(); paintSign(); sfx.first(); }
+  function enter() { T.on = true; T.view = 'all'; appealAt = 0; $('#tPass').value = ''; bind = ''; document.body.classList.add('teaching'); tell(''); refresh({ quiet: 1 }); T.paint(); paintSign(); sfx.first(); appealTick(); }
   const flagSig = { v: '' };
   function paintFlags() {
-    const flags = words.filter((w) => w.off), sig = JSON.stringify(flags.map((w) => [w.id, w.label]));
+    const waiting = (w) => { const a = appealOf(w); return a && !a.no; };
+    const flags = words.filter((w) => w.off).sort((a, b) => waiting(b) - waiting(a)), sig = JSON.stringify(flags.map((w) => [w.id, w.label, appealOf(w)]));
     if (sig === flagSig.v) return; flagSig.v = sig;
-    $('#tFlags').replaceChildren(...(flags.length ? flags.map((w) => el('div', { class: 'tflag' }, [el('span', {}, '「' + w.label + '」' + pathOf(w.parentId).join('▸') + '｜' + w.seat + '號 ' + w.author + (whyOf(w) ? '｜' + whyOf(w) : '')),
-      el('button', { class: 'sbtn', type: 'button', on: { click: () => release(w) } }, '放行')])) : [el('p', { class: 'tnote' }, '目前沒有被擋下的詞。')]));
+    const n = flags.filter(waiting).length; $('#tFlagsH').textContent = '守門員擋下的詞' + (n ? '（有 ' + n + ' 顆在抗議）' : '');
+    $('#tFlags').replaceChildren(...(flags.length ? flags.map((w) => { const a = appealOf(w), open = a && !a.no;
+      return el('div', { class: 'tflag' }, [el('span', {}, [open ? el('b', { class: 'plea-tag' }, '【抗議】') : a ? el('b', {}, '【已駁回】') : null, '「' + w.label + '」' + pathOf(w.parentId).join('▸') + '｜' + w.seat + '號 ' + w.author + (whyOf(w) ? '｜守門員：' + whyOf(w) : '') + (a && a.why ? '｜孩子說：' + a.why : '')]),
+        el('span', { class: 'tbtns' }, [el('button', { class: 'sbtn', type: 'button', on: { click: () => release(w) } }, '放行'), open ? el('button', { class: 'sbtn', type: 'button', on: { click: () => reject(w) } }, '駁回') : null])]); }) : [el('p', { class: 'tnote' }, '目前沒有被擋下的詞。')]));
   }
   async function release(w) {
-    const rec = { label: w.label, ok: true, by: 'teacher', at: { '.sv': 'timestamp' } };
-    if (await act({ ['reviews/' + w.id]: rec }, '放行「' + w.label + '」了。', () => {})) { cloud.box.reviews[w.id] = { ...rec, at: nowMs() }; refresh({ quiet: 1 }); }
+    const rec = { label: w.label, ok: true, by: 'teacher', at: { '.sv': 'timestamp' } }, body = { ['reviews/' + w.id]: rec };
+    if (appealOf(w)) body['appeals/' + w.id] = null;
+    if (await act(body, '放行「' + w.label + '」了。', () => {})) { cloud.box.reviews[w.id] = { ...rec, at: nowMs() }; delete cloud.box.appeals[w.id]; refresh({ quiet: 1 }); }
+  }
+  async function reject(w) {
+    const a = appealOf(w); if (!a) return;
+    const rec = { label: w.label, at: { '.sv': 'timestamp' }, no: true }; if (a.why) rec.why = a.why;
+    if (await act({ ['appeals/' + w.id]: rec }, '「' + w.label + '」維持不通過。', () => {})) { cloud.box.appeals[w.id] = { ...rec, at: nowMs() }; refresh({ quiet: 1 }); }
   }
   T.paint = () => {
     $('#tDoor').hidden = T.on; $('#tRoom').hidden = !T.on; $('#viewPick').hidden = !T.on; $('#viewPick').value = T.view;
@@ -2243,7 +2305,7 @@ const teacher = (() => {
     clearTimeout(armed); armed = 0;
     /* 正式開搶後只清試玩期的舊詞，不碰比賽中的詞 */
     const body = {}; let race = phase() === 'race';
-    if (race) { for (const k of ['words', 'firsts']) for (const [id, w] of Object.entries(cloud.box[k] || {})) if (Number(w.createdAtMs) < cfg.reset) { body[k + '/' + id] = null; if (k === 'words') body['proofs/' + id] = null; } } else { Object.assign(body, { words: null, firsts: null, proofs: null }); if (cloud.has('seats')) body.seats = null; if (cloud.has('reviews')) body.reviews = null; }
+    if (race) { for (const k of ['words', 'firsts']) for (const [id, w] of Object.entries(cloud.box[k] || {})) if (Number(w.createdAtMs) < cfg.reset) { body[k + '/' + id] = null; if (k === 'words') body['proofs/' + id] = null; } } else { Object.assign(body, { words: null, firsts: null, proofs: null }); if (cloud.has('seats')) body.seats = null; if (cloud.has('reviews')) body.reviews = null; if (Object.keys(cloud.box.appeals || {}).length) body.appeals = null; }
     const mineIds = new Set(st.words.filter((w) => !race || w.createdAtMs < cfg.reset).map((w) => w.id));
     if (await act(body, race ? '殘留的試玩詞清乾淨了。' : '全部歸零，0 顆起跑！', () => {})) { if (cloud.on && !race) { cloud.box.words = {}; cloud.box.firsts = {}; cloud.box.seats = {}; cloud.box.reviews = {}; } st.words = st.words.filter((w) => !mineIds.has(w.id)); refresh({ quiet: 1 }); saveNow(); }
     T.paint();
@@ -2260,7 +2322,7 @@ const teacher = (() => {
   T.erase = async (id) => {
     const w = byId.get(id); if (!w) return;
     if (cloud.on && w.s) {
-      const k = keyOf(w.label), f = cloud.box.firsts[k], body = { ['words/' + id]: null, ['proofs/' + id]: null }; if (cloud.has('reviews')) body['reviews/' + id] = null; if (f && f.wordId === id) body['firsts/' + k] = null;
+      const k = keyOf(w.label), f = cloud.box.firsts[k], body = { ['words/' + id]: null, ['proofs/' + id]: null }; if (cloud.has('reviews')) body['reviews/' + id] = null; if (cloud.box.appeals[id]) body['appeals/' + id] = null; if (f && f.wordId === id) body['firsts/' + k] = null;
       for (const c of Object.values(cloud.box.words)) if (c.parentId === id) body['words/' + c.id + '/parentId'] = w.parentId;
       try { if (!(await op(body)).ok) return toast('這次沒刪成功，請重新輸入密碼。'); } catch (e) { return toast('網路打結了，等一下再試。'); }
       delete cloud.box.words[id]; delete cloud.box.reviews[id]; if (f && f.wordId === id) delete cloud.box.firsts[k];
